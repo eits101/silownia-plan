@@ -1581,7 +1581,7 @@ async function ghPull(silent){
    buildSchedule();buildSteps();renderAll();
   }
   const now=new Date().toLocaleTimeString('pl-PL',{hour:'2-digit',minute:'2-digit'});
-  setSyncDot('ok','Gist OK');
+  setSyncDot('ok','Sync OK');
   $('#s-st').textContent='Zsynchronizowano z Gista o '+now+'.';
   if(!silent)showToast('Pobrano plan i ostatnie ciężary z Gista');
   return true;

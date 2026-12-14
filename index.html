@@ -2057,7 +2057,7 @@ async function ghPush(silent){
   ghAuthErr=false;
   const s=stamp();
   if(st)st.textContent='Zsynchronizowano (Gist): '+s;
-  setSyncVisual('ok','Gist OK');
+  setSyncVisual('ok','Sync OK');
   return true;
  }catch(e){
   setSyncVisual('off','Offline');
@@ -2084,7 +2084,7 @@ async function ghPull(silent){
   if(f&&f.content){mergeRemote(JSON.parse(f.content));renderSchedUI();buildSchedule();drawGrid();if(!dirty)renderDetail();if(activeTab==='postep')renderProgress()}
   const s=stamp();
   if(st)st.textContent='Pobrano i scalono: '+s;
-  setSyncVisual('ok','Gist OK');
+  setSyncVisual('ok','Sync OK');
   return true;
  }catch(e){
   setSyncVisual('off','Offline');
@@ -3300,7 +3300,7 @@ $('#gh-connect').addEventListener('click',async()=>{
   if(!res.ok)throw new Error('HTTP '+res.status);
   const data=await res.json();
   $('#gh-id').value=data.id;saveGh({token,id:data.id});
-  ghAuthErr=false;setSyncVisual('ok','Gist OK');
+  ghAuthErr=false;setSyncVisual('ok','Sync OK');
   st.textContent='Utworzono prywatny Gist! ID: '+data.id+' — skopiuj ten sam Token i ID na iPhone’a.';
  }catch(e){st.textContent='Błąd tworzenia Gista ('+e.message+'). Sprawdź, czy token ma uprawnienie gist.'}
 });
