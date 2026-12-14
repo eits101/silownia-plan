@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#163594">
+<meta name="theme-color" content="#0d1016">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Plan 8 tyg.">
@@ -12,111 +12,180 @@
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
 <title>Plan treningowy 8 tygodni</title>
-<meta name="claude:search" content="Ośmiotygodniowy plan treningu siłowego i kondycyjnego w domowej siłowni w układzie A/B (ABA/BAB): siła bazowa bez klatki (RDL, martwy ciąg z podłogi, goblet i landmine squat, landmine press i row, pompki, podciąganie, split squat, suitcase carry), moc na świeżo (snap-down, skok w dal, dead-stop i pełny swing KB) oraz 2×/tydz. obwód tlenowy ze skakanką i KB. Kryteria przejścia zamiast kalendarza, dziennik z L/P, zadaniem porównywalnym L-S, głosowym timerem PL i synchronizacją GitHub Gist.">
+<meta name="claude:search" content="Ośmiotygodniowy plan treningu siłowego i kondycyjnego w domowej siłowni w układzie A/B (ABA/BAB): siła bazowa bez klatki (RDL, martwy ciąg z podłogi, goblet i landmine squat, landmine press i row, pompki, podciąganie, split squat, suitcase carry), moc na świeżo (snap-down, skok w dal, dead-stop i pełny swing KB) oraz 2×/tydz. obwód tlenowy ze skakanką i KB. Kryteria przejścia zamiast kalendarza, dziennik z L/P, zadaniem porównywalnym L-S, głośnym timerem buzzer/gong i synchronizacją GitHub Gist.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
  color-scheme:dark;
- --bg:#0f1115;--card:#171a21;--zone:#14171d;--field:#11141a;
- --ink:#f2f4f8;--mut:#9aa2b1;--line:#272c37;
- --blue:#163594;--blue2:#0e256b;--blueInk:#ffffff;
- --acc:#7fa4ff;--accInk:#09142e;
- --red:#e5484d;--yel:#f0b400;--grn:#2fb350;
+ --bg:#0c0e13;--card:#151821;--card2:#1a1e29;--zone:#11141b;--field:#0f1218;
+ --ink:#f3f5fa;--mut:#96a0b2;--line:#252b38;--line2:#31394a;
+ --blue:#1c44c4;--blue2:#102569;--blueInk:#ffffff;
+ --acc:#7da6ff;--accInk:#08122b;
+ --red:#e8484f;--yel:#f2b705;--grn:#2eb854;
 }
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:16px;background:var(--bg)}
+html{scroll-padding-top:76px;background:var(--bg)}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
-h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.08;margin:0}
-h1{font-size:clamp(22px,3.2vw,30px)}
-h2{font-size:clamp(26px,4.5vw,36px);margin-bottom:10px}
-h3{font-size:21px;margin:20px 0 8px}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.06;margin:0}
+h1{font-size:clamp(22px,3vw,28px);letter-spacing:.01em}
+h2{font-size:clamp(26px,4.5vw,34px);margin-bottom:10px}
+h3{font-size:21px;margin:22px 0 9px;letter-spacing:.01em}
 p{margin:0 0 10px;max-width:74ch}
 a{color:var(--acc)}
 a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid var(--yel);outline-offset:2px}
 input:focus-visible,textarea:focus-visible{outline:2px solid var(--yel);outline-offset:0;border-color:var(--yel)}
 
-/* Top App Bar */
-.topbar{background:linear-gradient(180deg,var(--blue) 0%,var(--blue2) 100%);color:var(--blueInk);border-bottom:1px solid #ffffff22;position:sticky;top:0;z-index:30;padding-top:env(safe-area-inset-top)}
-.topbar-in{max-width:1120px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+/* Top App Bar (obsidian glass) */
+.topbar{background:rgba(12,14,19,.88);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);color:var(--ink);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30;padding-top:env(safe-area-inset-top)}
+.topbar-in{max-width:1100px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand-mark{width:32px;height:32px;border-radius:50%;background:radial-gradient(circle at 32% 30%,#4372ff,#17379c);border:2px solid #8eb1ff;display:grid;place-items:center;font:800 14px "Barlow Condensed",sans-serif;color:#fff;flex-shrink:0;box-shadow:inset 0 0 0 3px rgba(0,0,0,.22)}
 .brand-t{display:flex;flex-direction:column;min-width:0}
-.brand-sub{font-size:12px;color:#cdd9ff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.prog-pill{font:700 13px Barlow,sans-serif;background:#ffffff1f;border:1px solid #ffffff38;color:#fff;border-radius:16px;padding:3px 10px;white-space:nowrap}
+.brand-sub{font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .top-acts{display:flex;align-items:center;gap:8px;flex-shrink:0}
-.sync-dot{width:10px;height:10px;border-radius:50%;background:#ffffff55;border:2px solid #ffffff44;display:inline-block;flex-shrink:0}
-.sync-dot.ok{background:var(--grn);border-color:#a7f3be}
-.sync-dot.off{background:var(--yel);border-color:#fde68a}
-.sync-dot.err{background:var(--red);border-color:#fecaca}
-.btn-top{min-height:36px;padding:6px 12px;border-radius:18px;background:#ffffff1c;color:#fff;border:1px solid #ffffff48;font:600 13px Barlow,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
-.btn-top:hover{background:#ffffff2e}
+.sync-dot{width:9px;height:9px;border-radius:50%;background:#6b7280;display:inline-block;flex-shrink:0}
+.sync-dot.ok{background:var(--grn);box-shadow:0 0 8px rgba(46,184,84,.65)}
+.sync-dot.off{background:var(--yel)}
+.sync-dot.err{background:var(--red);box-shadow:0 0 8px rgba(232,72,79,.75)}
+.btn-top{min-height:34px;padding:5px 12px;border-radius:18px;background:var(--card2);color:var(--ink);border:1px solid var(--line2);font:600 13px Barlow,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.btn-top:hover{border-color:var(--acc)}
 
-/* Tabs: Desktop inline in header, Mobile fixed bottom bar */
-.tabbar{display:flex;gap:4px;max-width:1120px;margin:0 auto;padding:0 16px 10px}
-.tab-btn{all:unset;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:8px 14px;border-radius:12px;font:600 14px Barlow,sans-serif;color:#d6e0ff;position:relative;transition:background .15s,color .15s}
+/* Tabs: 4 clean tabs — Desktop inline, Mobile native bottom dock */
+.tabbar{display:flex;gap:4px;max-width:1100px;margin:0 auto;padding:0 16px 10px}
+.tab-btn{all:unset;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:7px 15px;border-radius:11px;font:600 14px Barlow,sans-serif;color:var(--mut);position:relative;transition:background .15s,color .15s}
 .tab-btn svg{width:18px;height:18px;flex-shrink:0;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.tab-btn:hover{background:#ffffff18;color:#fff}
-.tab-btn.on{background:#fff;color:var(--blue2)}
-.tab-badge{font:700 11px Barlow,sans-serif;background:var(--grn);color:#061a0b;border-radius:10px;padding:1px 6px;line-height:1.3;display:none}
+.tab-btn:hover{background:var(--card);color:var(--ink)}
+.tab-btn.on{background:var(--blue);color:#fff}
+.tab-badge{font:700 11px Barlow,sans-serif;background:var(--grn);color:#041a0a;border-radius:10px;padding:1px 6px;line-height:1.3;display:none}
 .tab-badge.show{display:inline-block}
 .tab-badge.err{background:var(--red);color:#fff}
 
-/* Main View Container */
-.wrap{max-width:1120px;margin:0 auto;padding:18px 16px calc(36px + env(safe-area-inset-bottom))}
+/* Main Container */
+.wrap{max-width:1100px;margin:0 auto;padding:16px 16px calc(40px + env(safe-area-inset-bottom))}
 .view{display:none}.view.on{display:block}
-.toast{background:#1c2538;border:1px solid #35508f;color:#e6eeff;border-radius:12px;padding:10px 14px;margin-bottom:14px;font-size:14px;display:none;align-items:center;justify-content:space-between;gap:10px}
+.toast{background:#182440;border:1px solid #3c5da8;color:#e6efff;border-radius:12px;padding:10px 14px;margin-bottom:14px;font-size:14px;display:none;align-items:center;justify-content:space-between;gap:10px}
 .toast.show{display:flex}
 .toast button{min-height:30px;padding:4px 10px;font-size:13px}
 
-/* Cards & Common Controls */
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:14px}
-.card.blue{background:linear-gradient(180deg,var(--blue) 0%,var(--blue2) 100%);border-color:#ffffff24;color:#fff}
-.card.blue p,.card.blue .hint{color:#d7e1ff}
+/* Cards & Controls */
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:14px}
 .sh{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:5px;background:var(--zone);border:1px solid var(--line);border-radius:20px;padding:4px 11px;font-size:13px;font-weight:600;color:var(--ink)}
+.chip.acc{background:var(--acc);border-color:var(--acc);color:var(--accInk)}
+.chip.ok{background:#13351e;border-color:#266b3c;color:#98f2b3}
+.note{border-left:4px solid var(--yel);padding:10px 14px;background:var(--zone);border-radius:0 10px 10px 0;margin:10px 0;font-size:14px;max-width:84ch}
+.note.err{border-left-color:var(--red);background:#291417;color:#ffd9dc}
+.hint{color:var(--mut);font-size:14px;margin:0 0 8px;max-width:84ch}
+
+button{font:600 15px Barlow,sans-serif;min-height:42px;padding:9px 18px;border-radius:22px;border:0;background:var(--acc);color:var(--accInk);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:transform .08s,background .15s,border-color .15s}
+button:active:not(:disabled){transform:scale(.97)}
+button:disabled{opacity:.42;cursor:default}
+.btn-sec{background:var(--zone);color:var(--ink);border:1px solid var(--line2)}
+.btn-sec:hover{border-color:var(--acc)}
+.btn-sm{min-height:34px;padding:5px 12px;font-size:13px;border-radius:16px}
+.btn-danger{background:transparent;color:var(--red);border:1px solid #5c272c}
+.btn-danger:hover{border-color:var(--red);background:#281316}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.st{color:var(--mut);font-size:14px}
+
+label{font-size:12px;line-height:1.3;color:var(--mut);display:block;margin-bottom:5px;font-weight:500}
+input,textarea{font:16px Barlow,sans-serif;color:var(--ink);background:var(--field);border:1px solid var(--line2);border-radius:10px;padding:9px 11px;width:100%;max-width:100%;min-height:44px;display:block}
+input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;min-width:0}
+textarea{min-height:92px;resize:vertical}
+
+/* HERO FRONT: 8-Week Olympic Bumper Plate Card */
+.hero{
+ background:radial-gradient(120% 110% at 15% 0%,#244fd9 0%,#15318c 48%,#0d1c52 100%);
+ border:1px solid rgba(154,186,255,.24);
+ border-radius:20px;
+ padding:18px 18px 16px;
+ margin-bottom:12px;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 14px 36px rgba(0,0,0,.42);
+ color:#fff;
+}
+.hero-top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 14px;margin-bottom:10px}
+.hero-kicker{font:700 12px Barlow,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#a8c1ff}
+.hero-h{font:800 clamp(24px,4.5vw,32px)/1.05 "Barlow Condensed",sans-serif;color:#fff;margin-top:2px}
+.hero-stats{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.hero-pill{font:700 13px Barlow,sans-serif;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.22);color:#fff;border-radius:18px;padding:4px 11px;white-space:nowrap}
+.pbar-wrap{height:7px;background:rgba(8,14,38,.55);border-radius:99px;overflow:hidden;border:1px solid rgba(255,255,255,.14);margin-bottom:12px}
+.pbar{height:100%;background:linear-gradient(90deg,#7da6ff,#38d969);border-radius:99px;transition:width .3s ease}
+
+.grid-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:2px 0 0;padding:8px 8px 10px 0}
+.grid{display:grid;grid-template-columns:58px repeat(8,minmax(48px,1fr));gap:13px 12px;align-items:center;max-width:840px}
+.grid .wk{font-size:12px;text-align:center;color:#c9d8ff;line-height:1.2}
+.grid .wk b{display:block;font:800 18px "Barlow Condensed",sans-serif;color:#fff;letter-spacing:.02em}
+.grid .bl{grid-row:1;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#d8e4ff;border-bottom:1px solid rgba(255,255,255,.28);padding-bottom:5px;white-space:nowrap}
+.grid .rl{font:800 17px "Barlow Condensed",sans-serif;color:#fff;text-align:left;line-height:1.1;position:sticky;left:0;z-index:5;background:rgba(16,36,102,.94);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:5px 8px 5px 4px;border-radius:8px}
+.grid .rl small{display:block;font:500 10px Barlow,sans-serif;color:#b8cbff;text-transform:uppercase;letter-spacing:.03em}
+
+/* Olympic bumper plate look */
+.plate{
+ all:unset;cursor:pointer;justify-self:center;width:100%;max-width:58px;min-width:46px;aspect-ratio:1;border-radius:50%;
+ background:rgba(255,255,255,.07);
+ border:2.5px solid rgba(255,255,255,.46);
+ box-shadow:inset 0 2px 5px rgba(255,255,255,.12),inset 0 -3px 6px rgba(0,0,0,.28);
+ position:relative;display:grid;place-items:center;
+ font:800 20px "Barlow Condensed",sans-serif;color:#fff;box-sizing:border-box;
+ transition:transform .12s,box-shadow .15s;
+}
+.plate::after{content:"";position:absolute;inset:5px;border-radius:50%;border:1.5px solid rgba(255,255,255,.16);pointer-events:none}
+.plate:active{transform:scale(.93)}
+.plate .ab{position:relative;z-index:2;text-shadow:0 1px 2px rgba(0,0,0,.45)}
+.plate span.pn{position:absolute;bottom:-3px;right:-3px;z-index:3;font:700 11px Barlow,sans-serif;background:#0a0d14;color:#fff;border:1.5px solid rgba(255,255,255,.28);border-radius:9px;padding:0 5px;line-height:1.35}
+.plate.done{background:linear-gradient(145deg,#2245b8,#102363);border-color:#84a9ff}
+.plate.p0{background:linear-gradient(145deg,#35c95c,#208a3b);border-color:#7bf09b}
+.plate.p1{background:linear-gradient(145deg,#ffd644,#d99b00);border-color:#ffe98a;color:#141414}.plate.p1 .ab{text-shadow:none}.plate.p1::after{border-color:rgba(0,0,0,.14)}
+.plate.p2{background:linear-gradient(145deg,#f5555d,#bd232a);border-color:#ff9ba0}
+.plate.sel{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 18px rgba(154,192,255,.65),inset 0 2px 5px rgba(255,255,255,.2)}
+.plate.today::before{content:"";position:absolute;top:-4px;left:-4px;width:11px;height:11px;border-radius:50%;background:var(--yel);border:2px solid #0e1e57;z-index:4;box-shadow:0 0 8px rgba(242,183,5,.8)}
+
+.key{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:14px;padding-top:10px;border-top:1px solid rgba(255,255,255,.14);font-size:12px;color:#d2dfff}
+.key i{display:inline-block;width:11px;height:11px;border-radius:50%;vertical-align:-1px;margin-right:5px;border:2px solid rgba(255,255,255,.7)}
+
+/* Collapsible Schedule */
+.sched-det{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:16px}
+.sched-det summary{cursor:pointer;list-style:none;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:600;font-size:14px;color:#dce3f2}
+.sched-det summary::-webkit-details-marker{display:none}
+.sched-det summary .chev{color:var(--acc);font-size:13px;white-space:nowrap}
+.sched-body{padding:0 16px 16px;border-top:1px solid var(--line)}
+.sched-row{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:flex-end;margin-top:14px}
+.wds{display:flex;gap:6px;flex-wrap:wrap}
+.wd-btn{min-height:38px;padding:5px 11px;border-radius:18px;background:var(--zone);color:var(--ink);border:1px solid var(--line2);font:600 14px Barlow,sans-serif;cursor:pointer}
+.wd-btn.on{background:var(--acc);color:var(--accInk);border-color:var(--acc)}
+.day-info{margin-top:12px;padding:10px 12px;background:var(--zone);border:1px solid var(--line);border-radius:10px;font-size:14px;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.day-info:empty{display:none}
+
+/* Active Session Header & Section Dividers */
+.sess-head{background:linear-gradient(180deg,var(--card2) 0%,var(--card) 100%);border:1px solid var(--line2);border-radius:16px;padding:16px 18px;margin-bottom:14px}
 .sess-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
 .sess-title{text-align:center;min-width:0;flex:1}
 .sess-title h2{margin:0;font-size:clamp(24px,5.5vw,32px)}
 .sess-title .sub{font-size:13px;color:var(--mut);margin-top:2px}
-.chip{display:inline-flex;align-items:center;gap:5px;background:var(--zone);border:1px solid var(--line);border-radius:20px;padding:4px 11px;font-size:13px;font-weight:600;color:var(--ink)}
-.chip.acc{background:var(--acc);border-color:var(--acc);color:var(--accInk)}
-.chip.ok{background:#153620;border-color:#26633a;color:#9ef0b6}
-.note{border-left:4px solid var(--yel);padding:9px 13px;background:var(--zone);border-radius:0 8px 8px 0;margin:10px 0;font-size:14px;max-width:84ch}
-.note.err{border-left-color:var(--red);background:#281518;color:#ffd7d9}
-.hint{color:var(--mut);font-size:14px;margin:0 0 8px;max-width:84ch}
-
-button{font:600 15px Barlow,sans-serif;min-height:42px;padding:9px 18px;border-radius:22px;border:0;background:var(--acc);color:var(--accInk);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px}
-button:disabled{opacity:.45;cursor:default}
-.btn-sec{background:var(--zone);color:var(--ink);border:1px solid var(--line)}
-.btn-sec:hover{border-color:var(--acc)}
-.btn-sm{min-height:34px;padding:5px 12px;font-size:13px;border-radius:16px}
-.btn-ghost{min-height:36px;padding:6px 13px;border-radius:18px;background:#ffffff18;color:#fff;border:1px solid #ffffff45;font-size:13px}
-.btn-ghost:hover{background:#ffffff2c}
-.btn-danger{background:transparent;color:var(--red);border:1px solid #59262a}
-.btn-danger:hover{border-color:var(--red);background:#2a1416}
-.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
-.st{color:var(--mut);font-size:14px}
-
-label{font-size:12px;line-height:1.3;color:var(--mut);display:block;margin-bottom:5px;font-weight:500}
-input,textarea{font:16px Barlow,sans-serif;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:9px;padding:9px 11px;width:100%;max-width:100%;min-height:44px;display:block}
-input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;min-width:0}
-textarea{min-height:92px;resize:vertical}
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:22px 0 8px}
+.sec-h h3{margin:0}
+.sec-h span{font-size:12px;color:var(--mut);font-weight:600;text-transform:uppercase;letter-spacing:.05em}
 
 /* Warmup checklist */
-.prep-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:8px}
-.prep-item{display:flex;align-items:flex-start;gap:10px;background:var(--zone);border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:14px;cursor:pointer;transition:border-color .15s,opacity .15s}
-.prep-item.done{opacity:.6;border-color:#26633a}
-.prep-chk{width:22px;height:22px;border-radius:6px;border:2px solid var(--mut);display:grid;place-items:center;flex-shrink:0;margin-top:1px;font-size:13px;font-weight:700;color:#061a0b}
+.prep-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:8px}
+.prep-item{display:flex;align-items:flex-start;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px;cursor:pointer;transition:border-color .15s,opacity .15s}
+.prep-item.done{opacity:.58;border-color:#235d35}
+.prep-chk{width:22px;height:22px;border-radius:6px;border:2px solid var(--line2);display:grid;place-items:center;flex-shrink:0;margin-top:1px;font-size:13px;font-weight:700;color:#051a0a}
 .prep-item.done .prep-chk{background:var(--grn);border-color:var(--grn)}
 
-/* Exercise Cards */
-.ex{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:12px 20px}
+/* Exercise Cards with phase accent borders */
+.ex{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:14px;padding:14px 16px;margin-bottom:12px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:12px 20px}
+.ex.ex-pow{border-left-color:var(--yel)}
+.ex.ex-b{border-left-color:var(--grn)}
 .ex .nm{font-weight:700;font-size:17px;line-height:1.25}
 .ex .ds{font-weight:600;color:var(--acc);font-size:14px;margin-top:3px}
 .ex .cu{color:var(--mut);font-size:14px;margin-top:4px}
-.ex .ext{font-size:14px;margin-top:8px;padding:7px 10px;background:var(--zone);border-left:3px solid var(--grn);border-radius:0 6px 6px 0}
+.ex .ext{font-size:14px;margin-top:8px;padding:7px 10px;background:var(--zone);border-left:3px solid var(--grn);border-radius:0 7px 7px 0}
 .ex .cr{font-size:13px;color:var(--mut);margin-top:6px}
-.tag{display:inline-block;font:700 14px "Barlow Condensed",sans-serif;background:var(--acc);color:var(--accInk);border-radius:6px;padding:1px 7px;margin-right:7px;vertical-align:1px}
+.tag{display:inline-block;font:800 14px "Barlow Condensed",sans-serif;background:var(--acc);color:var(--accInk);border-radius:6px;padding:1px 7px;margin-right:7px;vertical-align:1px}
+.ex.ex-b .tag{background:var(--grn);color:#041a0a}
 .vids{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:6px}
 .vids a{display:inline-flex;align-items:center;min-height:32px;font-weight:600;font-size:14px;text-underline-offset:3px}
 .wa{margin-top:4px;font-size:14px}
@@ -124,16 +193,16 @@ textarea{min-height:92px;resize:vertical}
 .wa ul{margin:4px 0 0;padding-left:18px;color:var(--mut)}.wa li{margin-bottom:4px}
 
 /* Previous history + Set bubbles */
-.prev-bar{margin-top:8px;padding:7px 10px;background:#121928;border:1px solid #263963;border-radius:9px;font-size:13px;color:#cfe0ff;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px}
-.prev-bar .prev-older{color:#8fa7d6;font-size:12px;display:block;margin-top:2px}
-.btn-copy{min-height:28px;padding:3px 10px;font-size:12px;border-radius:14px;background:#243a6b;color:#dce8ff;border:1px solid #3c5ca3}
-.btn-copy:hover{background:#2f4c8a}
+.prev-bar{margin-top:8px;padding:8px 10px;background:#11192b;border:1px solid #263c6b;border-radius:10px;font-size:13px;color:#d2e2ff;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px}
+.prev-bar .prev-older{color:#8da6d6;font-size:12px;display:block;margin-top:2px}
+.btn-copy{min-height:28px;padding:3px 10px;font-size:12px;border-radius:14px;background:#223a70;color:#e0ebff;border:1px solid #3f62b0}
+.btn-copy:hover{background:#2d4c91}
 
 .sets-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px}
-.set-b{min-height:34px;min-width:44px;padding:4px 10px;border-radius:18px;background:var(--zone);color:var(--ink);border:1px solid var(--line);font:700 13px Barlow,sans-serif;cursor:pointer}
-.set-b.on{background:var(--grn);border-color:var(--grn);color:#061a0b}
-.rest-b{min-height:34px;padding:4px 11px;border-radius:18px;background:#1a243b;color:#b8d0ff;border:1px solid #31497d;font:600 13px Barlow,sans-serif;cursor:pointer;margin-left:auto}
-.rest-b:hover{background:#233252}
+.set-b{min-height:34px;min-width:44px;padding:4px 10px;border-radius:18px;background:var(--zone);color:var(--ink);border:1px solid var(--line2);font:700 13px Barlow,sans-serif;cursor:pointer}
+.set-b.on{background:var(--grn);border-color:var(--grn);color:#051a0a}
+.rest-b{min-height:34px;padding:4px 11px;border-radius:18px;background:#192540;color:#bfd5ff;border:1px solid #324d85;font:600 13px Barlow,sans-serif;cursor:pointer;margin-left:auto}
+.rest-b:hover{background:#223359}
 
 .f3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-self:start}
 .f3.f4{grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -142,61 +211,29 @@ textarea{min-height:92px;resize:vertical}
 .cond{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 17px}
 .cond ul{margin:8px 0 0;padding-left:18px}.cond li{margin-bottom:6px;font-size:14px}
 
-/* Post-session form + quick chips */
-.sess{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 12px;margin-top:8px;align-items:start}
+/* Post-session form + generous save bar spacing */
+.sess{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 12px;margin-top:10px;align-items:start}
 .sess>div{display:flex;flex-direction:column;min-width:0}
 .sess .w{grid-column:1/-1}
 .qchips{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
-.qchip{min-height:30px;padding:3px 9px;border-radius:14px;background:var(--zone);color:#c7cfdd;border:1px solid var(--line);font:600 12px Barlow,sans-serif;cursor:pointer}
+.qchip{min-height:30px;padding:3px 9px;border-radius:14px;background:var(--zone);color:#c7cfdd;border:1px solid var(--line2);font:600 12px Barlow,sans-serif;cursor:pointer}
 .qchip:hover{border-color:var(--acc);color:#fff}
 .qchip.on{background:var(--acc);color:var(--accInk);border-color:var(--acc)}
 
-/* Plan Tab: Progress + 8-Week Plate Grid + Collapsible Schedule */
-.pbar-wrap{height:9px;background:var(--zone);border-radius:99px;overflow:hidden;border:1px solid var(--line);margin-top:8px}
-.pbar{height:100%;background:linear-gradient(90deg,var(--acc),var(--grn));border-radius:99px;transition:width .25s}
-
-.grid-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:6px 0 0;padding:8px 8px 10px 0}
-.grid{display:grid;grid-template-columns:58px repeat(8,minmax(48px,1fr));gap:12px 12px;align-items:center;max-width:820px}
-.grid .wk{font-size:13px;text-align:center;color:#dfe6ff;line-height:1.2}
-.grid .wk b{display:block;font:700 18px "Barlow Condensed",sans-serif;color:#fff}
-.grid .bl{grid-row:1;font-size:13px;font-weight:600;color:#fff;border-bottom:2px solid #ffffff44;padding-bottom:4px;white-space:nowrap}
-.grid .rl{font:700 17px "Barlow Condensed",sans-serif;color:#fff;text-align:left;line-height:1.1;position:sticky;left:0;z-index:5;background:var(--blue);padding:4px 8px 4px 2px;border-radius:6px}
-.grid .rl small{display:block;font:500 11px Barlow,sans-serif;color:#cfd9ff}
-.plate{all:unset;cursor:pointer;justify-self:center;width:100%;max-width:58px;min-width:46px;aspect-ratio:1;border-radius:50%;border:3px solid #ffffffcc;position:relative;display:grid;place-items:center;font:700 20px "Barlow Condensed",sans-serif;color:#fff;box-sizing:border-box}
-.plate .ab{position:relative;z-index:2;text-shadow:0 1px 2px #0006}
-.plate span.pn{position:absolute;bottom:-2px;right:-3px;z-index:3;font:700 12px Barlow,sans-serif;background:#000d;color:#fff;border-radius:8px;padding:0 5px}
-.plate.done{background:#0b1842;border-color:#5f83e6}
-.plate.p0{background:var(--grn);border-color:var(--grn)}
-.plate.p1{background:var(--yel);border-color:var(--yel);color:#141414}.plate.p1 .ab{text-shadow:none}
-.plate.p2{background:var(--red);border-color:var(--red)}
-.plate.sel{outline:3px solid #fff;outline-offset:2px}
-.plate.today::before{content:"";position:absolute;top:-4px;left:-4px;width:11px;height:11px;border-radius:50%;background:var(--yel);border:2px solid var(--blue);z-index:4}
-.key{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:16px;font-size:13px;color:#dfe6ff}
-.key i{display:inline-block;width:13px;height:13px;border-radius:50%;vertical-align:-2px;margin-right:5px;border:2px solid #fff}
-
-/* Collapsible Schedule */
-.sched-det{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.sched-det summary{cursor:pointer;list-style:none;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:600;font-size:15px}
-.sched-det summary::-webkit-details-marker{display:none}
-.sched-det summary .chev{color:var(--mut);transition:transform .15s;font-size:14px}
-.sched-det[open] summary .chev{transform:rotate(180deg)}
-.sched-body{padding:0 16px 16px;border-top:1px solid var(--line)}
-.sched-row{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:flex-end;margin-top:14px}
-.wds{display:flex;gap:6px;flex-wrap:wrap}
-.wd-btn{min-height:38px;padding:5px 11px;border-radius:18px;background:var(--zone);color:var(--ink);border:1px solid var(--line);font:600 14px Barlow,sans-serif;cursor:pointer}
-.wd-btn.on{background:var(--acc);color:var(--accInk);border-color:var(--acc)}
-.day-info{margin-top:12px;padding:10px 12px;background:var(--zone);border:1px solid var(--line);border-radius:10px;font-size:14px;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
-.day-info:empty{display:none}
+.save-bar{margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.save-btns{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.save-st{margin-top:14px;padding:9px 12px;background:var(--zone);border:1px solid var(--line);border-radius:10px;font-size:14px;color:#cfd8ea}
+.save-st:empty{display:none}
 
 /* Timer Tab */
-.tm-stage{border-radius:18px;padding:22px 18px;text-align:center;border:1px solid var(--line);background:var(--card);margin-bottom:14px;transition:background .25s,border-color .25s}
-.tm-stage.st-work{background:linear-gradient(180deg,#123523 0%,#10231a 100%);border-color:#266d43}
-.tm-stage.st-rest{background:linear-gradient(180deg,#152342 0%,#121a2d 100%);border-color:#2e4c8f}
-.tm-stage.st-prep{background:linear-gradient(180deg,#3a2c0c 0%,#231b0a 100%);border-color:#876618}
-.tm-stage.st-warn{background:linear-gradient(180deg,#4a2a0a 0%,#2c1908 100%);border-color:var(--yel)}
-.tm-stage.st-breath{background:linear-gradient(180deg,#142c38 0%,#101d26 100%);border-color:#2b637c}
+.tm-stage{border-radius:18px;padding:22px 18px;text-align:center;border:1px solid var(--line2);background:var(--card);margin-bottom:14px;transition:background .25s,border-color .25s}
+.tm-stage.st-work{background:linear-gradient(180deg,#123a24 0%,#0f2318 100%);border-color:#297848}
+.tm-stage.st-rest{background:linear-gradient(180deg,#152447 0%,#101930 100%);border-color:#32549e}
+.tm-stage.st-prep{background:linear-gradient(180deg,#3d2e0b 0%,#241b08 100%);border-color:#916d16}
+.tm-stage.st-warn{background:linear-gradient(180deg,#522d08 0%,#2e1906 100%);border-color:var(--yel)}
+.tm-stage.st-breath{background:linear-gradient(180deg,#132e3b 0%,#0f1e28 100%);border-color:#2c6b87}
 .tm-meta{font:700 13px Barlow,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#b7c6e4}
-.tm-clock{font:700 clamp(68px,20vw,112px)/1 "Barlow Condensed",Barlow,sans-serif;font-variant-numeric:tabular-nums;margin:8px 0 4px;letter-spacing:.02em;color:#fff}
+.tm-clock{font:800 clamp(72px,21vw,116px)/1 "Barlow Condensed",Barlow,sans-serif;font-variant-numeric:tabular-nums;margin:8px 0 4px;letter-spacing:.02em;color:#fff}
 .tm-phase{font:700 clamp(22px,5.5vw,30px) "Barlow Condensed",sans-serif;color:#fff}
 .tm-sub{font-size:15px;color:#cfd9ee;margin-top:4px;min-height:1.4em}
 .tm-next{font-size:13px;color:var(--mut);margin-top:8px;padding-top:8px;border-top:1px solid #ffffff1a}
@@ -205,27 +242,27 @@ textarea{min-height:92px;resize:vertical}
 .tm-stage.st-work .tm-bar{background:var(--grn)}
 .tm-stage.st-warn .tm-bar{background:var(--yel)}
 .tm-ctrls{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:16px}
-.tm-ctrls .btn-go{min-width:140px;min-height:48px;font-size:17px}
-.tm-opts{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid #ffffff16}
+.tm-ctrls .btn-go{min-width:144px;min-height:48px;font-size:17px}
+.tm-opts{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin-top:16px;padding-top:14px;border-top:1px solid #ffffff18}
 .tog-btn{min-height:36px;padding:5px 12px;border-radius:18px;background:#ffffff10;color:#cfd6e3;border:1px solid #ffffff26;font:600 13px Barlow,sans-serif;cursor:pointer}
-.tog-btn.on{background:#1b3825;color:#a5f3be;border-color:#2e7d47}
+.tog-btn.on{background:#193b25;color:#a2f5bc;border-color:#2f854b}
 .preset-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:8px;margin-top:8px}
-.preset-btn{text-align:left;justify-content:flex-start;flex-direction:column;align-items:flex-start;gap:2px;padding:11px 14px;border-radius:12px;background:var(--zone);color:var(--ink);border:1px solid var(--line);min-height:56px}
+.preset-btn{text-align:left;justify-content:flex-start;flex-direction:column;align-items:flex-start;gap:2px;padding:11px 14px;border-radius:12px;background:var(--zone);color:var(--ink);border:1px solid var(--line2);min-height:56px}
 .preset-btn:hover{border-color:var(--acc)}
-.preset-btn.rec{border-color:var(--acc);background:#15203a}
+.preset-btn.rec{border-color:var(--acc);background:#15213d}
 .preset-btn small{font-weight:400;color:var(--mut);font-size:12px}
 
 /* Floating Mini-Timer Bar */
-.mini-tm{position:fixed;right:18px;bottom:20px;z-index:45;background:#12203f;border:1px solid #4167bd;border-radius:16px;padding:8px 12px;box-shadow:0 10px 28px #0009;display:none;align-items:center;gap:10px;max-width:calc(100vw - 24px)}
+.mini-tm{position:fixed;right:18px;bottom:20px;z-index:45;background:#122245;border:1px solid #4870cc;border-radius:16px;padding:8px 12px;box-shadow:0 12px 30px rgba(0,0,0,.6);display:none;align-items:center;gap:10px;max-width:calc(100vw - 24px)}
 .mini-tm.show{display:flex}
 .mini-tm-info{cursor:pointer;min-width:0}
-.mini-tm-time{font:700 24px/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums;color:#fff}
+.mini-tm-time{font:800 25px/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums;color:#fff}
 .mini-tm-lbl{font-size:12px;color:#c7d9ff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:170px}
 .mini-tm button{min-height:34px;padding:5px 11px;font-size:13px}
 
 /* Zasady Sub-tabs */
 .subtabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
-.subtab{min-height:38px;padding:6px 14px;border-radius:20px;background:var(--card);color:var(--mut);border:1px solid var(--line);font:600 14px Barlow,sans-serif;cursor:pointer}
+.subtab{min-height:38px;padding:6px 14px;border-radius:20px;background:var(--card);color:var(--mut);border:1px solid var(--line2);font:600 14px Barlow,sans-serif;cursor:pointer}
 .subtab.on{background:var(--acc);color:var(--accInk);border-color:var(--acc)}
 .subview{display:none}.subview.on{display:block}
 .steps{display:grid;gap:10px;max-width:860px}
@@ -247,18 +284,19 @@ th{font-family:"Barlow Condensed",sans-serif;font-size:18px;color:var(--acc)}
  .topbar-in{padding:9px 14px}
  .tabbar{
   position:fixed;bottom:0;left:0;right:0;z-index:40;max-width:none;margin:0;
-  background:rgba(15,17,21,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  background:rgba(12,14,19,.94);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
   border-top:1px solid var(--line);
-  padding:6px 6px calc(6px + env(safe-area-inset-bottom));
-  display:grid;grid-template-columns:repeat(5,1fr);gap:2px
+  padding:6px 8px calc(6px + env(safe-area-inset-bottom));
+  display:grid;grid-template-columns:repeat(4,1fr);gap:4px
  }
- .tab-btn{flex-direction:column;gap:3px;padding:6px 2px;font-size:11px;border-radius:10px;color:var(--mut)}
+ .tab-btn{flex-direction:column;gap:3px;padding:6px 4px;font-size:11px;border-radius:12px;color:var(--mut)}
  .tab-btn svg{width:20px;height:20px}
- .tab-btn.on{background:#1b2848;color:var(--acc)}
- .tab-badge{position:absolute;top:2px;right:6px;padding:0 5px;font-size:10px}
- .wrap{padding:14px 12px calc(92px + env(safe-area-inset-bottom))}
+ .tab-btn.on{background:#18274d;color:var(--acc)}
+ .tab-badge{position:absolute;top:2px;right:10px;padding:0 5px;font-size:10px}
+ .wrap{padding:12px 12px calc(92px + env(safe-area-inset-bottom))}
  body.has-mini .wrap{padding-bottom:calc(154px + env(safe-area-inset-bottom))}
  .mini-tm{left:10px;right:10px;bottom:calc(66px + env(safe-area-inset-bottom));justify-content:space-between;max-width:none}
+ .hero{padding:15px 14px 14px;border-radius:18px}
  .ex{grid-template-columns:minmax(0,1fr);gap:12px;padding:13px 13px}
  .f3{gap:8px}
  .f3.f4{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -273,7 +311,7 @@ th{font-family:"Barlow Condensed",sans-serif;font-size:18px;color:var(--acc)}
  .sched-body input{width:100%;min-height:42px}
  .sess-nav .btn-sm{padding:6px 10px}
 }
-@media(prefers-reduced-motion:no-preference){.plate{transition:transform .15s}.plate:hover{transform:scale(1.06)}}
+@media(prefers-reduced-motion:no-preference){.plate:hover{transform:scale(1.06)}}
 </style>
 </head>
 <body>
@@ -281,11 +319,11 @@ th{font-family:"Barlow Condensed",sans-serif;font-size:18px;color:var(--acc)}
 <header class="topbar">
  <div class="topbar-in">
   <div class="brand">
+   <div class="brand-mark" aria-hidden="true">8T</div>
    <div class="brand-t">
     <h1>Plan 8 tygodni</h1>
-    <div class="brand-sub" id="brand-sub">ABA · BAB · 3×/tydz.</div>
+    <div class="brand-sub" id="brand-sub">Pn / Śr / Pt · ABA / BAB</div>
    </div>
-   <span class="prog-pill" id="prog-pill" title="Ukończone sesje">0 / 24</span>
   </div>
   <div class="top-acts">
    <button type="button" class="btn-top" id="btn-top-today">Dziś</button>
@@ -293,11 +331,7 @@ th{font-family:"Barlow Condensed",sans-serif;font-size:18px;color:var(--acc)}
   </div>
  </div>
  <nav class="tabbar" aria-label="Nawigacja główna">
-  <button type="button" class="tab-btn on" data-tab="sesja" aria-current="page">
-   <svg viewBox="0 0 24 24"><path d="M6.5 6.5v11M17.5 6.5v11M3 9v6M21 9v6M6.5 12h11"/></svg>
-   <span>Sesja</span>
-  </button>
-  <button type="button" class="tab-btn" data-tab="plan">
+  <button type="button" class="tab-btn on" data-tab="plan" aria-current="page">
    <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
    <span>Plan</span>
   </button>
@@ -321,44 +355,34 @@ th{font-family:"Barlow Condensed",sans-serif;font-size:18px;color:var(--acc)}
 <main class="wrap">
  <div class="toast" id="toast" role="status"><span id="toast-txt"></span><button type="button" class="btn-sec btn-sm" id="toast-x">OK</button></div>
 
- <!-- TAB 1: SESJA -->
- <section class="view on" id="tab-sesja" aria-label="Aktywna sesja">
-  <div id="det"></div>
- </section>
-
- <!-- TAB 2: PLAN (Siatka 8 tyg. + Zwijany Harmonogram) -->
- <section class="view" id="tab-plan" aria-label="Plan 8 tygodni">
-  <div class="card">
-   <div class="sh" style="justify-content:space-between">
+ <!-- TAB 1 (FRONT): PLAN + AKTYWNA SESJA BEZPOŚREDNIO PONIŻEJ -->
+ <section class="view on" id="tab-plan" aria-label="Plan 8 tygodni i aktywna sesja">
+  <div class="hero" id="hero-grid">
+   <div class="hero-top">
     <div>
-     <strong id="plan-prog-txt">Ukończono 0 z 24 sesji (0%)</strong>
-     <div class="hint" id="plan-next-txt" style="margin:2px 0 0"></div>
+     <div class="hero-kicker" id="hero-kicker">ETAP 1 · BAZA SIŁOWA I TOLERANCJA</div>
+     <div class="hero-h">Wybierz dzień z 8 tygodni</div>
     </div>
-    <button type="button" class="btn-sm" id="btn-plan-go">Otwórz wybraną</button>
+    <div class="hero-stats">
+     <span class="hero-pill" id="prog-pill">0 / 24 · 0%</span>
+    </div>
    </div>
    <div class="pbar-wrap"><div class="pbar" id="pbar" style="width:0%"></div></div>
-  </div>
-
-  <div class="card blue">
-   <div class="sh" style="justify-content:space-between;margin-bottom:4px">
-    <h2 style="margin:0;font-size:26px">Siatka 8 tygodni</h2>
-    <span style="font-size:13px;color:#d6e0ff">Kliknij talerz, aby otworzyć sesję</span>
-   </div>
    <div class="grid-wrap"><div class="grid" id="grid" aria-label="Siatka sesji: tygodnie 1–8, 3 wybrane dni tygodnia, układ ABA i BAB"></div></div>
    <div class="key">
-    <span><i style="background:transparent"></i>do zrobienia</span>
-    <span><i style="background:#0b1842;border-color:#5f83e6"></i>zrobione</span>
-    <span><i style="background:var(--grn);border-color:var(--grn)"></i>zielony (0–3)</span>
-    <span><i style="background:var(--yel);border-color:var(--yel)"></i>żółty (4–5)</span>
-    <span><i style="background:var(--red);border-color:var(--red)"></i>czerwony (&gt;5)</span>
-    <span>A / B = wariant · liczba = maks. ból L–S · żółta kropka = dziś</span>
+    <span><i style="background:rgba(255,255,255,.1)"></i>do zrobienia</span>
+    <span><i style="background:#2245b8;border-color:#84a9ff"></i>zrobione</span>
+    <span><i style="background:#2eb854;border-color:#7bf09b"></i>0–3 (ok)</span>
+    <span><i style="background:#f2b705;border-color:#ffe98a"></i>4–5 (uwaga)</span>
+    <span><i style="background:#e8484f;border-color:#ff9ba0"></i>&gt;5 (stop)</span>
+    <span>kropka = dziś · liczba = maks. ból L–S</span>
    </div>
   </div>
 
   <details class="sched-det" id="sched-det">
    <summary>
     <span id="sched-sum">Harmonogram i Kalendarz · Pn / Śr / Pt od 28.12.2026</span>
-    <span class="chev">▾ Zmień</span>
+    <span class="chev">Zmień ▾</span>
    </summary>
    <div class="sched-body">
     <div class="sched-row">
@@ -372,15 +396,17 @@ th{font-family:"Barlow Condensed",sans-serif;font-size:18px;color:var(--acc)}
     <div class="day-info" id="day-info" role="status"></div>
    </div>
   </details>
+
+  <div id="det"></div>
  </section>
 
- <!-- TAB 3: TIMER (Głos PL + Głośnik Bluetooth) -->
+ <!-- TAB 2: TIMER (Głośny Buzzer / Gong + opcjonalna Runda EN) -->
  <section class="view" id="tab-timer" aria-label="Timer przerw i obwodów">
   <div class="tm-stage" id="tm-stage">
-   <div class="tm-meta" id="tm-meta">GOTOWY · WYBIERZ PRZERWĘ LUB OBWÓD</div>
+   <div class="tm-meta" id="tm-meta">PRZERWA SIŁOWA</div>
    <div class="tm-clock" id="tm-clock">01:30</div>
    <div class="tm-phase" id="tm-phase">Przerwa 90 s</div>
-   <div class="tm-sub" id="tm-sub">Swing KB / para B1–B2</div>
+   <div class="tm-sub" id="tm-sub">Swing KB · para B1–B2</div>
    <div class="tm-bar-bg"><div class="tm-bar" id="tm-bar"></div></div>
    <div class="tm-next" id="tm-next">Wybierz preset poniżej i naciśnij Start</div>
 
@@ -393,9 +419,10 @@ th{font-family:"Barlow Condensed",sans-serif;font-size:18px;color:var(--acc)}
    </div>
 
    <div class="tm-opts">
-    <button type="button" class="tog-btn on" id="tm-voice" aria-pressed="true">🔊 Głos PL</button>
-    <button type="button" class="tog-btn on" id="tm-beep" aria-pressed="true">🔔 Pikanie 3–2–1</button>
-    <button type="button" class="tog-btn" id="tm-test">Testuj głośnik BT</button>
+    <button type="button" class="tog-btn on" id="tm-sound" aria-pressed="true">🔊 Buzzer (głośny)</button>
+    <button type="button" class="tog-btn on" id="tm-round-en" aria-pressed="true">🎙 Runda EN</button>
+    <button type="button" class="tog-btn" id="tm-test-buzz">Test: Buzzer (Praca/Marsz)</button>
+    <button type="button" class="tog-btn" id="tm-test-en">Test: „Round 2”</button>
     <span class="st" id="tm-wake" style="font-size:12px"></span>
    </div>
   </div>
@@ -409,8 +436,8 @@ th{font-family:"Barlow Condensed",sans-serif;font-size:18px;color:var(--acc)}
     <button type="button" class="preset-btn" data-rest="180" data-lbl="Przerwa 3 min" data-sub="Ciężkie A1 solo (MC / RDL / Squat)"><strong>3 min</strong><small>Ciężkie A1 solo</small></button>
    </div>
 
-   <h3>Obwód tlenowy Strefa 1 (głosowe komunikaty PL)</h3>
-   <p class="hint">Zaczyna się 5-sekundowym odliczaniem, żebyś zdążył odłożyć telefon przy głośniku.</p>
+   <h3>Obwód tlenowy Strefa 1</h3>
+   <p class="hint">Praca = wysoki pojedynczy buzzer · Marsz = niższy podwójny buzz · Koniec = potrójny sygnał. Głos EN ogłasza wyłącznie numer rundy (<code>Round 1</code>…<code>Final round</code>).</p>
    <div class="preset-grid" id="circuit-presets">
     <button type="button" class="preset-btn" data-circ="w12"><strong>Obwód Tyg. 1–2 (15 min)</strong><small>5 rund × 3 min · 20 s skakanka / 40 s marsz · ruch · KB L/P</small></button>
     <button type="button" class="preset-btn" data-circ="w34"><strong>Obwód Tyg. 3–4 (15 min)</strong><small>5 rund × 3 min · 30 s skakanka / 30 s marsz · ruch · KB L/P</small></button>
@@ -420,16 +447,19 @@ th{font-family:"Barlow Condensed",sans-serif;font-size:18px;color:var(--acc)}
 
    <h3>Dodatki treningowe</h3>
    <div class="preset-grid">
-    <button type="button" class="preset-btn" data-circ="carry30"><strong>Suitcase carry 30 s L/P</strong><small>30 s lewa · 15 s zmiana · 30 s prawa</small></button>
-    <button type="button" class="preset-btn" data-circ="carry40"><strong>Suitcase carry 40 s L/P</strong><small>40 s lewa · 15 s zmiana · 40 s prawa</small></button>
-    <button type="button" class="preset-btn" data-circ="carry50"><strong>Suitcase carry 50 s L/P</strong><small>50 s lewa · 15 s zmiana · 50 s prawa</small></button>
-    <button type="button" class="preset-btn" data-circ="breath"><strong>Wyciszenie oddechowe (3 min)</strong><small>16 cykli · 4 s wdech nosem · 7 s luźny wydech</small></button>
+    <button type="button" class="preset-btn" data-circ="carry30"><strong>Suitcase carry 30 s L/P</strong><small>30 s strona 1 · 15 s zmiana · 30 s strona 2</small></button>
+    <button type="button" class="preset-btn" data-circ="carry40"><strong>Suitcase carry 40 s L/P</strong><small>40 s strona 1 · 15 s zmiana · 40 s strona 2</small></button>
+    <button type="button" class="preset-btn" data-circ="carry50"><strong>Suitcase carry 50 s L/P</strong><small>50 s strona 1 · 15 s zmiana · 50 s strona 2</small></button>
+    <button type="button" class="preset-btn" data-circ="breath"><strong>Wyciszenie oddechowe (3 min)</strong><small>16 cykli · 4 s wdech nosem · 7 s luźny wydech (miękki ton)</small></button>
    </div>
-   <p class="hint" style="margin-top:12px"><b>Wskazówka iPhone + Dockin D-Fine:</b> aplikacja blokuje wygaszanie ekranu (Wake Lock) podczas pracy timera, dzięki czemu głosowe komendy PL i pikanie idą bezpośrednio na głośnik Bluetooth. Nie blokuj ekranu przyciskiem bocznym w trakcie obwodu — iOS usypia dźwięk z PWA przy zablokowanym ekranie.</p>
+
+   <div class="note" style="margin-top:14px">
+    <b>Spotify + Dockin D-Fine na iPhone’ie:</b> sam <b>Buzzer / Gong (WebAudio)</b> miesza się z muzyką ze Spotify — <b>nie zatrzymuje i nie przełącza źródła</b> (pilnuj tylko, żeby przełącznik wyciszenia z boku iPhone’a nie był włączony, i nie blokuj ekranu). Jeśli głos <b>Runda EN</b> na Twojej wersji iOS pauzuje Spotify zamiast je ściszać, kliknij wyżej <b>Runda EN</b> (wyłącz) — zostaje sam głośny buzzer na muzyce.
+   </div>
   </div>
  </section>
 
- <!-- TAB 4: ZASADY (Podzakładki: Zasady / Tydzień 0 / Po klatce) -->
+ <!-- TAB 3: ZASADY (Podzakładki: Zasady / Tydzień 0 / Po klatce) -->
  <section class="view" id="tab-zasady" aria-label="Zasady, Tydzień 0 i Po klatce">
   <div class="subtabs" role="tablist">
    <button type="button" class="subtab on" data-sub="reguly">Zasady planu</button>
@@ -473,7 +503,10 @@ th{font-family:"Barlow Condensed",sans-serif;font-size:18px;color:var(--acc)}
     <h3 style="margin-top:0">Wynik Tygodnia 0 (MDT, testy statyczne, Slump, słabsza strona)</h3>
     <label for="mdt">Zadanie porównywalne L–S, ruch preferowany (lub brak), wynik Slump, asymetria L/P</label>
     <textarea id="mdt"></textarea>
-    <div class="row"><button id="mdtSave" type="button">Zapisz wynik</button><span class="st" id="mdtSt"></span></div>
+    <div class="save-bar" style="margin-top:14px;padding-top:14px">
+     <div class="save-btns"><button id="mdtSave" type="button">Zapisz wynik</button></div>
+     <div class="save-st" id="mdtSt"></div>
+    </div>
    </div>
   </div>
 
@@ -497,7 +530,7 @@ th{font-family:"Barlow Condensed",sans-serif;font-size:18px;color:var(--acc)}
   </div>
  </section>
 
- <!-- TAB 5: SYNC & BACKUP -->
+ <!-- TAB 4: SYNC & BACKUP -->
  <section class="view" id="tab-sync" aria-label="Synchronizacja i Kalendarz">
   <div class="note err" id="gh-401-alert" style="display:none">
    <b>Token GitHub wygasł lub jest nieprawidłowy (HTTP 401).</b> Dane lokalne na tym urządzeniu są bezpieczne, ale synchronizacja nie działa. Wygeneruj nowy Personal Access Token (classic) z zakresem <code>gist</code> (najlepiej na 90 dni lub rok), wklej go poniżej i kliknij „Połącz / Utwórz Gist” z dotychczasowym Gist ID.
@@ -515,7 +548,7 @@ th{font-family:"Barlow Condensed",sans-serif;font-size:18px;color:var(--acc)}
     <button type="button" class="btn-sec" id="gh-pull">Synchronizuj teraz</button>
     <button type="button" class="btn-sec" id="gh-disconnect">Rozłącz</button>
    </div>
-   <div class="st" id="gh-st" role="status" style="margin-top:10px"></div>
+   <div class="save-st" id="gh-st" role="status"></div>
   </div>
 
   <div class="card">
@@ -527,12 +560,12 @@ th{font-family:"Barlow Condensed",sans-serif;font-size:18px;color:var(--acc)}
     <button type="button" class="btn-sec" id="btn-imp">Wczytaj kopię (.json)</button>
     <input type="file" id="imp-file" accept=".json,application/json" style="display:none">
    </div>
-   <div class="st" id="backup-st" role="status" style="margin-top:10px"></div>
+   <div class="save-st" id="backup-st" role="status"></div>
   </div>
  </section>
 </main>
 
-<!-- Floating Mini-Timer Bar (widoczny na innych zakładkach, gdy timer działa) -->
+<!-- Floating Mini-Timer Bar -->
 <div class="mini-tm" id="mini-tm" role="region" aria-label="Aktywny timer">
  <div class="mini-tm-info" id="mini-tm-open">
   <div class="mini-tm-time" id="mini-tm-time">01:30</div>
@@ -557,11 +590,12 @@ const dm=d=>String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padSt
 const dmy=d=>dm(d)+'.'+d.getFullYear();
 const wdPL=d=>(d.getDay()+6)%7;
 const todayYMD=()=>fmtYMD(new Date());
+const smoothScroll=el=>{if(!el||!el.scrollIntoView)return;el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})};
 
-// --- Nawigacja zakładek ---
-let activeTab='sesja';
+// --- Nawigacja 4 zakładek (Plan = Front) ---
+let activeTab='plan';
 function setTab(tab){
- if(!['sesja','plan','timer','zasady','sync'].includes(tab))return;
+ if(!['plan','timer','zasady','sync'].includes(tab))return;
  activeTab=tab;
  for(const v of $$('.view'))v.classList.toggle('on',v.id==='tab-'+tab);
  for(const b of $$('.tab-btn')){
@@ -570,7 +604,6 @@ function setTab(tab){
   if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
  }
  updateMiniBar();
- if(tab==='plan'){drawGrid()}
  window.scrollTo({top:0,behavior:'auto'});
 }
 for(const b of $$('.tab-btn'))b.addEventListener('click',()=>setTab(b.dataset.tab));
@@ -583,7 +616,7 @@ for(const b of $$('.subtab'))b.addEventListener('click',()=>{
 let toastTm=null;
 function showToast(msg){
  const t=$('#toast');$('#toast-txt').textContent=msg;t.classList.add('show');
- clearTimeout(toastTm);toastTm=setTimeout(()=>t.classList.remove('show'),5500);
+ clearTimeout(toastTm);toastTm=setTimeout(()=>t.classList.remove('show'),5200);
 }
 $('#toast-x').addEventListener('click',()=>$('#toast').classList.remove('show'));
 
@@ -841,15 +874,11 @@ const painOf=L=>{if(!isDone(L))return null;const v=[L.bol,L.bolJutro].filter(x=>
 function updateProgressUI(){
  const doneCnt=IDS.filter(id=>isDone(logs[id])).length;
  const pct=Math.round(doneCnt/IDS.length*100);
- const pp=$('#prog-pill');if(pp)pp.textContent=doneCnt+' / '+IDS.length;
- const pt=$('#plan-prog-txt');if(pt)pt.textContent='Ukończono '+doneCnt+' z '+IDS.length+' sesji ('+pct+'%)';
+ const pp=$('#prog-pill');if(pp)pp.textContent=doneCnt+' / '+IDS.length+' · '+pct+'%';
  const pb=$('#pbar');if(pb)pb.style.width=pct+'%';
- const nx=IDS.find(i=>!isDone(logs[i]));
- const nt=$('#plan-next-txt');
- if(nt){
-  if(nx){const [ws,ds]=nx.slice(1).split('-'),sd=sdate(nx);nt.textContent='Następna nieukończona: T'+ws+' · '+TN[abOf(Number(ws),Number(ds))]+' ('+WD_S[wdPL(sd)]+', '+dm(sd)+')'}
-  else nt.textContent='Wszystkie 24 sesje ukończone! Czas na kolejny blok lub przejście na klatkę KSG037.';
- }
+ const curW=Number(cur.slice(1).split('-')[0])||1;
+ const hk=$('#hero-kicker');
+ if(hk)hk.textContent=curW<=4?'ETAP 1 · BAZA SIŁOWA I TOLERANCJA (TYG. 1–4)':'ETAP 2 · PROGRESJA PO KRYTERIUM (TYG. 5–8)';
 }
 
 function setSyncVisual(state,label){
@@ -860,7 +889,7 @@ function setSyncVisual(state,label){
  if(al)al.style.display=state==='err'?'block':'none';
 }
 
-// --- Historia poprzednich sesji dla każdego ćwiczenia ---
+// --- Historia poprzednich sesji ---
 function fmtExEntry(o,u){
  const parts=[];
  if(o.kg)parts.push(o.kg);
@@ -903,7 +932,7 @@ function findPrevHistory(curId,ex){
 function drawGrid(){
  updateProgressUI();
  const td=todayYMD();
- let h='<div></div><div class="bl" style="grid-column:2/6">Etap 1 · baza (orient. tyg. 1–4)</div><div class="bl" style="grid-column:6/10">Etap 2 · progresja po kryterium (tyg. 5–8)</div><div></div>';
+ let h='<div></div><div class="bl" style="grid-column:2/6">Etap 1 · baza (tyg. 1–4)</div><div class="bl" style="grid-column:6/10">Etap 2 · progresja (tyg. 5–8)</div><div></div>';
  for(let w=1;w<=8;w++)h+='<div class="wk"><b>T'+w+'</b>'+dm(sdate('w'+w+'-1'))+'</div>';
  for(const slot of [1,2,3]){
   const wname=WD_S[wdPL(sdate('w1-'+slot))];
@@ -923,16 +952,15 @@ function drawGrid(){
  if(selEl&&selEl.scrollIntoView)selEl.scrollIntoView({inline:'nearest',block:'nearest'});
 }
 
-// --- Widok sesji ---
+// --- Widok aktywnej sesji (na tej samej 1. zakładce pod siatką) ---
 const TAGS=['A1','A2','B1','B2'];
-function exRow(e,dose,setCount,restSec,tag){
+function exRow(e,dose,setCount,restSec,tag,extraCls){
  const I=INFO[e.k||e.id]||{};
  const vids=(I.v||[]).map(k=>V[k]).filter(Boolean).map(([u,l])=>'<a href="'+u+'" target="_blank" rel="noopener">▶ '+esc(l)+'</a>').join('');
  const ext=I.ext?'<div class="ext"><b>Wskazówka:</b> '+I.ext+'</div>':'';
  const cr=I.cr?'<div class="cr"><b>Kryterium:</b> '+I.cr+'</div>':'';
  const wa=I.w?'<details class="wa"><summary>Na co uważać</summary><ul>'+I.w.map(x=>'<li>'+x+'</li>').join('')+'</ul></details>':'';
 
- // Historia poprzednich sesji
  const hist=findPrevHistory(cur,e);
  let prevHtml='';
  if(hist.length){
@@ -943,7 +971,6 @@ function exRow(e,dose,setCount,restSec,tag){
   prevHtml='<div class="prev-bar"><div><span><b>'+label+'</b>'+esc(s1)+'</span>'+older+'</div>'+copyBtn+'</div>';
  }
 
- // Kółka serii S1..Sn + przycisk timera przerwy (+ szybki timer Carry L/P dla suitcase carry)
  let setBtns='';
  for(let i=1;i<=setCount;i++)setBtns+='<button type="button" class="set-b" data-set-ex="'+e.id+'" data-set-i="'+(i-1)+'" aria-pressed="false">S'+i+'</button>';
  const restLbl=restSec>=120?(restSec/60)+' min':restSec+' s';
@@ -954,7 +981,7 @@ function exRow(e,dose,setCount,restSec,tag){
 
  const f=(k,l,m)=>'<div><label for="f-'+e.id+'-'+k+'">'+l+'</label><input id="f-'+e.id+'-'+k+'"'+(m?' inputmode="'+m+'"':'')+' data-ex="'+e.id+'" data-k="'+k+'"></div>';
  const ins=e.u?f('kg','Ciężar')+f('p','Lewa')+f('pP','Prawa')+f('rpe','RPE','decimal'):f('kg','Ciężar')+f('p','Powt. lub czas')+f('rpe','RPE','decimal');
- return '<div class="ex"><div><div class="nm">'+(tag?'<span class="tag">'+tag+'</span>':'')+e.n+'</div><div class="ds">'+dose+'</div><div class="cu">'+e.c+'</div>'+prevHtml+setsBar+ext+cr+(vids?'<div class="vids">'+vids+'</div>':'')+wa+'</div><div class="f3'+(e.u?' f4':'')+'">'+ins+'</div></div>';
+ return '<div class="ex'+(extraCls?' '+extraCls:'')+'"><div><div class="nm">'+(tag?'<span class="tag">'+tag+'</span>':'')+e.n+'</div><div class="ds">'+dose+'</div><div class="cu">'+e.c+'</div>'+prevHtml+setsBar+ext+cr+(vids?'<div class="vids">'+vids+'</div>':'')+wa+'</div><div class="f3'+(e.u?' f4':'')+'">'+ins+'</div></div>';
 }
 
 function qchips(targetId,items){
@@ -971,7 +998,7 @@ function renderDetail(){
  if(w===5)notes.push('Etap 2 wchodzi tylko dla tych ćwiczeń, w których spełniłeś kryterium (2 kolejne sesje w górze zakresu przy docelowym RPE). Nie zmieniaj wszystkich wzorców jednego dnia — wprowadzaj po 1–2 zmiany na tydzień.');
  if(w===8)notes.push(P.ab==='A'?'Tydzień kontrolny (A): w głównym zawiasie (Martwy ciąg lub RDL) zrób 1 serię kontrolną 5 powtórzeń na RPE 8 i zapisz ciężar. Pozostałe ćwiczenia: 2 serie, RPE 7.':'Tydzień kontrolny (B): w Landmine squat (lub Goblet) i Landmine press zrób po 1 serii kontrolnej 5–6 powtórzeń na RPE 8 i zapisz ciężar. Reszta: 2 serie, RPE 7.');
 
- let h='<div class="card">'+
+ let h='<div class="sess-head">'+
   '<div class="sess-nav">'+
    '<button type="button" class="btn-sec btn-sm" id="btn-prev"'+(prevId?' data-go="'+prevId+'"':' disabled')+'>← Poprz.</button>'+
    '<div class="sess-title"><h2>Tydzień '+w+' · '+TN[P.ab]+'</h2><div class="sub">'+WD_F[wdPL(sd)]+', '+dmy(sd)+'</div></div>'+
@@ -981,43 +1008,38 @@ function renderDetail(){
    '<span class="chip ok" id="saved-chip"'+(done?'':' style="display:none"')+'>✓ Zapisano</span>'+
    '<span class="chip">'+(day===2?'sama siła · 50–55 min':'z obwodem · 65–75 min')+'</span>'+
    '<span class="chip acc">siła: '+P.s+' serie · RPE '+P.rpe+'</span>'+
-   '<button type="button" class="btn-sec btn-sm" id="btn-open-grid">Siatka 8 tyg.</button>'+
+   '<button type="button" class="btn-sec btn-sm" id="btn-up-grid">↑ Siatka</button>'+
    '<button type="button" class="btn-sec btn-sm" id="btn-ics-one">Ta sesja (.ics)</button>'+
   '</div>'+
   '<p class="hint" style="margin:10px 0 0"><b>Wzór sesji:</b> '+TD[P.ab]+'</p>'+
   notes.map(x=>'<p class="note">'+x+'</p>').join('')+
  '</div>';
 
- // Przygotowanie z odhaczaniem
- h+='<h3>Przygotowanie · 6–8 min</h3><div class="prep-list">'+
+ h+='<div class="sec-h"><h3>Przygotowanie</h3><span>6–8 min</span></div><div class="prep-list">'+
   PREP(P.ab).map((x,i)=>'<div class="prep-item" data-prep-i="'+i+'" role="checkbox" aria-checked="false" tabindex="0"><span class="prep-chk"></span><span>'+x+'</span></div>').join('')+
  '</div>';
 
- // Moc na świeżo
- h+='<h3>Moc na świeżo · 8–10 min</h3><p class="hint">Zawsze przed siłą, z pełną przerwą. Kończ serię przy spadku jakości lub głośnym lądowaniu.</p>'+
-  P.pow.map(e=>exRow(e,e.d,e.s||3,e.rest||90)).join('');
+ h+='<div class="sec-h"><h3>Moc na świeżo</h3><span>8–10 min</span></div><p class="hint">Zawsze przed siłą, z pełną przerwą. Kończ serię przy spadku jakości lub głośnym lądowaniu.</p>'+
+  P.pow.map(e=>exRow(e,e.d,e.s||3,e.rest||90,null,'ex-pow')).join('');
 
- // Siła
- h+='<h3>Siła · 35–40 min</h3><p class="hint">A1 i A2 w parze (przerwa 2 min po parze) albo A1 osobno (2–3 min przerwy). B1 i B2 w parze (90–120 s po parze). B2 maksymalnie 3 serie. Jednonóż/jednorącz zawsze od słabszej strony.</p>'+
+ h+='<div class="sec-h"><h3>Siła</h3><span>35–40 min</span></div><p class="hint">A1 i A2 w parze (przerwa 2 min po parze) albo A1 osobno (2–3 min przerwy). B1 i B2 w parze (90–120 s po parze). B2 maksymalnie 3 serie. Jednonóż/jednorącz zawsze od słabszej strony.</p>'+
   P.str.map((e,i)=>{
    const sc=e.a?Math.min(P.s,3):P.s;
    const rsec=i<2?120:90;
-   return exRow(e,sc+' × '+e.r+' · RPE '+P.rpe,sc,rsec,TAGS[i]);
+   return exRow(e,sc+' × '+e.r+' · RPE '+P.rpe,sc,rsec,TAGS[i],i>=2?'ex-b':'');
   }).join('');
 
- // Kondycja + 1-tap launch timera
- h+='<h3>Kondycja i wyciszenie</h3><div class="cond"><b>'+P.cond.n+'</b><ul>'+P.cond.items.map(x=>'<li>'+x+'</li>').join('')+'</ul>'+
+ h+='<div class="sec-h"><h3>Kondycja i wyciszenie</h3><span>'+(day===2?'regeneracja':'Strefa 1 · <VT1')+'</span></div><div class="cond"><b>'+P.cond.n+'</b><ul>'+P.cond.items.map(x=>'<li>'+x+'</li>').join('')+'</ul>'+
   '<div class="row">'+
-   (P.cond.circ?'<button type="button" data-launch-circ="'+P.cond.circ+'">▶ Uruchom timer obwodu (głos PL)</button>':'')+
+   (P.cond.circ?'<button type="button" data-launch-circ="'+P.cond.circ+'">▶ Otwórz timer obwodu</button>':'')+
    '<button type="button" class="btn-sec" data-launch-circ="breath">▶ Wyciszenie 3 min (oddech)</button>'+
   '</div></div>';
 
- // Po sesji z pigułkami
  const khrChips=day===2
   ?[['Dzień bez obwodu','Bez obwodu']]
   :[['15 min · pełne zdania · RPE 11','15 min · RPE 11'],['15 min · pełne zdania · RPE 12','15 min · RPE 12'],['18 min · pełne zdania · RPE 12','18 min · RPE 12']];
 
- h+='<div class="card" style="margin-top:16px"><h3 style="margin-top:0">Po sesji (dziennik odpowiedzi)</h3><div class="sess">'+
+ h+='<div class="card" style="margin-top:18px"><h3 style="margin-top:0">Po sesji (dziennik odpowiedzi)</h3><div class="sess">'+
   '<div class="m1"><label for="f-data">Data wykonania</label><input type="date" id="f-data"></div>'+
   '<div><label for="f-bol">Ból L–S w trakcie</label><input type="number" inputmode="numeric" min="0" max="10" id="f-bol" placeholder="0–10">'+qchips('f-bol',[['0'],['1'],['2'],['3'],['4'],['5']])+'</div>'+
   '<div><label for="f-jutro">Ból L–S nazajutrz</label><input type="number" inputmode="numeric" min="0" max="10" id="f-jutro" placeholder="0–10">'+qchips('f-jutro',[['0'],['1'],['2'],['3'],['4'],['5']])+'</div>'+
@@ -1025,10 +1047,14 @@ function renderDetail(){
   '<div class="m1"><label for="f-lyd">Łydki / Achilles po 24 h</label><input id="f-lyd" placeholder="ok / lekka sztywność">'+qchips('f-lyd',[['OK'],['Lekka sztywność'],['Wyraźna sztywność']])+'</div>'+
   '<div class="m1"><label for="f-khr">Obwód (czas · mowa · RPE 6–20)</label><input id="f-khr" placeholder="15 min · pełne zdania · RPE 12">'+qchips('f-khr',khrChips)+'</div>'+
   '<div class="w"><label for="f-uw">Uwagi: L vs P, guma, linia TRX, długość kroku, technika</label><textarea id="f-uw"></textarea></div></div>'+
-  '<div class="row"><button type="button" id="save">Zapisz sesję</button><button type="button" class="btn-danger" id="clear-sess">Wyczyść sesję</button><span class="st" id="st" role="status"></span></div>'+
-  '<div class="sess-nav" style="margin:16px 0 0;padding-top:12px;border-top:1px solid var(--line)">'+
-   '<button type="button" class="btn-sec btn-sm"'+(prevId?' data-go="'+prevId+'"':' disabled')+'>← Poprzednia sesja</button>'+
-   '<button type="button" class="btn-sec btn-sm"'+(nextId?' data-go="'+nextId+'"':' disabled')+'>Następna sesja →</button>'+
+  '<div class="save-bar">'+
+   '<div class="save-btns"><button type="button" id="save">Zapisz sesję</button><button type="button" class="btn-danger" id="clear-sess">Wyczyść sesję</button></div>'+
+   '<div class="save-st" id="st" role="status"></div>'+
+  '</div>'+
+  '<div class="sess-nav" style="margin:18px 0 0;padding-top:14px;border-top:1px solid var(--line)">'+
+   '<button type="button" class="btn-sec btn-sm"'+(prevId?' data-go="'+prevId+'"':' disabled')+'>← Poprzednia</button>'+
+   '<button type="button" class="btn-sec btn-sm" data-scroll-top="1">↑ Siatka</button>'+
+   '<button type="button" class="btn-sec btn-sm"'+(nextId?' data-go="'+nextId+'"':' disabled')+'>Następna →</button>'+
   '</div></div>';
 
  $('#det').innerHTML=h;
@@ -1077,7 +1103,7 @@ function fill(){
  set('#f-data',L.data||fmtYMD(sdate(cur)));set('#f-bol',L.bol);set('#f-jutro',L.bolJutro);set('#f-zad',L.zad);set('#f-lyd',L.lyd);set('#f-khr',L.khr);set('#f-uw',L.uwagi);
  syncQChips();
  const st=$('#st');
- if(D){dirty=true;if(st)st.textContent='Niezapisany szkic z tego urządzenia. Zapisz sesję.'}
+ if(D){dirty=true;if(st)st.textContent='Niezapisany szkic z tego urządzenia. Kliknij „Zapisz sesję”.'}
  else if(st)st.textContent=S&&S.zapisano?'Zapisano: '+S.zapisano:'';
 }
 
@@ -1246,18 +1272,19 @@ async function clearSession(){
  }else if(st){st.textContent='Wyczyszczono lokalnie.'}
 }
 
-async function goToSession(id,switchToSesja){
+async function goToSession(id,scrollToDet){
  if(!IDS.includes(id))return;
  picked=true;
  if(id!==cur&&dirty&&!(await save()))return;
  cur=id;
  history.replaceState(null,'','#'+id.toLowerCase());
+ if(activeTab!=='plan')setTab('plan');
  drawGrid();renderDetail();
- if(switchToSesja)setTab('sesja');
+ if(scrollToDet)smoothScroll($('#det'));
 }
 function fromHash(){const m=location.hash.slice(1).match(/^w([1-8])-([1-3])$/i);return m?'w'+m[1]+'-'+m[2]:null}
 
-// --- Pasek harmonogramu i sprawdzanie daty ---
+// --- Harmonogram ---
 let tempDays=null;
 function renderSchedUI(){
  $('#cfg-start').value=cfg.start;
@@ -1295,13 +1322,20 @@ function applyScheduleChange(){
  ghPush(true);
 }
 
-// --- GŁOSOWY TIMER PRZERW I OBWODÓW (Web Speech PL + WebAudio + Wake Lock) ---
-let audioCtx=null,plVoice=null,wakeLock=null;
-let tmVoiceOn=true,tmBeepOn=true;
+// --- SILNIK AUDIO: GŁOŚNY BUZZER / GONG (WebAudio + Compressor) + OPCJONALNY GŁOS EN RUNDY ---
+let audioCtx=null,audioOut=null,enVoice=null,wakeLock=null;
+let soundMode='buzzer'; // 'buzzer' | 'gong' | 'mute'
+let roundVoiceEN=true;
+
 function initVoices(){
  if(!('speechSynthesis' in window))return;
  const vs=speechSynthesis.getVoices()||[];
- plVoice=vs.find(v=>/^pl[-_]?PL/i.test(v.lang))||vs.find(v=>/^pl/i.test(v.lang))||null;
+ const pref=['Samantha','Daniel','Karen','Aaron','Nicky','Martha','Alex'];
+ for(const nm of pref){
+  const hit=vs.find(v=>/^en/i.test(v.lang)&&v.name.includes(nm));
+  if(hit){enVoice=hit;return}
+ }
+ enVoice=vs.find(v=>/^en[-_]US/i.test(v.lang))||vs.find(v=>/^en[-_]GB/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang))||null;
 }
 if('speechSynthesis' in window){initVoices();speechSynthesis.onvoiceschanged=initVoices}
 
@@ -1309,35 +1343,99 @@ function ensureAudio(){
  try{
   const AC=window.AudioContext||window.webkitAudioContext;
   if(!AC)return null;
-  if(!audioCtx)audioCtx=new AC();
+  if(!audioCtx){
+   audioCtx=new AC();
+   const peak=audioCtx.createBiquadFilter();
+   peak.type='peaking';peak.frequency.value=1650;peak.Q.value=0.9;peak.gain.value=5;
+   const comp=audioCtx.createDynamicsCompressor();
+   comp.threshold.value=-14;comp.knee.value=10;comp.ratio.value=10;comp.attack.value=0.003;comp.release.value=0.14;
+   peak.connect(comp);comp.connect(audioCtx.destination);
+   audioOut=peak;
+  }
   if(audioCtx.state==='suspended')audioCtx.resume();
   return audioCtx;
  }catch(e){return null}
 }
-function beep(freq,dur,vol,delay){
- if(!tmBeepOn)return;
+
+function oscBurst(type,freq,startOffset,dur,gainVal,freqEnd){
+ const ctx=ensureAudio();if(!ctx||!audioOut)return;
+ const t=ctx.currentTime+(startOffset||0);
+ const o=ctx.createOscillator(),g=ctx.createGain();
+ o.type=type;o.frequency.setValueAtTime(freq,t);
+ if(freqEnd)o.frequency.exponentialRampToValueAtTime(freqEnd,t+dur);
+ g.gain.setValueAtTime(0.0001,t);
+ g.gain.linearRampToValueAtTime(gainVal,t+0.012);
+ g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+ o.connect(g);g.connect(audioOut);
+ o.start(t);o.stop(t+dur+0.02);
+}
+
+function playSound(kind){
+ if(soundMode==='mute')return;
  const ctx=ensureAudio();if(!ctx)return;
  try{
-  const t=ctx.currentTime+(delay||0);
-  const o=ctx.createOscillator(),g=ctx.createGain();
-  o.type='sine';o.frequency.setValueAtTime(freq||740,t);
-  g.gain.setValueAtTime(0.001,t);
-  g.gain.exponentialRampToValueAtTime(vol||0.28,t+0.015);
-  g.gain.exponentialRampToValueAtTime(0.001,t+(dur||0.12));
-  o.connect(g);g.connect(ctx.destination);
-  o.start(t);o.stop(t+(dur||0.12)+0.02);
+  if(kind==='breath_in'){oscBurst('sine',396,0,0.38,0.22);return}
+  if(kind==='breath_out'){oscBurst('sine',285,0,0.45,0.20);return}
+
+  if(kind==='tick'){
+   // Ostry, przebijający się przez muzykę tik 3-2-1
+   oscBurst('square',1240,0,0.085,0.52);
+   oscBurst('triangle',1860,0,0.085,0.42);
+   return;
+  }
+
+  if(soundMode==='gong'){
+   // Metaliczny gong bokserski (inharmoniczne składowe dzwonu)
+   const strike=(off,dur,vol)=>{
+    oscBurst('triangle',820,off,dur,vol*0.75);
+    oscBurst('sine',1295,off,dur*0.9,vol*0.65);
+    oscBurst('square',2140,off,dur*0.45,vol*0.32);
+    oscBurst('sine',3210,off,dur*0.35,vol*0.25);
+   };
+   if(kind==='work'){strike(0,0.58,0.85)}
+   else if(kind==='rest'){strike(0,0.26,0.68);strike(0.26,0.30,0.62)}
+   else if(kind==='finish'){strike(0,0.28,0.88);strike(0.24,0.28,0.88);strike(0.48,0.68,0.95)}
+   return;
+  }
+
+  // Domyślny: Głośny siłowniany BUZZER (sawtooth + square, wyraźne rozróżnienie Praca vs Marsz vs Koniec)
+  if(kind==='work'){
+   // Wysoki, energetyczny pojedynczy horn START!
+   oscBurst('sawtooth',740,0,0.42,0.72);
+   oscBurst('square',746,0,0.42,0.48);
+   oscBurst('sawtooth',1110,0,0.40,0.46);
+  }else if(kind==='rest'){
+   // Niższy, wyraźnie inny podwójny buzz: BZZ–BZZ (odłóż / marsz)
+   oscBurst('sawtooth',340,0,0.17,0.68);
+   oscBurst('square',510,0,0.17,0.42);
+   oscBurst('sawtooth',290,0.23,0.20,0.68);
+   oscBurst('square',435,0.23,0.20,0.42);
+  }else if(kind==='finish'){
+   // Potrójny głośny sygnał końca (nie do przeoczenia nawet ze Spotify!)
+   for(const off of [0,0.24,0.48]){
+    const last=off>0.4;
+    oscBurst('sawtooth',880,off,last?0.45:0.18,0.76);
+    oscBurst('square',886,off,last?0.45:0.18,0.50);
+    oscBurst('sawtooth',1320,off,last?0.45:0.18,0.48);
+   }
+  }
  }catch(e){}
 }
-function speakPL(txt){
- if(!tmVoiceOn||!txt||!('speechSynthesis' in window))return;
- try{
-  speechSynthesis.cancel();
-  const u=new SpeechSynthesisUtterance(txt);
-  u.lang='pl-PL';if(plVoice)u.voice=plVoice;
-  u.rate=1.04;u.volume=1;
-  speechSynthesis.speak(u);
- }catch(e){}
+
+function speakRoundEN(txt,delayMs){
+ if(!roundVoiceEN||!txt||!('speechSynthesis' in window))return;
+ const run=()=>{
+  try{
+   speechSynthesis.cancel();
+   const u=new SpeechSynthesisUtterance(txt);
+   u.lang='en-US';if(enVoice)u.voice=enVoice;
+   u.rate=1.0;u.pitch=1.0;u.volume=1;
+   speechSynthesis.speak(u);
+  }catch(e){}
+ };
+ if(delayMs)setTimeout(run,delayMs);else run();
 }
+
 async function reqWakeLock(){
  const el=$('#tm-wake');
  if(!('wakeLock' in navigator)){if(el)el.textContent='';return}
@@ -1354,64 +1452,63 @@ function relWakeLock(){
  const el=$('#tm-wake');if(el)el.textContent='';
 }
 
-const ORD=['pierwsza','druga','trzecia','czwarta','piąta','szósta'];
 function buildCircuitPhases(key){
  const ph=[];
  if(key==='w12'||key==='w34'){
   const sk=key==='w12'?20:30,ms=key==='w12'?40:30,ru=key==='w12'?40:45,mr=key==='w12'?20:15;
-  ph.push({name:'Przygotuj się',sub:'Złap skakankę · start za chwilę',sec:5,kind:'prep',say:'Przygotuj się. Runda pierwsza za pięć sekund.',r:1,tr:5});
+  ph.push({name:'Przygotuj się',sub:'Złap skakankę · start za chwilę',sec:5,kind:'prep',r:1,tr:5});
   for(let r=1;r<=5;r++){
-   const rw='Runda '+(ORD[r-1]||r)+'. ';
-   ph.push({name:'Skakanka',sub:'Lekki rytm · test mowy',sec:sk,kind:'work',say:rw+'Skakanka, '+sk+' sekund.',r,tr:5});
-   ph.push({name:'Marsz',sub:'Spokojny oddech',sec:ms,kind:'rest',say:'Marsz.',r,tr:5});
-   ph.push({name:'Ruch bez udaru',sub:'Wysokie kolana / stepowanie / shadowboxing',sec:ru,kind:'work',say:'Ruch bez udaru.',r,tr:5});
-   ph.push({name:'Marsz',sub:'Przygotuj kettlebell 12 kg',sec:mr,kind:'rest',say:'Marsz. Przygotuj kettlebell.',r,tr:5});
-   ph.push({name:'KB 12 kg — Lewa',sub:'Spokojny marsz po przekątnej',sec:20,kind:'work',say:'Kettlebell, lewa ręka.',r,tr:5});
-   ph.push({name:'KB 12 kg — Prawa',sub:'Zmiana ręki · marsz',sec:20,kind:'work',say:'Zmiana. Prawa ręka.',r,tr:5});
-   ph.push({name:'Marsz bez ciężaru',sub:r<5?'Odłóż KB · zaraz kolejna runda':'Ostatnie 20 s obwodu',sec:20,kind:'rest',say:'Odłóż kettlebell. Marsz.',r,tr:5});
+   const rs=r===5?'Final round':'Round '+r;
+   ph.push({name:'Skakanka',sub:'Lekki rytm · test mowy',sec:sk,kind:'work',roundSay:rs,r,tr:5});
+   ph.push({name:'Marsz',sub:'Spokojny oddech',sec:ms,kind:'rest',r,tr:5});
+   ph.push({name:'Ruch bez udaru',sub:'Wysokie kolana / stepowanie / shadowboxing',sec:ru,kind:'work',r,tr:5});
+   ph.push({name:'Marsz',sub:'Przygotuj kettlebell 12 kg',sec:mr,kind:'rest',r,tr:5});
+   ph.push({name:'KB 12 kg — Lewa',sub:'Spokojny marsz po przekątnej',sec:20,kind:'work',r,tr:5});
+   ph.push({name:'KB 12 kg — Prawa',sub:'Zmiana ręki · marsz',sec:20,kind:'work',r,tr:5});
+   ph.push({name:'Marsz bez ciężaru',sub:r<5?'Odłóż KB · zaraz kolejna runda':'Ostatnie 20 s obwodu',sec:20,kind:'rest',r,tr:5});
   }
-  return{title:key==='w12'?'Obwód Tyg. 1–2 (15 min)':'Obwód Tyg. 3–4 (15 min)',phases:ph,mode:'circuit',endSay:'Koniec obwodu! Świetna robota.'};
+  return{title:key==='w12'?'Obwód Tyg. 1–2 (15 min)':'Obwód Tyg. 3–4 (15 min)',phases:ph,mode:'circuit'};
  }
  if(key==='w58_5'||key==='w58_6'){
   const tr=key==='w58_6'?6:5;
-  ph.push({name:'Przygotuj się',sub:'Złap skakankę · start za chwilę',sec:5,kind:'prep',say:'Przygotuj się. Runda pierwsza za pięć sekund.',r:1,tr});
+  ph.push({name:'Przygotuj się',sub:'Złap skakankę · start za chwilę',sec:5,kind:'prep',r:1,tr});
   for(let r=1;r<=tr;r++){
-   const rw='Runda '+(ORD[r-1]||r)+'. ';
-   ph.push({name:'Skakanka',sub:'Równe tempo · test mowy',sec:35,kind:'work',say:rw+'Skakanka.',r,tr});
-   ph.push({name:'Marsz',sub:'Przygotuj kettlebell do swingu',sec:25,kind:'rest',say:'Marsz. Przygotuj kettlebell.',r,tr});
-   ph.push({name:'Swing KB (6–8 powt.)',sub:'Krótki dynamiczny zryw · czysta technika',sec:15,kind:'work',say:'Swing kettlebell, sześć do ośmiu powtórzeń.',r,tr});
-   ph.push({name:'Spokojny marsz',sub:'Zejdź z tętna · pełne zdania',sec:45,kind:'rest',say:'Odłóż kettlebell. Spokojny marsz.',r,tr});
-   ph.push({name:'Ruch bez udaru',sub:'Szybki marsz / shadowboxing / pajacyki krokowe',sec:45,kind:'work',say:'Ruch bez udaru.',r,tr});
-   ph.push({name:'Luz',sub:r<tr?'Złap skakankę na kolejną rundę':'Ostatnie 15 s',sec:15,kind:'rest',say:'Luz.',r,tr});
+   const rs=r===tr?'Final round':'Round '+r;
+   ph.push({name:'Skakanka',sub:'Równe tempo · test mowy',sec:35,kind:'work',roundSay:rs,r,tr});
+   ph.push({name:'Marsz',sub:'Przygotuj kettlebell do swingu',sec:25,kind:'rest',r,tr});
+   ph.push({name:'Swing KB (6–8 powt.)',sub:'Krótki dynamiczny zryw · czysta technika',sec:15,kind:'work',r,tr});
+   ph.push({name:'Spokojny marsz',sub:'Zejdź z tętna · pełne zdania',sec:45,kind:'rest',r,tr});
+   ph.push({name:'Ruch bez udaru',sub:'Szybki marsz / shadowboxing / pajacyki krokowe',sec:45,kind:'work',r,tr});
+   ph.push({name:'Luz',sub:r<tr?'Złap skakankę na kolejną rundę':'Ostatnie 15 s',sec:15,kind:'rest',r,tr});
   }
-  return{title:'Obwód Tyg. 5–8 ('+tr+' rund)',phases:ph,mode:'circuit',endSay:'Koniec obwodu! Świetna robota.'};
+  return{title:'Obwód Tyg. 5–8 ('+tr+' rund)',phases:ph,mode:'circuit'};
  }
  if(key==='carry30'||key==='carry40'||key==='carry50'){
   const s=Number(key.slice(5));
   return{
-   title:'Suitcase carry '+s+' s L/P',mode:'circuit',endSay:'Koniec serii suitcase carry.',
+   title:'Suitcase carry '+s+' s L/P',mode:'circuit',
    phases:[
-    {name:'Przygotuj się',sub:'Zacznij od słabszej strony',sec:5,kind:'prep',say:'Przygotuj się. Słabsza strona za pięć sekund.',r:1,tr:1},
-    {name:'Strona 1 (słabsza)',sub:'Pionowy tułów · szklanka na głowie',sec:s,kind:'work',say:'Start! Pierwsza strona, '+s+' sekund.',r:1,tr:1},
-    {name:'Zmiana ręki',sub:'Odłóż zawiasem i przełóż KB',sec:15,kind:'rest',say:'Odłóż kettlę. Zmiana ręki.',r:1,tr:1},
-    {name:'Strona 2',sub:'Ten sam czas · nie przechylaj się',sec:s,kind:'work',say:'Start! Druga strona.',r:1,tr:1}
+    {name:'Przygotuj się',sub:'Zacznij od słabszej strony',sec:5,kind:'prep',r:1,tr:2},
+    {name:'Strona 1 (słabsza)',sub:'Pionowy tułów · szklanka na głowie',sec:s,kind:'work',roundSay:'Side one',r:1,tr:2},
+    {name:'Zmiana ręki',sub:'Odłóż zawiasem i przełóż KB',sec:15,kind:'rest',r:1,tr:2},
+    {name:'Strona 2',sub:'Ten sam czas · nie przechylaj się',sec:s,kind:'work',roundSay:'Side two',r:2,tr:2}
    ]
   };
  }
  if(key==='breath'){
   const tr=16;
   for(let r=1;r<=tr;r++){
-   ph.push({name:'Wdech nosem',sub:'Spokojny, miękki wdech (~4 s)',sec:4,kind:'breath',say:r===1?'Połóż się wygodnie. Spokojny wdech nosem.':r%4===1?'Wdech nosem.':'',r,tr});
-   ph.push({name:'Luźny wydech',sub:'Długi, spokojny wydech (~7 s)',sec:7,kind:'breath',say:r===1?'Długi, luźny wydech.':r%4===1?'Długi wydech.':'',r,tr});
+   ph.push({name:'Wdech nosem',sub:'Spokojny, miękki wdech (~4 s)',sec:4,kind:'breath',r,tr});
+   ph.push({name:'Luźny wydech',sub:'Długi, spokojny wydech (~7 s)',sec:7,kind:'breath',r,tr});
   }
-  return{title:'Wyciszenie oddechowe (3 min)',phases:ph,mode:'breath',endSay:'Wyciszenie zakończone. Dobra sesja.'};
+  return{title:'Wyciszenie oddechowe (3 min)',phases:ph,mode:'breath'};
  }
  return null;
 }
 
 const TM={
- mode:'rest',title:'Przerwa 90 s',endSay:'Koniec przerwy, następna seria.',
- phases:[{name:'Przerwa 90 s',sub:'Swing KB · para B1–B2',sec:90,kind:'rest',say:'Przerwa, dziewięćdziesiąt sekund.'}],
+ mode:'rest',title:'Przerwa 90 s',
+ phases:[{name:'Przerwa 90 s',sub:'Swing KB · para B1–B2',sec:90,kind:'rest'}],
  idx:0,remainMs:90000,endAt:0,running:false,iv:null,lastSec:null
 };
 
@@ -1427,8 +1524,8 @@ function totalRemainMs(){
 }
 function loadRest(sec,lbl,sub,autoStart){
  stopTimer(true);
- TM.mode='rest';TM.title=lbl||('Przerwa '+sec+' s');TM.endSay='Koniec przerwy, następna seria.';
- TM.phases=[{name:TM.title,sub:sub||'Przerwa między seriami',sec,kind:'rest',say:sec>=120?'Przerwa '+(sec/60)+' minuty.':'Przerwa '+sec+' sekund.'}];
+ TM.mode='rest';TM.title=lbl||('Przerwa '+sec+' s');
+ TM.phases=[{name:TM.title,sub:sub||'Przerwa między seriami',sec,kind:'rest'}];
  TM.idx=0;TM.remainMs=sec*1000;TM.lastSec=sec;
  renderTimer();
  if(autoStart)startTimer();
@@ -1436,21 +1533,20 @@ function loadRest(sec,lbl,sub,autoStart){
 function loadCircuit(key,autoStart){
  const cfgC=buildCircuitPhases(key);if(!cfgC)return;
  stopTimer(true);
- TM.mode=cfgC.mode;TM.title=cfgC.title;TM.endSay=cfgC.endSay;
+ TM.mode=cfgC.mode;TM.title=cfgC.title;
  TM.phases=cfgC.phases;TM.idx=0;TM.remainMs=TM.phases[0].sec*1000;TM.lastSec=TM.phases[0].sec;
  renderTimer();
  if(autoStart)startTimer();
 }
 function announcePhase(ph){
  if(TM.mode==='breath'){
-  beep(ph.name.startsWith('Wdech')?420:320,0.22,0.14);
-  if(ph.say)speakPL(ph.say);
+  playSound(ph.name.startsWith('Wdech')?'breath_in':'breath_out');
   return;
  }
- if(ph.kind==='work')beep(880,0.18,0.32);
- else if(ph.kind==='rest')beep(560,0.16,0.25);
- else beep(660,0.12,0.22);
- if(ph.say)speakPL(ph.say);
+ if(ph.kind==='work')playSound('work');
+ else if(ph.kind==='rest'&&TM.mode!=='rest')playSound('rest');
+ else if(ph.kind==='prep')playSound('tick');
+ if(ph.roundSay)speakRoundEN(ph.roundSay,360);
 }
 function startTimer(){
  ensureAudio();
@@ -1461,9 +1557,12 @@ function startTimer(){
  TM.endAt=Date.now()+TM.remainMs;
  TM.lastSec=Math.ceil(TM.remainMs/1000);
  reqWakeLock();
- if(isFresh)announcePhase(TM.phases[TM.idx]);
+ if(isFresh){
+  if(TM.mode==='rest')playSound('tick');
+  else announcePhase(TM.phases[TM.idx]);
+ }
  clearInterval(TM.iv);
- TM.iv=setInterval(tickTimer,180);
+ TM.iv=setInterval(tickTimer,160);
  renderTimer();
 }
 function pauseTimer(){
@@ -1492,10 +1591,8 @@ function nextPhase(manual){
   renderTimer();
   return;
  }
- // Koniec całego timera
  TM.running=false;clearInterval(TM.iv);TM.iv=null;TM.remainMs=0;relWakeLock();
- beep(880,0.16,0.34,0);beep(1100,0.24,0.34,0.2);
- speakPL(TM.endSay);
+ playSound('finish');
  renderTimer();
 }
 function tickTimer(){
@@ -1504,10 +1601,7 @@ function tickTimer(){
  const whole=Math.ceil(TM.remainMs/1000);
  if(whole!==TM.lastSec){
   TM.lastSec=whole;
-  if(TM.mode!=='breath'){
-   if(whole===10&&TM.mode==='rest'&&TM.phases[0].sec>=30)speakPL('Dziesięć sekund.');
-   if(whole<=3&&whole>=1)beep(680,0.09,0.25);
-  }
+  if(TM.mode!=='breath'&&whole<=3&&whole>=1)playSound('tick');
  }
  if(TM.remainMs<=0){nextPhase(false);return}
  renderTimer();
@@ -1526,7 +1620,7 @@ function renderTimer(){
  const pct=ph.sec?Math.min(100,Math.max(0,(1-TM.remainMs/(ph.sec*1000))*100)):100;
  $('#tm-bar').style.width=pct+'%';
  const nxt=TM.phases[TM.idx+1];
- $('#tm-next').textContent=nxt?('Za chwilę: '+nxt.name+' ('+nxt.sec+' s) · Łącznie pozostało: '+fmtMMSS(totalRemainMs())):(TM.phases.length>1?'Ostatnia faza · Łącznie pozostało: '+fmtMMSS(totalRemainMs()):'Głos PL + pikanie 3–2–1 na koniec przerwy');
+ $('#tm-next').textContent=nxt?('Za chwilę: '+nxt.name+' ('+nxt.sec+' s) · Łącznie pozostało: '+fmtMMSS(totalRemainMs())):(TM.phases.length>1?'Ostatnia faza · Łącznie pozostało: '+fmtMMSS(totalRemainMs()):'3–2–1 tik + głośny potrójny buzzer na koniec przerwy');
  $('#tm-go').textContent=TM.running?'⏸ Pauza':(TM.remainMs<ph.sec*1000&&TM.remainMs>0?'▶ Wznów':'▶ Start');
  $('#tm-skip').style.display=TM.phases.length>1?'inline-flex':'none';
  $('#tm-minus').style.display=TM.mode==='rest'?'inline-flex':'none';
@@ -1566,16 +1660,29 @@ $('#tm-plus').addEventListener('click',()=>{
  else{TM.remainMs+=d;TM.phases[0].sec=Math.round(TM.remainMs/1000)}
  renderTimer();
 });
-$('#tm-voice').addEventListener('click',e=>{
- tmVoiceOn=!tmVoiceOn;e.currentTarget.classList.toggle('on',tmVoiceOn);e.currentTarget.setAttribute('aria-pressed',tmVoiceOn?'true':'false');
+const SOUND_MODES=[['buzzer','🔊 Buzzer (głośny)'],['gong','🔔 Gong bokserski'],['mute','🔇 Wyciszony']];
+$('#tm-sound').addEventListener('click',e=>{
+ const i=(SOUND_MODES.findIndex(x=>x[0]===soundMode)+1)%SOUND_MODES.length;
+ soundMode=SOUND_MODES[i][0];
+ e.currentTarget.textContent=SOUND_MODES[i][1];
+ e.currentTarget.classList.toggle('on',soundMode!=='mute');
+ e.currentTarget.setAttribute('aria-pressed',soundMode!=='mute'?'true':'false');
+ if(soundMode!=='mute')playSound('work');
 });
-$('#tm-beep').addEventListener('click',e=>{
- tmBeepOn=!tmBeepOn;e.currentTarget.classList.toggle('on',tmBeepOn);e.currentTarget.setAttribute('aria-pressed',tmBeepOn?'true':'false');
+$('#tm-round-en').addEventListener('click',e=>{
+ roundVoiceEN=!roundVoiceEN;
+ e.currentTarget.classList.toggle('on',roundVoiceEN);
+ e.currentTarget.setAttribute('aria-pressed',roundVoiceEN?'true':'false');
 });
-$('#tm-test').addEventListener('click',()=>{
+$('#tm-test-buzz').addEventListener('click',()=>{
  ensureAudio();
- beep(680,0.09,0.28,0);beep(880,0.16,0.32,0.16);
- speakPL('Głośnik gotowy. Trzy, dwa, jeden, start!');
+ playSound('work');
+ setTimeout(()=>playSound('rest'),700);
+});
+$('#tm-test-en').addEventListener('click',()=>{
+ const prev=roundVoiceEN;roundVoiceEN=true;
+ speakRoundEN('Round two',0);
+ roundVoiceEN=prev;
 });
 for(const b of $$('[data-rest]'))b.addEventListener('click',()=>loadRest(Number(b.dataset.rest),b.dataset.lbl,b.dataset.sub,true));
 for(const b of $$('[data-circ]'))b.addEventListener('click',()=>loadCircuit(b.dataset.circ,true));
@@ -1583,7 +1690,7 @@ $('#mini-tm-open').addEventListener('click',()=>setTab('timer'));
 $('#mini-tm-toggle').addEventListener('click',()=>TM.running?pauseTimer():startTimer());
 $('#mini-tm-stop').addEventListener('click',()=>stopTimer(false));
 
-// --- Eventy aplikacji ---
+// --- Eventy główne ---
 $('#btn-top-sync').addEventListener('click',()=>setTab('sync'));
 $('#btn-top-today').addEventListener('click',async()=>{
  const td=todayYMD();
@@ -1592,9 +1699,8 @@ $('#btn-top-today').addEventListener('click',async()=>{
  const nx=IDS.find(id=>sdate(id)>parseYMD(td))||IDS.find(id=>!isDone(logs[id]))||'w1-1';
  const sd=sdate(nx);
  await goToSession(nx,true);
- showToast('Dziś dzień wolny — otwarto najbliższą sesję ('+WD_S[wdPL(sd)]+', '+dm(sd)+').');
+ showToast('Dziś dzień wolny — wybrano najbliższą sesję ('+WD_S[wdPL(sd)]+', '+dm(sd)+').');
 });
-$('#btn-plan-go').addEventListener('click',()=>setTab('sesja'));
 
 $('#cfg-start').addEventListener('change',e=>{if(!e.target.value)return;cfg.start=e.target.value;applyScheduleChange()});
 $('#cfg-time').addEventListener('change',e=>{cfg.time=e.target.value||'18:00';applyScheduleChange()});
@@ -1623,27 +1729,24 @@ $('#grid').addEventListener('click',e=>{
 
 $('#det').addEventListener('input',()=>{dirty=true;syncQChips();putDraft()});
 $('#det').addEventListener('click',e=>{
- const go=e.target.closest('[data-go]');if(go){goToSession(go.dataset.go,false);window.scrollTo({top:0,behavior:'auto'});return}
- if(e.target.id==='btn-open-grid'){setTab('plan');return}
+ const go=e.target.closest('[data-go]');if(go){goToSession(go.dataset.go,true);return}
+ if(e.target.id==='btn-up-grid'||e.target.closest('[data-scroll-top]')){smoothScroll($('#hero-grid'));return}
  if(e.target.id==='save'){save();return}
  if(e.target.id==='clear-sess'){clearSession();return}
  if(e.target.id==='btn-ics-one'){downloadText('Trening_'+cur+'.ics',buildICS([cur]),'text/calendar;charset=utf-8');return}
 
- // Kopiuj ciężar z poprzedniej sesji
  const cp=e.target.closest('[data-copy-ex]');
  if(cp){
   const inp=$('#f-'+cp.dataset.copyEx+'-kg');
   if(inp){inp.value=cp.dataset.copyKg;dirty=true;putDraft();showToast('Wpisano ciężar: '+cp.dataset.copyKg)}
   return;
  }
- // Kółka serii S1..Sn
  const sb=e.target.closest('.set-b');
  if(sb){
   const on=!sb.classList.contains('on');
   sb.classList.toggle('on',on);sb.setAttribute('aria-pressed',on?'true':'false');
   dirty=true;putDraft();return;
  }
- // Szybki start przerwy z ćwiczenia
  const rb=e.target.closest('[data-start-rest]');
  if(rb){
   const sec=Number(rb.dataset.startRest)||90;
@@ -1651,13 +1754,11 @@ $('#det').addEventListener('click',e=>{
   showToast('Start przerwy: '+(sec>=120?(sec/60)+' min':sec+' s')+' (pasek na dole)');
   return;
  }
- // Start obwodu / wyciszenia z karty sesji
  const lc=e.target.closest('[data-launch-circ]');
  if(lc){
   loadCircuit(lc.dataset.launchCirc,false);
   setTab('timer');return;
  }
- // Odhaczanie rozgrzewki
  const pi=e.target.closest('.prep-item');
  if(pi&&!e.target.closest('a')){
   const on=!pi.classList.contains('done');
@@ -1665,7 +1766,6 @@ $('#det').addEventListener('click',e=>{
   pi.querySelector('.prep-chk').textContent=on?'✓':'';
   dirty=true;putDraft();return;
  }
- // Szybkie pigułki Po sesji
  const qc=e.target.closest('.qchip');
  if(qc){
   const grp=qc.closest('.qchips'),inp=$('#'+grp.dataset.qfor);
