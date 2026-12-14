@@ -17,8 +17,6 @@
  --ink:#f5f7fa;
  --mut:rgba(255,255,255,0.52);
  --mut2:rgba(255,255,255,0.34);
- --glass:rgba(255,255,255,0.05);
- --glass2:rgba(255,255,255,0.09);
  --line:rgba(255,255,255,0.09);
  --line2:rgba(255,255,255,0.16);
  --blue:#60a5fa;--blueGlow:rgba(37,99,235,0.28);
@@ -26,7 +24,7 @@
  --yel:#fbbf24;--yelGlow:rgba(245,158,11,0.28);
  --cya:#38bdf8;--cyaGlow:rgba(14,165,233,0.22);
  --red:#f87171;
- --aura:rgba(59,130,246,0.10);
+ --aura:rgba(59,130,246,0.09);
  --barA:#3b82f6;--barB:#93c5fd;
 }
 *{box-sizing:border-box;margin:0;padding:0;min-width:0;user-select:none;-webkit-user-select:none}
@@ -38,12 +36,11 @@ html,body{
 }
 .num{font-variant-numeric:tabular-nums}
 .ic{width:1.1em;height:1.1em;display:inline-block;flex-shrink:0;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
-.ic.f{fill:currentColor;stroke:none}
 
-/* Fullscreen ambient 16:9 canvas with TV overscan safe margin */
+/* Fullscreen ambient 16:9 canvas (Propozycja 2: Zero bottom dock + TV overscan margin) */
 .tv{
  width:100vw;height:100vh;
- padding:3.4vh 4.2vw 3.2vh;
+ padding:3.6vh 4.4vw 3.4vh;
  display:flex;flex-direction:column;justify-content:space-between;
  position:relative;
  background:radial-gradient(ellipse 78% 66% at 50% 48%, var(--aura) 0%, rgba(8,11,18,0.18) 54%, #030406 100%),#030406;
@@ -54,41 +51,52 @@ html,body{
 .tv.st-prep{--aura:var(--yelGlow);--barA:#d97706;--barB:#fde68a}
 .tv.st-warn{--aura:rgba(245,158,11,0.38);--barA:#f59e0b;--barB:#fef08a}
 .tv.st-breath{--aura:var(--cyaGlow);--barA:#0284c7;--barB:#7dd3fc}
-.tv.st-done{--aura:rgba(16,185,129,0.22);--barA:#10b981;--barB:#6ee7b7}
+.tv.st-done{--aura:rgba(16,185,129,0.20);--barA:#10b981;--barB:#6ee7b7}
 
-/* Ultra-minimal Top Status Line (no buttons cluttering the wall!) */
+/* TOP LINE: Left = Session + Time, Right = Gently Faded Next Exercise */
 .top{
- display:flex;align-items:center;justify-content:space-between;gap:18px;
- font-size:clamp(13px,1.2vw,18px);font-weight:500;color:var(--mut);
- letter-spacing:-0.005em;cursor:pointer;z-index:5;
+ display:flex;align-items:center;justify-content:space-between;gap:20px;
+ font-size:clamp(13px,1.2vw,18px);font-weight:500;z-index:5;
 }
-.top-l{display:flex;align-items:center;gap:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.top-l strong{color:rgba(255,255,255,0.82);font-weight:600}
-.seg-dots{display:flex;align-items:center;gap:7px;flex-shrink:0}
-.seg-dots i{display:block;height:4px;width:clamp(16px,2vw,28px);border-radius:99px;background:rgba(255,255,255,0.14);transition:all .2s}
-.seg-dots i.done{background:var(--grn)}
-.seg-dots i.now{width:clamp(28px,3.2vw,44px);background:#fff;box-shadow:0 0 12px rgba(255,255,255,0.4)}
-.top-r{display:flex;align-items:center;gap:12px;flex-shrink:0;color:rgba(255,255,255,0.72)}
+.top-l{
+ display:inline-flex;align-items:center;gap:10px;color:var(--mut);
+ cursor:pointer;padding:6px 12px 6px 8px;border-radius:999px;
+ transition:background .15s,color .15s;white-space:nowrap;
+}
+.top-l:hover{background:rgba(255,255,255,0.07);color:#fff}
+.top-l strong{color:rgba(255,255,255,0.84);font-weight:600}
 .sync-dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,0.28);flex-shrink:0}
 .sync-dot.ok{background:var(--grn);box-shadow:0 0 10px rgba(52,211,153,0.75)}
 .sync-dot.off{background:var(--yel)}
 .sync-dot.err{background:var(--red)}
-.menu-cue{font-size:0.82em;color:var(--mut2);padding:3px 9px;border-radius:999px;border:1px solid rgba(255,255,255,0.08)}
+.menu-cue{font-size:0.8em;color:var(--mut2);margin-left:4px}
 
-/* MAIN CENTER VIEW (Apple StandBy / Watch Ultra monumental focus) */
+.top-next{
+ background:transparent;border:1px solid transparent;border-radius:999px;
+ padding:6px 14px;cursor:pointer;
+ font:500 clamp(13px,1.25vw,18px) inherit;
+ color:rgba(255,255,255,0.36);white-space:nowrap;
+ display:inline-flex;align-items:center;gap:7px;
+ transition:color .16s,background .16s,border-color .16s;
+}
+.top-next b{color:rgba(255,255,255,0.58);font-weight:600;transition:color .16s}
+.top-next:hover{background:rgba(255,255,255,0.07);border-color:rgba(255,255,255,0.16);color:rgba(255,255,255,0.72)}
+.top-next:hover b{color:#fff}
+
+/* MAIN CENTER VIEW */
 .center{
  flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
- text-align:center;position:relative;padding:1vh 0;cursor:pointer;
+ text-align:center;position:relative;padding:1vh 2vw;cursor:pointer;
 }
 
-/* Phase Pill right in Main View (per user's direction!) */
+/* Centered Phase Pill on Main View */
 .phase-pill{
  display:inline-flex;align-items:center;gap:8px;
  padding:6px 18px;border-radius:999px;
  font-size:clamp(12px,1.15vw,17px);font-weight:650;letter-spacing:0.10em;text-transform:uppercase;
- background:rgba(255,255,255,0.07);color:rgba(255,255,255,0.78);
+ background:rgba(255,255,255,0.065);color:rgba(255,255,255,0.78);
  border:1px solid rgba(255,255,255,0.13);
- margin-bottom:2vh;transition:all .22s;
+ margin-bottom:2.2vh;transition:all .22s;
 }
 .tv.st-rest .phase-pill{background:rgba(59,130,246,0.16);color:#93c5fd;border-color:rgba(96,165,250,0.34)}
 .tv.st-work .phase-pill{background:rgba(16,185,129,0.18);color:#6ee7b7;border-color:rgba(52,211,153,0.38)}
@@ -97,20 +105,39 @@ html,body{
 .tv.st-done .phase-pill{background:rgba(16,185,129,0.2);color:#6ee7b7;border-color:rgba(52,211,153,0.4)}
 .pdot{width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 8px currentColor}
 
-.ex-head{
- display:inline-flex;align-items:center;justify-content:center;gap:12px;
- font-size:clamp(24px,3.1vw,46px);font-weight:650;letter-spacing:-0.025em;line-height:1.08;
- color:rgba(255,255,255,0.95);max-width:86vw;
+/* MODE A: PURE EXERCISE VIEW (NO CLOCK for strength/power when not resting!) */
+.ex-view{display:flex;flex-direction:column;align-items:center;gap:1.8vh;max-width:82vw}
+.ex-hero{
+ display:inline-flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;
+ font-size:clamp(38px,5.8vw,86px);font-weight:700;letter-spacing:-0.035em;line-height:1.02;
+ color:#ffffff;
 }
-.ex-tag{
- font-size:0.46em;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;
- padding:5px 11px;border-radius:9px;
+.ex-hero .ex-tag{
+ font-size:0.32em;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;
+ padding:7px 14px;border-radius:12px;
  background:rgba(255,255,255,0.12);color:#fff;flex-shrink:0;
 }
+.ex-dose-big{
+ font-size:clamp(20px,2.3vw,34px);font-weight:600;letter-spacing:-0.015em;
+ color:rgba(255,255,255,0.78);
+ display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;
+}
+.ex-dose-big b{color:#93c5fd;font-weight:650}
 
+/* MODE B: TIMED / ACTIVE REST VIEW (Monumental Apple StandBy Clock) */
+.clock-view{display:flex;flex-direction:column;align-items:center;width:100%}
+.ex-head{
+ display:inline-flex;align-items:center;justify-content:center;gap:12px;
+ font-size:clamp(22px,2.8vw,42px);font-weight:650;letter-spacing:-0.025em;line-height:1.08;
+ color:rgba(255,255,255,0.94);max-width:82vw;
+}
+.ex-head .ex-tag{
+ font-size:0.46em;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;
+ padding:5px 11px;border-radius:9px;background:rgba(255,255,255,0.12);color:#fff;flex-shrink:0;
+}
 .clock{
- font-size:clamp(112px,21vw,292px);font-weight:700;letter-spacing:-0.048em;line-height:0.88;
- color:#ffffff;margin:1.6vh 0 2.6vh;
+ font-size:clamp(112px,21vw,286px);font-weight:700;letter-spacing:-0.048em;line-height:0.88;
+ color:#ffffff;margin:1.8vh 0 2.6vh;
  text-shadow:0 12px 48px rgba(0,0,0,0.45);
  transition:color .2s;
 }
@@ -118,49 +145,47 @@ html,body{
 .tv.st-warn .clock{color:#fef9c3;text-shadow:0 12px 48px rgba(245,158,11,0.36)}
 .tv.st-breath .clock{color:#e0f2fe}
 
-.bar-bg{width:min(68%,840px);height:6px;border-radius:99px;background:rgba(255,255,255,0.11);overflow:hidden}
+.bar-bg{width:min(66%,820px);height:6px;border-radius:99px;background:rgba(255,255,255,0.11);overflow:hidden}
 .bar{
  height:100%;width:0%;border-radius:99px;
  background:linear-gradient(90deg,var(--barA),var(--barB));
- box-shadow:0 0 18px var(--barA);
- transition:width .15s linear;
+ box-shadow:0 0 18px var(--barA);transition:width .15s linear;
 }
-
 .sub-row{
- margin-top:2vh;font-size:clamp(15px,1.55vw,23px);font-weight:500;
+ margin-top:2vh;font-size:clamp(15px,1.5vw,22px);font-weight:500;
  color:rgba(255,255,255,0.62);display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;
- max-width:84vw;
+ max-width:80vw;
 }
 .sub-row b{color:rgba(255,255,255,0.92);font-weight:600}
 .sub-sep{opacity:0.35}
-.ok-whisper{
- margin-top:1.6vh;font-size:clamp(12px,1.1vw,16px);color:rgba(255,255,255,0.42);
- display:inline-flex;align-items:center;gap:8px;letter-spacing:0.01em;
-}
-.ok-whisper b{
- padding:2px 9px;border-radius:6px;background:rgba(255,255,255,0.12);color:#fff;
- font-size:0.9em;font-weight:650;
+
+/* Clean full-width external cue pill (NEVER truncated!) */
+.cue-pill{
+ margin-top:2vh;padding:1.2vh 2vw;border-radius:16px;
+ background:rgba(255,255,255,0.038);border:1px solid rgba(255,255,255,0.08);
+ font-size:clamp(15px,1.45vw,21px);color:rgba(255,255,255,0.72);line-height:1.38;
+ max-width:min(780px,78vw);
 }
 
-/* Warm-up (Przygotowanie) interactive checklist card inside center */
+/* MODE C: WARM-UP CHECKLIST (zero bottom dock, zero 1–5 circles!) */
 .prep-wrap{
- width:min(860px,86vw);text-align:left;
- background:rgba(255,255,255,0.035);border:1px solid rgba(255,255,255,0.09);
- border-radius:26px;padding:2.6vh 2.6vw;
+ width:min(820px,80vw);text-align:left;display:flex;flex-direction:column;gap:1.1vh;
 }
-.prep-wrap h2{font-size:clamp(24px,2.6vw,36px);font-weight:650;letter-spacing:-0.025em;margin-bottom:1.6vh;color:#fff}
+.prep-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.prep-top h2{font-size:clamp(28px,3.2vw,44px);font-weight:700;letter-spacing:-0.03em;color:#fff}
+.prep-top span{font-size:clamp(13px,1.25vw,18px);color:var(--mut)}
+.prep-note{font-size:clamp(14px,1.3vw,19px);color:rgba(255,255,255,0.48);margin-bottom:0.8vh;line-height:1.35}
 .prep-ul{display:grid;gap:0.9vh}
 .pitem{
- width:100%;text-align:left;background:rgba(255,255,255,0.03);
- border:1px solid rgba(255,255,255,0.07);border-radius:14px;
- padding:1.1vh 1.2vw;color:rgba(255,255,255,0.88);cursor:pointer;
+ width:100%;text-align:left;background:rgba(255,255,255,0.035);
+ border:1px solid rgba(255,255,255,0.08);border-radius:14px;
+ padding:1.2vh 1.3vw;color:rgba(255,255,255,0.88);cursor:pointer;
  font:500 clamp(15px,1.4vw,20px)/1.3 inherit;
  display:flex;align-items:center;gap:14px;
  transition:background .14s,border-color .14s,color .14s;
 }
 .pitem:hover{background:rgba(255,255,255,0.10);border-color:rgba(255,255,255,0.24);color:#fff}
-.pitem.next{background:rgba(96,165,250,0.09);border-color:rgba(96,165,250,0.28);color:#fff}
-.pitem.done{background:rgba(52,211,153,0.07);border-color:rgba(52,211,153,0.22);color:rgba(255,255,255,0.52)}
+.pitem.done{background:rgba(52,211,153,0.07);border-color:rgba(52,211,153,0.22);color:rgba(255,255,255,0.48)}
 .pitem.done .ptxt{text-decoration:line-through;text-decoration-color:rgba(110,231,183,0.45)}
 .pitem.done.foc .ptxt{color:rgba(255,255,255,0.92)!important}
 .pchk{
@@ -169,64 +194,108 @@ html,body{
  display:grid;place-items:center;font-size:13px;font-weight:700;color:transparent;
  transition:all .14s;
 }
-.pitem.next .pchk{border-color:#93c5fd}
 .pitem.done .pchk{background:var(--grn);border-color:var(--grn);color:#042415}
 
-/* BOTTOM FLOATING tvOS DOCK */
-.dock{
- display:flex;align-items:center;justify-content:space-between;gap:16px;
- background:rgba(255,255,255,0.048);border:1px solid rgba(255,255,255,0.095);
- border-radius:999px;padding:10px 18px;z-index:5;
- backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
- transition:border-color .2s,background .2s;
+/* CLEAN BOTTOM AREA: ONLY subtle inline Sets/Rounds + Undo (ZERO heavy dock bar!) */
+.foot{
+ display:flex;flex-direction:column;align-items:center;gap:1.2vh;min-height:44px;z-index:5;
 }
-.dock.z-foc{border-color:rgba(255,255,255,0.24);background:rgba(255,255,255,0.07)}
-.dock-l{display:flex;align-items:center;gap:8px;flex-shrink:0}
-.sdot{
- min-width:38px;height:38px;padding:0 10px;border-radius:999px;border:1.5px solid rgba(255,255,255,0.14);
- background:rgba(255,255,255,0.06);color:rgba(255,255,255,0.68);
+.sets-bar{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.spill{
+ height:38px;padding:0 16px;border-radius:999px;
+ border:1.5px solid rgba(255,255,255,0.13);
+ background:rgba(255,255,255,0.055);color:rgba(255,255,255,0.62);
  font:650 clamp(13px,1.15vw,16px) inherit;cursor:pointer;
- display:inline-flex;align-items:center;justify-content:center;gap:4px;
+ display:inline-flex;align-items:center;gap:6px;white-space:nowrap;
  transition:all .15s;
 }
-.sdot:hover{background:rgba(255,255,255,0.14);border-color:rgba(255,255,255,0.34);color:#fff}
-.sdot.done{background:var(--grn);border-color:var(--grn);color:#042415;font-weight:700}
-.sdot.done:hover{background:#4ade80;border-color:#4ade80;color:#042415}
-.sdot.now{background:rgba(255,255,255,0.2);border-color:rgba(255,255,255,0.65);color:#fff;font-weight:700}
-.dbtn{
- height:38px;padding:0 14px;border-radius:999px;border:1.5px solid rgba(255,255,255,0.14);
- background:transparent;color:rgba(255,255,255,0.82);
- font:600 clamp(12px,1.1vw,15px) inherit;cursor:pointer;
- display:inline-flex;align-items:center;gap:6px;white-space:nowrap;
- transition:all .14s;
-}
-.dbtn:hover:not(:disabled){background:rgba(255,255,255,0.11);border-color:rgba(255,255,255,0.3);color:#fff}
-.dbtn:disabled{opacity:0.32;cursor:default}
-.dbtn.undo{margin-left:4px;border-color:rgba(255,255,255,0.16);color:rgba(255,255,255,0.82)}
-.dbtn.undo:disabled{opacity:0.28;cursor:default}
-.dock-mid{
- flex:1;text-align:center;font-size:clamp(13px,1.2vw,17px);color:rgba(255,255,255,0.7);
- white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 8px;
-}
-.dock-r{display:flex;align-items:center;gap:8px;flex-shrink:0}
-.dock-next-lbl{font-size:clamp(12px,1.1vw,16px);color:rgba(255,255,255,0.62);white-space:nowrap}
-.dock-next-lbl b{color:#fff;font-weight:600}
+.spill:hover:not(:disabled){background:rgba(255,255,255,0.12);border-color:rgba(255,255,255,0.3);color:#fff}
+.spill.done{background:rgba(52,211,153,0.16);border-color:rgba(52,211,153,0.38);color:#6ee7b7}
+.spill.done:hover{background:rgba(52,211,153,0.26);color:#a7f3d0}
+.spill.now{background:rgba(255,255,255,0.14);border-color:rgba(255,255,255,0.52);color:#fff}
+.spill.active-run{background:rgba(52,211,153,0.22);border-color:#34d399;color:#ecfdf5;box-shadow:0 0 18px rgba(52,211,153,0.28)}
+.spill.undo{margin-left:6px;background:transparent;color:rgba(255,255,255,0.58);border-color:rgba(255,255,255,0.14)}
+.spill.undo:disabled{opacity:0.25;cursor:default}
+.spill.static{cursor:default;pointer-events:none}
 
-/* Subtle Apple tvOS Focus Ring (crisp frosted highlight — always 100% readable, zero glare) */
+.whisper{
+ font-size:clamp(11px,1vw,14px);color:rgba(255,255,255,0.30);letter-spacing:0.01em;
+ text-align:center;
+}
+.whisper b{color:rgba(255,255,255,0.58);font-weight:600}
+
+/* RIGHT EDGE TAB (Propozycja 2: subtle Apple Control Center notch — hover/click slides Session Peek) */
+.edge-wrap{
+ position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:35;
+ display:flex;align-items:center;gap:10px;padding:16px 0 16px 18px;cursor:pointer;
+}
+.edge-lbl{
+ font-size:clamp(11px,0.95vw,13px);font-weight:550;color:rgba(255,255,255,0.30);
+ white-space:nowrap;transition:color .16s;
+}
+.edge-wrap:hover .edge-lbl{color:rgba(255,255,255,0.75)}
+.edge-tab{
+ background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-right:0;
+ border-radius:16px 0 0 16px;padding:14px 9px;
+ display:flex;flex-direction:column;align-items:center;gap:6px;
+ backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+ transition:background .16s,border-color .16s;
+}
+.edge-wrap:hover .edge-tab{background:rgba(255,255,255,0.12);border-color:rgba(255,255,255,0.28)}
+.edge-tab i{display:block;width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,0.22);transition:all .2s}
+.edge-tab i.done{background:var(--grn)}
+.edge-tab i.now{height:18px;border-radius:4px;background:#fff;box-shadow:0 0 10px rgba(255,255,255,0.45)}
+
+/* FLOATING RIGHT SESSION DRAWER (slides smoothly from right edge on hover or ↑ → Kolejka) */
+.peek{
+ position:fixed;right:1.8vw;top:50%;transform:translate(20px,-50%);z-index:45;
+ width:min(380px,86vw);max-height:76vh;overflow:auto;
+ background:rgba(15,18,26,0.94);border:1px solid rgba(255,255,255,0.16);
+ backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px);
+ border-radius:24px;padding:16px 15px 14px;
+ box-shadow:0 28px 72px rgba(0,0,0,0.78);
+ opacity:0;pointer-events:none;
+ transition:opacity .18s ease,transform .2s ease;
+}
+.peek.show{opacity:1;transform:translate(0,-50%);pointer-events:auto}
+.peek-h{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 8px 11px;border-bottom:1px solid rgba(255,255,255,0.08);margin-bottom:8px}
+.peek-h strong{font-size:15px;font-weight:650;color:#fff;letter-spacing:-0.01em}
+.peek-rem{font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;background:rgba(96,165,250,0.16);color:#93c5fd}
+.peek-rem.all-done{background:rgba(52,211,153,0.18);color:#6ee7b7}
+.peek-list{display:flex;flex-direction:column;gap:4px}
+.prow{
+ width:100%;text-align:left;background:transparent;border:1px solid transparent;
+ border-radius:12px;padding:9px 11px;color:rgba(255,255,255,0.82);cursor:pointer;
+ display:flex;align-items:center;gap:10px;font:550 14px/1.2 inherit;
+ transition:all .12s;
+}
+.prow:hover{background:rgba(255,255,255,0.10);border-color:rgba(255,255,255,0.2);color:#fff}
+.prow:hover .ptag,.prow:hover .pst{color:rgba(255,255,255,0.78)}
+.prow .ptag{font-size:11px;font-weight:700;letter-spacing:0.05em;width:34px;flex-shrink:0;color:rgba(255,255,255,0.45)}
+.prow .pnm{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prow .pst{font-size:12.5px;font-weight:600;color:rgba(255,255,255,0.5);flex-shrink:0}
+.prow.done{color:rgba(110,231,183,0.55)}
+.prow.done .ptag,.prow.done .pst{color:rgba(110,231,183,0.7)}
+.prow.now{background:rgba(255,255,255,0.12);border-color:rgba(255,255,255,0.2);color:#fff;font-weight:650}
+.prow.now .ptag{color:#93c5fd}
+.prow.now .pst{color:#fff}
+.peek-f{padding:9px 8px 0;margin-top:6px;border-top:1px solid rgba(255,255,255,0.07);font-size:11.5px;color:var(--mut2);display:flex;justify-content:space-between}
+
+/* Subtle non-glaring Apple tvOS Focus Ring */
 .foc{
  outline:none!important;
  background:rgba(255,255,255,0.16)!important;color:#ffffff!important;border-color:rgba(255,255,255,0.78)!important;
  box-shadow:0 0 0 2px rgba(255,255,255,0.18),0 8px 24px rgba(0,0,0,0.45)!important;
  transform:scale(1.025);
 }
-.foc small,.foc .st,.foc .tag,.foc .ptag,.foc .pst,.foc .dock-next-lbl{color:rgba(255,255,255,0.78)!important}
-.foc b,.foc .pnm,.foc .dock-next-lbl b{color:#ffffff!important}
-.sdot.done.foc{background:var(--grn)!important;color:#042415!important;border-color:#ffffff!important}
+.foc small,.foc .ptag,.foc .pst{color:rgba(255,255,255,0.82)!important}
+.foc b,.foc .pnm{color:#ffffff!important}
+.spill.done.foc{background:rgba(52,211,153,0.34)!important;color:#ffffff!important;border-color:#ffffff!important}
 
-/* SLIDE-DOWN tvOS COMMAND BAR (hidden until ↑ / Menu) */
+/* SLIDE-DOWN tvOS COMMAND MENU (↑) */
 .menu-sheet{
- position:fixed;left:4.2vw;right:4.2vw;top:2.4vh;z-index:40;
- background:rgba(18,21,29,0.92);border:1px solid rgba(255,255,255,0.16);
+ position:fixed;left:4.4vw;right:4.4vw;top:2.4vh;z-index:40;
+ background:rgba(18,21,29,0.94);border:1px solid rgba(255,255,255,0.16);
  backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px);
  border-radius:22px;padding:14px 18px;
  box-shadow:0 24px 60px rgba(0,0,0,0.72);
@@ -246,41 +315,6 @@ html,body{
 .mitem:hover{background:rgba(255,255,255,0.12);border-color:rgba(255,255,255,0.28);color:#fff}
 .mitem.on{background:rgba(59,130,246,0.2);border-color:rgba(96,165,250,0.45);color:#dbeafe}
 .menu-hint{font-size:12px;color:var(--mut);white-space:nowrap}
-
-/* FLOATING SESSION PEEK (hover on Mac/AirMouse OR focus on Xiaomi remote!) */
-.peek{
- position:fixed;right:4.2vw;bottom:calc(3.2vh + 72px);z-index:45;
- width:min(380px,88vw);max-height:64vh;overflow:auto;
- background:rgba(16,19,27,0.92);border:1px solid rgba(255,255,255,0.16);
- backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px);
- border-radius:22px;padding:14px 14px 12px;
- box-shadow:0 24px 64px rgba(0,0,0,0.72);
- opacity:0;transform:translateY(12px) scale(0.98);pointer-events:none;
- transition:opacity .18s ease,transform .18s ease;
-}
-.peek.show{opacity:1;transform:translateY(0) scale(1);pointer-events:auto}
-.peek-h{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 8px 10px;border-bottom:1px solid rgba(255,255,255,0.08);margin-bottom:8px}
-.peek-h strong{font-size:14px;font-weight:650;color:#fff;letter-spacing:-0.01em}
-.peek-rem{font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:999px;background:rgba(96,165,250,0.16);color:#93c5fd}
-.peek-rem.all-done{background:rgba(52,211,153,0.18);color:#6ee7b7}
-.peek-list{display:flex;flex-direction:column;gap:4px}
-.prow{
- width:100%;text-align:left;background:transparent;border:1px solid transparent;
- border-radius:12px;padding:8px 11px;color:rgba(255,255,255,0.82);cursor:pointer;
- display:flex;align-items:center;gap:9px;font:550 13.5px/1.2 inherit;
- transition:all .12s;
-}
-.prow:hover{background:rgba(255,255,255,0.10);border-color:rgba(255,255,255,0.18);color:#fff}
-.prow:hover .ptag,.prow:hover .pst{color:rgba(255,255,255,0.78)}
-.prow .ptag{font-size:10.5px;font-weight:700;letter-spacing:0.05em;width:32px;flex-shrink:0;color:rgba(255,255,255,0.45)}
-.prow .pnm{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.prow .pst{font-size:12px;font-weight:600;color:rgba(255,255,255,0.48);flex-shrink:0}
-.prow.done{color:rgba(110,231,183,0.52)}
-.prow.done .ptag,.prow.done .pst{color:rgba(110,231,183,0.68)}
-.prow.now{background:rgba(255,255,255,0.12);border-color:rgba(255,255,255,0.18);color:#fff;font-weight:650}
-.prow.now .ptag{color:#93c5fd}
-.prow.now .pst{color:#fff}
-.peek-f{padding:8px 8px 0;margin-top:6px;border-top:1px solid rgba(255,255,255,0.07);font-size:11px;color:var(--mut2);display:flex;justify-content:space-between}
 
 /* MODALS (Wybór dnia, Szybkie timery, Sync) */
 .modal-bg{
@@ -302,7 +336,6 @@ html,body{
 .mgrid{display:grid;gap:10px}
 .mgrid.days{grid-template-columns:repeat(6,minmax(0,1fr))}
 .mgrid.presets{grid-template-columns:repeat(3,minmax(0,1fr))}
-.mgrid.queue{grid-template-columns:1fr;gap:7px}
 .mbtn{
  background:rgba(255,255,255,0.045);border:1px solid rgba(255,255,255,0.1);
  border-radius:16px;padding:12px 15px;color:#fff;cursor:pointer;text-align:left;
@@ -314,11 +347,6 @@ html,body{
 .mbtn.cur{background:rgba(59,130,246,0.18);border-color:rgba(96,165,250,0.45)}
 .mbtn.done{border-color:rgba(52,211,153,0.38);background:rgba(16,185,129,0.11)}
 .mbtn.today{box-shadow:inset 0 0 0 1.5px var(--yel)}
-.qrow{flex-direction:row;align-items:center;justify-content:space-between;gap:14px;padding:13px 18px}
-.qrow .tag{font-size:12px;font-weight:700;letter-spacing:0.06em;opacity:0.6;width:44px;flex-shrink:0}
-.qrow .nm{flex:1;font-size:clamp(15px,1.35vw,19px)}
-.qrow .st{font-size:14px;font-weight:600;color:var(--mut)}
-.qrow.done .st{color:var(--grn)}
 
 .sync-form{display:grid;gap:12px;max-width:640px}
 .sync-form label{display:block;font-size:13px;color:var(--mut);margin-bottom:5px}
@@ -330,7 +358,7 @@ html,body{
 .sync-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
 .sync-st{padding:11px 15px;border-radius:14px;background:rgba(255,255,255,0.04);border:1px solid var(--line);color:rgba(255,255,255,0.78);font-size:14px}
 
-/* ALWAYS-ON APPLE STANDBY OVERLAY (pure #000 + huge calm wall clock + subtle burn-in drift) */
+/* ALWAYS-ON APPLE STANDBY OVERLAY */
 .standby{
  position:fixed;inset:0;z-index:85;background:#000000;
  display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;
@@ -349,7 +377,7 @@ html,body{
 .sb-next b{color:rgba(255,255,255,0.92);font-weight:600}
 .sb-hint{position:fixed;bottom:3.6vh;font-size:13px;color:rgba(255,255,255,0.24)}
 
-/* Toast pill */
+/* Toast */
 .toast{
  position:fixed;left:50%;top:9.5vh;transform:translateX(-50%);z-index:90;
  background:rgba(28,33,44,0.94);border:1px solid rgba(255,255,255,0.18);color:#fff;
@@ -360,8 +388,7 @@ html,body{
 .toast.show{display:block}
 
 @media(max-width:860px){
- .dock{flex-wrap:wrap;border-radius:22px;padding:12px 14px}
- .dock-mid{order:3;flex-basis:100%;text-align:left;padding:4px 0 0}
+ .edge-lbl{display:none}
  .mgrid.days{grid-template-columns:repeat(3,minmax(0,1fr))}
  .mgrid.presets{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
@@ -370,62 +397,78 @@ html,body{
 <body>
 
 <div class="tv" id="tv">
- <!-- MINIMAL TOP LINE -->
- <header class="top" id="top-trigger" title="Kliknij lub naciśnij ↑, aby otworzyć menu">
-  <div class="top-l"><strong id="hdr-session">Tydzień 1 · Trening A</strong><span id="hdr-date">Pn 28.12</span></div>
-  <div class="seg-dots" id="seg-dots" aria-hidden="true"></div>
-  <div class="top-r">
-   <span class="menu-cue">↑ Menu</span>
+ <!-- MINIMAL TOP LINE (Left: session & clock · Right: faded next exercise) -->
+ <header class="top">
+  <div class="top-l" id="top-trigger" title="Kliknij lub naciśnij ↑, aby otworzyć menu">
    <span class="sync-dot" id="sync-dot"></span>
+   <strong id="hdr-session">Tydzień 1 · Trening A</strong>
+   <span>·</span>
    <span class="num" id="wall-clock">--:--</span>
+   <span class="menu-cue">↑ Menu</span>
   </div>
+  <button type="button" class="top-next" id="top-next" title="Przejdź do kolejnego ćwiczenia (→)">
+   <span>Następnie ·</span><b id="top-next-nm">A2 Pompki →</b>
+  </button>
  </header>
 
- <!-- MAIN CENTER VIEW (Phase pill + Exercise + Monumental Clock) -->
+ <!-- MAIN CENTER VIEW -->
  <main class="center" id="center-stage">
-  <div class="phase-pill" id="phase-pill"><span class="pdot"></span><span id="phase-pill-txt">GOTOWY · SERIA 1 / 2</span></div>
+  <div class="phase-pill" id="phase-pill"><span class="pdot"></span><span id="phase-pill-txt">SERIA 1 Z 3</span></div>
 
-  <div id="clock-mode">
-   <div class="ex-head" id="ex-head"><span class="ex-tag" id="ex-tag">A1</span><span id="ex-title">RDL ze sztangą</span></div>
+  <!-- A: Czysty widok ćwiczenia (BEZ zegara dla siły/mocy, gdy przerwa nie biegnie!) -->
+  <div class="ex-view" id="ex-view" style="display:none">
+   <div class="ex-hero"><span class="ex-tag" id="exv-tag">A1</span><span id="exv-title">RDL ze sztangą</span></div>
+   <div class="ex-dose-big" id="exv-dose"></div>
+   <div class="cue-pill" id="exv-cue"></div>
+  </div>
+
+  <!-- B: Widok zegarowy (TYLKO podczas przerwy, Suitcase carry, Obwodu, Oddechu i Szybkich timerów) -->
+  <div class="clock-view" id="clock-view" style="display:none">
+   <div class="ex-head"><span class="ex-tag" id="clk-tag">A1</span><span id="clk-title">RDL ze sztangą</span></div>
    <div class="clock num" id="clock">02:00</div>
    <div class="bar-bg"><div class="bar" id="bar"></div></div>
    <div class="sub-row" id="sub-row"></div>
-   <div class="ok-whisper" id="ok-whisper"><b>OK</b> <span>Odhacz S1 i start przerwy 2 min</span></div>
+   <div class="cue-pill" id="clk-cue" style="display:none"></div>
   </div>
 
-  <div class="prep-wrap" id="prep-mode" style="display:none">
-   <h2 id="prep-h">Przygotowanie (6–8 min)</h2>
+  <!-- C: Rozgrzewka (bez dolnego docka, bez kółek 1-5, swobodny wybór ↑↓ + OK) -->
+  <div class="prep-wrap" id="prep-view" style="display:none">
+   <div class="prep-top">
+    <h2 id="prep-h">Przygotowanie</h2>
+    <span id="prep-stat">0 / 5 · 6–8 min</span>
+   </div>
+   <div class="prep-note" id="prep-note">Rozgrzej stawy i zrób 2 krótkie serie wstępne głównego wzorca, bez męczenia przed mocą.</div>
    <div class="prep-ul" id="prep-ul"></div>
-   <div class="ok-whisper" id="prep-whisper" style="margin-top:2vh"><b>OK</b> <span>Odhacz kolejne ćwiczenie · kliknij pozycję, aby odznaczyć</span></div>
   </div>
  </main>
 
- <!-- FLOATING APPLE DOCK (Sets + Explicit Undo + Cue + Next) -->
- <footer class="dock" id="dock">
-  <div class="dock-l" id="dock-sets"></div>
-  <div class="dock-mid" id="dock-cue">Zamknij biodrami drzwi za sobą, prowadząc gryf blisko po nogach.</div>
-  <div class="dock-r" id="dock-nav">
-   <button type="button" class="dbtn" id="dock-prev" data-dock="prev" title="Poprzednie ćwiczenie (←)">←</button>
-   <button type="button" class="dbtn" id="dock-next" data-dock="next" title="Następne ćwiczenie (→)"><span class="dock-next-lbl" id="dock-next-lbl">Dalej: <b>Pompki →</b></span></button>
-   <button type="button" class="dbtn" id="dock-sess" data-dock="peek" title="Najedź lub kliknij, aby zobaczyć co zostało w sesji"><svg class="ic" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span id="dock-sess-lbl">Zostało 6</span></button>
-  </div>
+ <!-- CLEAN FOOT: ONLY inline Set/Round pills + Undo + tiny whisper (NO dock box!) -->
+ <footer class="foot" id="foot">
+  <div class="sets-bar" id="sets-bar"></div>
+  <div class="whisper" id="whisper"></div>
  </footer>
 </div>
 
-<!-- FLOATING SESSION PEEK (pokazuje co zostało po najechaniu kursorem lub fokusem pilota) -->
+<!-- RIGHT EDGE TAB (Propozycja 2: najechanie lub klik wysuwa panel dzisiejszej sesji) -->
+<div class="edge-wrap" id="edge-trigger" role="button" tabindex="0" aria-label="Pokaż dzisiejszą sesję">
+ <span class="edge-lbl" id="edge-lbl">Zostało 6</span>
+ <div class="edge-tab" id="edge-dots" aria-hidden="true"></div>
+</div>
+
+<!-- FLOATING RIGHT SESSION DRAWER -->
 <aside class="peek" id="session-peek" aria-label="Dzisiejsza sesja — co zostało">
  <div class="peek-h">
   <strong id="peek-title">Dzisiejsza sesja</strong>
   <span class="peek-rem" id="peek-rem">Zostało: 6</span>
  </div>
  <div class="peek-list" id="peek-list"></div>
- <div class="peek-f"><span>OK = przejdź do kroku</span><span id="peek-prog">0 / 8</span></div>
+ <div class="peek-f"><span>OK / klik = przejdź</span><span id="peek-prog">0 / 8</span></div>
 </aside>
 
 <!-- SLIDE-DOWN tvOS COMMAND BAR (↑) -->
 <nav class="menu-sheet" id="menu-sheet" aria-label="Menu ekranu TV">
  <div class="menu-pills" id="menu-pills">
-  <button type="button" class="mitem" data-mi="0"><svg class="ic" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Kolejka</button>
+  <button type="button" class="mitem" data-mi="0"><svg class="ic" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Sesja</button>
   <button type="button" class="mitem" data-mi="1"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Zmień dzień</button>
   <button type="button" class="mitem" data-mi="2"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5M9 2h6"/></svg>Timery</button>
   <button type="button" class="mitem on" data-mi="3" id="mi-snd"><svg class="ic" viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a9 9 0 0 1 0 14"/></svg><span id="mi-snd-lbl">Klakson</span></button>
@@ -475,7 +518,7 @@ html,body{
  </div>
 </div>
 
-<!-- ALWAYS-ON APPLE STANDBY OVERLAY -->
+<!-- ALWAYS-ON APPLE STANDBY -->
 <div class="standby" id="standby" role="dialog" aria-label="Tryb StandBy">
  <div class="sb-inner" id="sb-inner">
   <div class="sb-time num" id="sb-time">18:24</div>
@@ -502,7 +545,7 @@ const dm=d=>String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padSt
 const wdPL=d=>(d.getDay()+6)%7;
 const todayYMD=()=>fmtYMD(new Date());
 
-// --- Wspólne dane planu (100% zgodne z index.html) ---
+// --- Dane planu (100% zgodne z index.html) ---
 const CFG_K='plan8v2-cfg',LK='plan8v2-logs',GHK='plan8v2-gh',SND_K='plan8v2-snd',VOL_K='plan8v2-vol';
 const GIST_FILE='plan-mateusz-8tyg-sync.json';
 const DEF_CFG={start:'2026-12-28',days:[0,2,4],time:'18:00',seq:1};
@@ -556,7 +599,7 @@ const CUE={
  pu:'Odepchnij podłogę od siebie, ciało w jednej linii (pauza 1 s na dole).',
  pud:'Zejdź spokojnie między bumpery i wypchnij podłogę po 1 s pauzy na dole.',
  pl:'Przyciągnij klatkę w stronę drążka i opuść się kontrolowanie do pełnego zwisu.',
- sc:'Idź jak ze szklanką wody na czubku głowy — zacznij od słabszej strony.',
+ sc:'Idź jak ze szklanką wody na czubku głowy — zawsze zaczynaj od słabszej strony.',
  gs:'Rozepchnij podłogę stopami i usiądź spokojnie między pięty (pauza 1–2 s).',
  lmsq:'Oprzyj koniec gryfu symetrycznie przy klatce i wypchnij podłogę w dół po łuku.',
  lmp1:'Wypchnij koniec gryfu w górę i w przód — żebra w dół, bez przeprostu lędźwi.',
@@ -746,7 +789,7 @@ function playSound(kind,force){
 }
 async function reqWakeLock(){try{if('wakeLock' in navigator&&!wakeLock){wakeLock=await navigator.wakeLock.request('screen');wakeLock.addEventListener('release',()=>{wakeLock=null})}}catch(e){}}
 
-// --- Fazy Carry / Obwody / Oddech ---
+// --- Fazy Carry / Obwody / Oddech (automatyczne S1 → S2 → S3 i R1 → R5) ---
 function buildCarryPhases(name,totalSets,restSec,startIdx,curW){
  const shortNm=name.split(' (')[0],cSec=curW<=2?30:curW<=4?40:50,ph=[];
  ph.push({name:'Przygotuj się',sub:shortNm+' · zacznij od słabszej strony',sec:5,kind:'prep',voice:['get_ready'],r:startIdx+1,tr:totalSets});
@@ -757,10 +800,10 @@ function buildCarryPhases(name,totalSets,restSec,startIdx,curW){
   ph.push({name:(isFinal?'Ostatnia seria':'Seria '+setNum)+' · Strona 2',sub:shortNm+' · druga strona ('+cSec+' s)',sec:cSec,kind:'work',voice:['side_2'],onFinishSet:s,r:setNum,tr:totalSets});
   if(!isFinal){
    const nx=setNum+1;
-   ph.push({name:'Przerwa po serii '+setNum+'/'+totalSets,sub:shortNm+' · kolejna: '+(nx===totalSets?'Ostatnia seria':'Seria '+nx),sec:restSec,kind:'rest',voice:['break'],r:setNum,tr:totalSets});
+   ph.push({name:'Przerwa po S'+setNum+'/'+totalSets,sub:shortNm+' · kolejna: '+(nx===totalSets?'Ostatnia seria':'Seria '+nx),sec:restSec,kind:'rest',voice:['break'],r:nx,tr:totalSets,isBreak:true});
   }
  }
- return{title:shortNm,phases:ph,mode:'carry'};
+ return{title:shortNm,phases:ph,mode:'carry',cSec};
 }
 function buildCircuitPhases(key){
  const ph=[];
@@ -812,10 +855,10 @@ function buildCircuitPhases(key){
  return null;
 }
 
-// --- Stan aplikacji, nawigacji i StandBy ---
+// --- Stan aplikacji ---
 let cur='w1-1',steps=[],stepIdx=0,standalone=null;
-let focusZone='stage'; // 'stage' | 'menu' | 'dock' | 'peek' | 'modal'
-let menuIdx=0,dockIdx=0,peekIdx=0,prepIdx=0,activeModal=null,modalIdx=0;
+let focusZone='stage'; // 'stage' | 'sets' | 'menu' | 'peek' | 'modal'
+let menuIdx=0,setsIdx=0,peekIdx=0,prepIdx=0,activeModal=null,modalIdx=0;
 let peekHover=false,peekCloseTm=null;
 let standbyOn=false,idleTm=null,backArm=false,backArmTm=null,toastTm=null;
 let setState={};
@@ -835,7 +878,7 @@ function resetIdle(){
 function buildSteps(){
  const [ws,ds]=cur.slice(1).split('-'),w=Number(ws),day=Number(ds),P=plan(w,day);
  const arr=[];
- arr.push({key:'prep',type:'prep',tag:'ROZ',name:'Przygotowanie (6–8 min)',sub:P.ab==='A'?'Mobilność + 2 serie wstępne RDL/MC':'Mobilność + 2 serie wstępne przysiadu',items:PREP(P.ab)});
+ arr.push({key:'prep',type:'prep',tag:'ROZ',name:'Przygotowanie',sub:'6–8 min',items:PREP(P.ab)});
  for(const e of P.pow){
   arr.push({key:e.id,type:'ex',tag:'MOC',ex:e,name:e.n,dose:e.d,sets:e.s||3,rest:e.rest||90,cue:CUE[e.k]||''});
  }
@@ -850,8 +893,8 @@ function buildSteps(){
  steps=arr;
 }
 
-// --- Stan Timera ---
-const TM={mode:'idle',title:'',endCues:['start'],phases:[{name:'Gotowy',sub:'',sec:90,kind:'idle'}],idx:0,remainMs:90000,endAt:0,running:false,iv:null,lastSec:null};
+// --- Stan Timera (clockActive === true TYLKO gdy ćwiczenie wymaga zegara lub biegnie przerwa!) ---
+const TM={mode:'idle',active:false,title:'',endCues:['start'],phases:[{name:'Gotowy',sub:'',sec:90,kind:'idle'}],idx:0,remainMs:0,endAt:0,running:false,iv:null,lastSec:null};
 const fmtMMSS=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
 function totalRemainMs(){let sum=TM.remainMs;for(let i=TM.idx+1;i<TM.phases.length;i++)sum+=TM.phases[i].sec*1000;return sum}
 function stopTimer(silent){TM.running=false;clearInterval(TM.iv);TM.iv=null;if(!silent)stopVoice()}
@@ -859,20 +902,23 @@ function stopTimer(silent){TM.running=false;clearInterval(TM.iv);TM.iv=null;if(!
 function loadStepPreview(){
  stopTimer(true);standalone=null;
  const st=steps[stepIdx];if(!st)return;
- if(st.type==='prep'){
-  TM.mode='prep_view';TM.phases=[{name:st.name,sub:st.sub,sec:0,kind:'idle'}];TM.idx=0;TM.remainMs=0;
- }else if(st.type==='ex'){
-  TM.mode='rest';TM.title=st.name;TM.endCues=['start'];
-  TM.phases=[{name:st.name,sub:st.dose,sec:st.rest,kind:'idle',voice:['break']}];
-  TM.idx=0;TM.remainMs=st.rest*1000;TM.lastSec=st.rest;
+ if(st.type==='prep'||st.type==='ex'){
+  // Brak zegara na widoku głównym — czysty ekran ćwiczenia / rozgrzewki!
+  TM.mode=st.type==='prep'?'prep_view':'idle';
+  TM.active=false;
+  TM.title=st.name;TM.endCues=['start'];
+  TM.phases=[{name:st.name,sub:st.dose||st.sub||'',sec:st.rest||0,kind:'idle',voice:['break']}];
+  TM.idx=0;TM.remainMs=(st.rest||0)*1000;TM.lastSec=st.rest||0;
  }else if(st.type==='carry'){
+  // Ćwiczenie czasowe -> zegar widoczny i auto S1 → S2 → S3!
   const done=setState[st.key]||0,startI=done>=st.sets?0:done;
   const c=buildCarryPhases(st.name,st.sets,st.rest,startI,st.w);
-  TM.mode='carry';TM.title=c.title;TM.endCues=['done'];
+  TM.mode='carry';TM.active=true;TM.title=c.title;TM.endCues=['done'];
   TM.phases=c.phases;TM.idx=0;TM.remainMs=c.phases[0].sec*1000;TM.lastSec=c.phases[0].sec;
  }else{
+  // Obwód / Wyciszenie -> zegar widoczny!
   const c=buildCircuitPhases(st.circKey);
-  TM.mode=c.mode;TM.title=c.title;TM.endCues=['done'];
+  TM.mode=c.mode;TM.active=true;TM.title=c.title;TM.endCues=['done'];
   TM.phases=c.phases;TM.idx=0;TM.remainMs=c.phases[0].sec*1000;TM.lastSec=c.phases[0].sec;
  }
  renderAll();
@@ -892,7 +938,7 @@ function startTimer(){
  if(TM.running)return;
  if(TM.remainMs<=0){TM.idx=0;TM.remainMs=TM.phases[0].sec*1000}
  const isFresh=TM.remainMs===TM.phases[TM.idx].sec*1000;
- TM.running=true;TM.endAt=Date.now()+TM.remainMs;TM.lastSec=Math.ceil(TM.remainMs/1000);
+ TM.active=true;TM.running=true;TM.endAt=Date.now()+TM.remainMs;TM.lastSec=Math.ceil(TM.remainMs/1000);
  if(isFresh)announcePhase(TM.phases[TM.idx]);
  clearInterval(TM.iv);TM.iv=setInterval(tickTimer,140);
  renderAll();
@@ -905,6 +951,7 @@ function pauseTimer(){
 }
 function nextPhase(manual){
  const finished=TM.phases[TM.idx];
+ // Automatyczny przeskok S1 → S2 → S3 po zakończeniu obu stron Suitcase carry!
  if(finished&&typeof finished.onFinishSet==='number'&&steps[stepIdx]&&steps[stepIdx].type==='carry'){
   setState[steps[stepIdx].key]=Math.max(setState[steps[stepIdx].key]||0,finished.onFinishSet+1);
   saveSets();
@@ -919,11 +966,23 @@ function nextPhase(manual){
  TM.remainMs=0;TM.lastSec=0;
  if(!manual){
   const sndActive=soundMode!=='mute';
-  if(TM.mode==='rest'){playSound('work');playVoiceSeq(TM.endCues||['start'],sndActive?0.95:0.04)}
-  else if(TM.mode==='breath'){playSound('breath_in');if(steps[stepIdx]&&steps[stepIdx].type==='breath'){setState.breath=1;saveSets()}}
-  else{
+  if(TM.mode==='rest'){
+   playSound('work');
+   playVoiceSeq(TM.endCues||['start'],sndActive?0.95:0.04);
+   // Po zakończeniu przerwy na sile/mocy: zegar znika i płynnie wracamy na widok kolejnej serii (S2/S3)!
+   if(!standalone&&steps[stepIdx]&&steps[stepIdx].type==='ex'){
+    TM.active=false;
+    const dn=setState[steps[stepIdx].key]||0;
+    showToast('Czas na serię S'+(dn+1)+' / '+steps[stepIdx].sets+'!');
+   }
+  }else if(TM.mode==='breath'){
+   playSound('breath_in');
+   if(steps[stepIdx]&&steps[stepIdx].type==='breath'){setState.breath=1;saveSets()}
+  }else{
    playSound('finish');playVoiceSeq(['done'],sndActive?1.90:0.04);
-   if(steps[stepIdx]&&(steps[stepIdx].type==='circuit'||steps[stepIdx].type==='carry')){setState[steps[stepIdx].key]=steps[stepIdx].sets||1;saveSets()}
+   if(steps[stepIdx]&&(steps[stepIdx].type==='circuit'||steps[stepIdx].type==='carry')){
+    setState[steps[stepIdx].key]=steps[stepIdx].sets||1;saveSets();
+   }
   }
  }
  resetIdle();renderAll();
@@ -947,12 +1006,11 @@ function adjustRest(deltaSec){
  renderMain();showToast((deltaSec>0?'+':'')+deltaSec+' s');
 }
 
-// --- Pomocniki rozgrzewki (indywidualne odhaczanie / odznaczanie pozycji) ---
+// --- Pomocniki rozgrzewki (swobodna kolejność ↑↓ + OK) ---
 function getPrepArr(st){
  const n=(st&&st.items)?st.items.length:0;
  if(Array.isArray(setState.prepMap)&&setState.prepMap.length===n)return setState.prepMap.map(Boolean);
- const all=!!setState.prep;
- return Array(n).fill(all);
+ return Array(n).fill(!!setState.prep);
 }
 function savePrepArr(arr){
  setState.prepMap=arr;
@@ -963,30 +1021,23 @@ function togglePrepItem(idx){
  const st=steps[stepIdx];if(!st||st.type!=='prep')return;
  const arr=getPrepArr(st);
  if(idx<0||idx>=arr.length)return;
- arr[idx]=!arr[idx];
- savePrepArr(arr);
- playSound('tick');
- renderAll();
+ arr[idx]=!arr[idx];savePrepArr(arr);playSound('tick');renderAll();
+ if(arr.every(Boolean))showToast('Rozgrzewka gotowa! Kliknij → na Moc na świeżo');
 }
 
-// --- Odznaczanie / cofanie serii i rozgrzewki (działa nawet w trakcie przypadkowej przerwy!) ---
+// --- Odznaczanie / cofanie serii ---
 function undoLastSet(){
  const st=steps[stepIdx];if(!st)return false;
  if(st.type==='prep'){
   const arr=getPrepArr(st),last=arr.lastIndexOf(true);
-  if(last>=0){
-   arr[last]=false;savePrepArr(arr);renderAll();
-   showToast('Odznaczono pozycję rozgrzewki #'+(last+1));
-   return true;
-  }
+  if(last>=0){arr[last]=false;savePrepArr(arr);renderAll();showToast('Odznaczono pozycję #'+(last+1));return true}
   return false;
  }
  if(st.sets&&(setState[st.key]||0)>0){
   const prev=setState[st.key];
   setState[st.key]=prev-1;saveSets();
   loadStepPreview();
-  showToast('Odznaczono serię S'+prev);
-  return true;
+  showToast('Odznaczono serię S'+prev);return true;
  }
  if((st.type==='circuit'||st.type==='breath')&&setState[st.key]){
   setState[st.key]=0;saveSets();loadStepPreview();showToast('Odznaczono ukończenie');return true;
@@ -997,21 +1048,20 @@ function toggleSetNum(num){
  const st=steps[stepIdx];if(!st||!st.sets)return;
  const done=setState[st.key]||0;
  if(num<=done){
-  // Odznacz tę serię (i ewentualne kolejne)
-  setState[st.key]=num-1;saveSets();
-  loadStepPreview();
-  showToast('Odznaczono od serii S'+num);
+  setState[st.key]=num-1;saveSets();loadStepPreview();showToast('Odznaczono od serii S'+num);
  }else{
   setState[st.key]=num;saveSets();
   if(st.type==='ex'&&num<st.sets){
    const nextSet=num+1,isFinal=nextSet===st.sets;
-   TM.mode='rest';TM.title=st.name;
+   TM.mode='rest';TM.active=true;TM.title=st.name;
    TM.endCues=isFinal?['final_set','start']:['set_'+Math.min(3,nextSet),'start'];
-   TM.phases=[{name:isFinal?'Ostatnia seria ('+nextSet+'/'+st.sets+')':'Przed serią '+nextSet+' / '+st.sets,sub:st.name,sec:st.rest,kind:'rest',voice:['break']}];
+   TM.phases=[{name:isFinal?'Ostatnia seria':'Przed serią '+nextSet+' / '+st.sets,sub:st.name,sec:st.rest,kind:'rest',voice:['break']}];
    TM.idx=0;TM.remainMs=st.rest*1000;TM.lastSec=st.rest;
    startTimer();
+  }else if(st.type==='carry'){
+   loadStepPreview();
   }else{
-   stopTimer(true);TM.remainMs=0;playSound('tick');renderAll();
+   stopTimer(true);TM.active=false;TM.remainMs=0;playSound('tick');renderAll();
   }
  }
 }
@@ -1021,16 +1071,10 @@ function handleStageOK(){
  ensureAudio();resetIdle();
  if(standalone){TM.running?pauseTimer():startTimer();return}
  const st=steps[stepIdx];if(!st)return;
- if(st.type==='prep'){
-  togglePrepItem(prepIdx);
-  const arr=getPrepArr(st);
-  if(arr.every(Boolean))showToast('Rozgrzewka gotowa! Kliknij → na Moc na świeżo');
-  return;
- }
+ if(st.type==='prep'){togglePrepItem(prepIdx);return}
  if(st.type==='ex'){
   if(TM.running){pauseTimer();return}
-  const ph=TM.phases[0];
-  if(TM.remainMs>0&&TM.remainMs<ph.sec*1000&&ph.kind==='rest'){startTimer();return}
+  if(TM.active&&TM.remainMs>0&&TM.remainMs<TM.phases[0].sec*1000){startTimer();return}
   const done=setState[st.key]||0;
   if(done>=st.sets){
    if(stepIdx<steps.length-1){stepIdx++;loadStepPreview();playSound('tick')}
@@ -1040,17 +1084,19 @@ function handleStageOK(){
   const newDone=done+1;
   setState[st.key]=newDone;saveSets();
   if(newDone>=st.sets){
-   stopTimer(true);TM.remainMs=0;playSound('tick');
+   stopTimer(true);TM.active=false;TM.remainMs=0;playSound('tick');
    showToast('Ukończono '+st.tag+' ('+newDone+'/'+st.sets+') · OK lub → na kolejne');
    renderAll();return;
   }
+  // Uruchom przerwę między seriami -> zegar pojawia się na czas przerwy, po 00:00 automatycznie znika na S2/S3!
   const nextSet=newDone+1,isFinal=nextSet===st.sets;
-  TM.mode='rest';TM.title=st.name;
+  TM.mode='rest';TM.active=true;TM.title=st.name;
   TM.endCues=isFinal?['final_set','start']:['set_'+Math.min(3,nextSet),'start'];
   TM.phases=[{name:isFinal?'Ostatnia seria':'Seria '+nextSet+' z '+st.sets,sub:st.name,sec:st.rest,kind:'rest',voice:['break']}];
   TM.idx=0;TM.remainMs=st.rest*1000;TM.lastSec=st.rest;
   startTimer();return;
  }
+ // Carry / Circuit / Breath
  if(TM.running){pauseTimer();return}
  if(st.type==='carry'&&(setState[st.key]||0)>=st.sets&&TM.remainMs===0){
   if(stepIdx<steps.length-1){stepIdx++;loadStepPreview();return}
@@ -1065,45 +1111,35 @@ function moveStep(dir){
  if(nx!==stepIdx){stepIdx=nx;loadStepPreview()}
 }
 
-// --- StandBy (Always-On Ambient Wall Clock) ---
+// --- StandBy ---
 let driftI=0;
 const DRIFTS=[[0,0],[10,-6],[-12,8],[8,10],[-8,-8]];
 function updateStandby(){
- const now=new Date();
- const hhmm=now.toLocaleTimeString('pl-PL',{hour:'2-digit',minute:'2-digit'});
- $('#wall-clock').textContent=hhmm;
- $('#sb-time').textContent=hhmm;
+ const now=new Date(),hhmm=now.toLocaleTimeString('pl-PL',{hour:'2-digit',minute:'2-digit'});
+ $('#wall-clock').textContent=hhmm;$('#sb-time').textContent=hhmm;
  $('#sb-date').textContent=WD_F[wdPL(now)]+', '+now.getDate()+' '+MON[now.getMonth()];
  const [ws,ds]=cur.slice(1).split('-'),w=Number(ws),day=Number(ds),P=plan(w,day),sd=sdate(cur);
  const isT=fmtYMD(sd)===todayYMD();
  $('#sb-next').innerHTML=(isT?'Dzisiejszy trening · ':'Najbliższy trening · ')+'<b>T'+w+' '+TN[P.ab]+'</b> ('+WD_S[wdPL(sd)]+' '+dm(sd)+')';
- if(standbyOn){
-  driftI=(driftI+1)%DRIFTS.length;
-  const [dx,dy]=DRIFTS[driftI];
-  $('#sb-inner').style.transform='translate('+dx+'px,'+dy+'px)';
- }
+ if(standbyOn){driftI=(driftI+1)%DRIFTS.length;const [dx,dy]=DRIFTS[driftI];$('#sb-inner').style.transform='translate('+dx+'px,'+dy+'px)'}
 }
-function openStandby(){
- closeMenu();closeModal();
- standbyOn=true;peekHover=false;syncPeekVisibility();updateStandby();
- $('#standby').classList.add('show');
-}
-function closeStandby(){
- if(!standbyOn)return;
- standbyOn=false;$('#standby').classList.remove('show');
- resetIdle();
+function openStandby(){closeMenu();closeModal();standbyOn=true;peekHover=false;syncPeekVisibility();updateStandby();$('#standby').classList.add('show')}
+function closeStandby(){if(!standbyOn)return;standbyOn=false;$('#standby').classList.remove('show');resetIdle()}
+
+// --- Renderowanie (Propozycja 2: zero docka, zegar TYLKO przy czasowych / przerwach!) ---
+const SND_META={horn:'Klakson',clock:'Zegar',mute:'Cisza'};
+function stepIsDone(st){
+ if(st.type==='prep'){const a=getPrepArr(st);return a.length>0&&a.every(Boolean)}
+ return st.sets?(setState[st.key]||0)>=st.sets:!!setState[st.key];
 }
 
-// --- Renderowanie (Kierunek B + kafelek fazy na Main View) ---
-const SND_META={horn:'Klakson',clock:'Zegar',mute:'Cisza'};
 function renderTop(){
- const [ws,ds]=cur.slice(1).split('-'),w=Number(ws),day=Number(ds),P=plan(w,day),sd=sdate(cur);
+ const [ws,ds]=cur.slice(1).split('-'),w=Number(ws),day=Number(ds),P=plan(w,day);
  $('#hdr-session').textContent='Tydzień '+w+' · '+TN[P.ab];
- $('#hdr-date').textContent=WD_S[wdPL(sd)]+' '+dm(sd)+(day===2?' · sama siła':' · + obwód');
- $('#seg-dots').innerHTML=steps.map((st,i)=>{
-  const done=stepIsDone(st);
-  return '<i class="'+(i===stepIdx&&!standalone?'now':done?'done':'')+'"></i>';
- }).join('');
+ const nx=!standalone?steps[stepIdx+1]:null;
+ const tn=$('#top-next');
+ if(nx){tn.style.visibility='visible';$('#top-next-nm').textContent=nx.tag+' '+nx.name.split(' (')[0]+' →'}
+ else{tn.style.visibility='hidden'}
  $('#mi-snd-lbl').textContent=SND_META[soundMode]||'Klakson';
  $('#mi-snd').classList.toggle('on',soundMode!=='mute');
  $('#mi-voice-lbl').textContent=roundVoiceEN?'David EN':'Głos WYŁ';
@@ -1115,36 +1151,58 @@ function renderMain(){
  const tv=$('#tv'),ph=TM.phases[TM.idx]||TM.phases[0];
  const st=standalone?null:steps[stepIdx];
  const isPrep=!standalone&&st&&st.type==='prep';
- $('#clock-mode').style.display=isPrep?'none':'block';
- $('#prep-mode').style.display=isPrep?'block':'none';
+ const showClock=!!standalone||(!isPrep&&TM.active);
 
+ $('#prep-view').style.display=isPrep?'flex':'none';
+ $('#clock-view').style.display=(!isPrep&&showClock)?'flex':'none';
+ $('#ex-view').style.display=(!isPrep&&!showClock)?'flex':'none';
+
+ // 1. Rozgrzewka (bez zegara i bez kółek 1-5)
  if(isPrep){
   const arr=getPrepArr(st),doneN=arr.filter(Boolean).length,tot=arr.length,allD=tot>0&&doneN===tot;
   prepIdx=Math.max(0,Math.min(tot-1,prepIdx));
   tv.className='tv'+(allD?' st-done':'');
   $('#phase-pill-txt').textContent=allD?('ROZGRZEWKA UKOŃCZONA · '+doneN+'/'+tot+' ✓'):('ROZGRZEWKA · '+doneN+' / '+tot);
   $('#prep-h').textContent=st.name;
+  $('#prep-stat').textContent=doneN+' / '+tot+' ukończone · 6–8 min';
   $('#prep-ul').innerHTML=st.items.map((x,i)=>{
    const isD=arr[i];
    return '<button type="button" class="pitem'+(isD?' done':'')+'" data-prep-i="'+i+'" aria-pressed="'+(isD?'true':'false')+'">'+
     '<span class="pchk">'+(isD?'✓':'')+'</span><span class="ptxt">'+esc(x)+'</span></button>';
   }).join('');
-  $('#prep-whisper').innerHTML='<b>↑ ↓</b> <span>wybierz punkt</span> &nbsp;·&nbsp; <b>OK</b> <span>odhacz / odznacz</span> &nbsp;·&nbsp; <b>→</b> <span>Moc na świeżo</span>';
   return;
  }
 
+ const doneSets=st&&st.sets?(setState[st.key]||0):0;
+ const exFinished=!standalone&&st&&st.sets&&doneSets>=st.sets&&!TM.running;
+
+ // 2. Czysty widok ćwiczenia siłowego/mocy (BEZ zegara!)
+ if(!showClock&&st){
+  tv.className='tv'+(exFinished?' st-done':'');
+  $('#phase-pill-txt').textContent=exFinished?('UKOŃCZONO · '+doneSets+' / '+st.sets+' SERII ✓'):('SERIA '+(doneSets+1)+' Z '+st.sets+' · '+(st.tag==='MOC'?'MOC NA ŚWIEŻO':'SIŁA'));
+  $('#exv-tag').textContent=st.tag;
+  $('#exv-title').textContent=st.name;
+  const parts=['<span>'+esc(st.dose)+'</span>'];
+  if(st.ex){
+   const prev=findPrev(cur,st.ex);
+   if(prev)parts.push('<span class="sub-sep">·</span><span>Ostatnio (T'+prev.w+'·'+prev.ab+'): <b>'+esc(prev.txt)+'</b></span>');
+  }
+  $('#exv-dose').innerHTML=parts.join('');
+  const cue=$('#exv-cue');
+  if(st.cue){cue.style.display='block';cue.textContent=st.cue}else{cue.style.display='none'}
+  return;
+ }
+
+ // 3. Widok zegarowy (aktywna przerwa siłowa / Suitcase carry / Obwód / Oddech / Szybki timer)
  const whole=Math.ceil(TM.remainMs/1000);
  const isWarn=TM.running&&TM.mode!=='breath'&&whole<=3&&whole>=1;
- const doneSets=st&&st.sets?(setState[st.key]||0):0;
- const exFinished=!standalone&&st&&st.type==='ex'&&doneSets>=st.sets&&!TM.running;
-
  let cls='tv';
  if(isWarn)cls+=' st-warn';
  else if(exFinished)cls+=' st-done';
  else if(TM.running||(TM.remainMs<ph.sec*1000&&TM.remainMs>0))cls+=' st-'+(ph.kind||'rest');
  tv.className=cls;
 
- // Kafelek fazy przeniesiony centralnie na Main View
+ // Kafelek fazy na Main View
  let pillTxt='';
  if(standalone){
   if(TM.phases.length>1){
@@ -1155,120 +1213,103 @@ function renderMain(){
   }
  }else if(st){
   if(st.type==='ex'){
-   if(exFinished)pillTxt='UKOŃCZONO · '+doneSets+' / '+st.sets+' SERII ✓';
-   else if(TM.running)pillTxt=isWarn?'3–2–1 · PRZYGOTUJ SIĘ':'PRZERWA · PRZED S'+(doneSets+1)+' / '+st.sets;
-   else if(TM.remainMs<ph.sec*1000&&TM.remainMs>0&&ph.kind==='rest')pillTxt='PAUZA · PRZED S'+(doneSets+1)+' / '+st.sets;
-   else pillTxt='SERIA '+(doneSets+1)+' Z '+st.sets+' · GOTOWY';
+   pillTxt=isWarn?'3–2–1 · PRZYGOTUJ SIĘ':(TM.running?'PRZERWA · PRZED S'+(doneSets+1)+' / '+st.sets:'PAUZA · PRZED S'+(doneSets+1)+' / '+st.sets);
   }else if(st.type==='carry'){
-   pillTxt=TM.running?((ph.kind==='work'?'MARSZ Z KB':ph.kind==='prep'?'PRZYGOTUJ SIĘ':'ZMIANA / PRZERWA')+' · SERIA '+(ph.r||1)+' / '+(ph.tr||st.sets)):('AUTO CARRY L/P · '+doneSets+' / '+st.sets);
+   if(exFinished)pillTxt='UKOŃCZONO · '+doneSets+' / '+st.sets+' SERII ✓';
+   else if(TM.running)pillTxt=(isWarn?'3–2–1':ph.isBreak?'PRZERWA · PRZED S'+(ph.r||1)+'/'+st.sets:ph.kind==='work'?'MARSZ Z KB · S'+(ph.r||1)+'/'+st.sets:ph.kind==='prep'?'PRZYGOTUJ SIĘ':'ZMIANA RĘKI · S'+(ph.r||1)+'/'+st.sets);
+   else pillTxt='AUTO CARRY L/P · S'+(doneSets+1)+' / '+st.sets;
   }else if(st.type==='circuit'){
-   pillTxt=TM.running?((ph.kind==='work'?'PRACA':ph.kind==='prep'?'START':'MARSZ')+' · RUNDA '+(ph.r||1)+' / '+(ph.tr||5)):'OBWÓD STREFA 1 · 15 MIN';
+   pillTxt=TM.running?((isWarn?'3–2–1':ph.kind==='work'?'PRACA':ph.kind==='prep'?'START':'MARSZ')+' · RUNDA '+(ph.r||1)+' / '+(ph.tr||5)):'OBWÓD STREFA 1 · 15 MIN';
   }else{
    pillTxt=TM.running?('ODDECH · CYKL '+(ph.r||1)+' / 16'):'WYCISZENIE · 3 MIN';
   }
  }
  $('#phase-pill-txt').textContent=pillTxt;
 
- // Tytuł nad zegarem
- if(standalone){
-  $('#ex-tag').textContent='TIMER';
-  $('#ex-title').textContent=TM.phases.length>1?ph.name:TM.title;
- }else if(st){
-  $('#ex-tag').textContent=st.tag;
-  $('#ex-title').textContent=(TM.phases.length>1&&(TM.running||TM.idx>0))?ph.name:st.name;
- }
-
- // Monumentalny zegar + cienki świetlny pasek
+ $('#clk-tag').textContent=standalone?'TIMER':st.tag;
+ $('#clk-title').textContent=standalone?(TM.phases.length>1?ph.name:TM.title):((TM.phases.length>1&&(TM.running||TM.idx>0))?ph.name:st.name);
  $('#clock').textContent=exFinished?'✓':fmtMMSS(TM.remainMs);
  const pct=exFinished?100:(ph.sec?Math.min(100,Math.max(0,(1-TM.remainMs/(ph.sec*1000))*100)):100);
  $('#bar').style.width=pct+'%';
 
- // Wiersz metadanych pod paskiem
  const nxtPh=TM.phases[TM.idx+1];
- let subParts=[];
+ const subParts=[];
  if(TM.phases.length>1&&nxtPh){
   subParts.push('<b>Za chwilę:</b> '+esc(nxtPh.name)+' ('+nxtPh.sec+' s)');
   subParts.push('Pozostało: <b>'+fmtMMSS(totalRemainMs())+'</b>');
- }else if(!standalone&&st&&st.type==='prep'){
-  const arr=getPrepArr(st),doneN=arr.filter(Boolean).length,firstOpen=arr.indexOf(false);
-  for(let i=0;i<arr.length;i++){
-   const isD=arr[i],isNx=i===firstOpen;
-   sHtml+='<button type="button" class="sdot'+(isD?' done':isNx?' now':'')+'" data-dock-prep="'+i+'" title="'+(isD?'Odznacz poz. '+(i+1):'Odhacz poz. '+(i+1))+'">'+(isD?'✓':(i+1))+'</button>';
-  }
-  sHtml+='<button type="button" class="dbtn undo" data-dock="undo"'+(doneN===0?' disabled':'')+'><svg class="ic" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Cofnij</button>';
  }else if(!standalone&&st){
   if(st.dose)subParts.push('<b>'+esc(st.dose)+'</b>');
-  if(st.ex){
-   const prev=findPrev(cur,st.ex);
-   if(prev)subParts.push('Ostatnio (T'+prev.w+'·'+prev.ab+'): <b>'+esc(prev.txt)+'</b>');
-  }
+  if(st.ex){const prev=findPrev(cur,st.ex);if(prev)subParts.push('Ostatnio: <b>'+esc(prev.txt)+'</b>')}
  }else if(ph.sub){
   subParts.push(esc(ph.sub));
  }
  $('#sub-row').innerHTML=subParts.join('<span class="sub-sep">·</span>');
 
- // Dyskretna podpowiedź co zrobi OK
- const wh=$('#ok-whisper');
- if(TM.running){
-  wh.innerHTML='<b>OK</b> <span>Pauza</span> &nbsp;·&nbsp; '+(TM.mode==='rest'?'<span>← -15 s · → +15 s</span>':'<span>← Restart fazy · → Pomiń fazę</span>')+' &nbsp;·&nbsp; <span>↓ Cofnij serię</span>';
- }else if(exFinished){
-  const nx=steps[stepIdx+1];
-  wh.innerHTML='<b>OK</b> <span>'+(nx?('Następne: '+esc(nx.tag+' '+nx.name)):'Koniec sesji!')+'</span> &nbsp;·&nbsp; <span>↓ Odznacz serię</span>';
- }else if(!standalone&&st&&st.type==='ex'){
-  const restLbl=st.rest>=120?(st.rest/60)+' min':st.rest+' s';
-  const nxS=doneSets+1;
-  wh.innerHTML='<b>OK</b> <span>'+(nxS<st.sets?('Odhacz S'+nxS+' i start przerwy '+restLbl):('Odhacz ostatnią serię S'+nxS))+'</span> &nbsp;·&nbsp; <span>← → zmień ćwiczenie</span>';
- }else{
-  wh.innerHTML='<b>OK</b> <span>'+(TM.remainMs<ph.sec*1000&&TM.remainMs>0?'Wznów timer':'Start')+'</span> &nbsp;·&nbsp; <span>← → zmień krok</span>';
- }
+ const cc=$('#clk-cue');
+ if(!standalone&&st&&st.cue&&(!TM.running||st.type==='ex')){cc.style.display='block';cc.textContent=st.cue}
+ else{cc.style.display='none'}
 }
 
-function renderDock(){
+function renderFoot(){
  const st=standalone?null:steps[stepIdx];
- const ds=$('#dock-sets');
- let sHtml='';
- if(!standalone&&st&&st.sets){
+ const sb=$('#sets-bar'),wh=$('#whisper');
+ let h='';
+ if(standalone){
+  h='<button type="button" class="spill undo" data-set-act="exit-quick">← Wróć do sesji</button>';
+  wh.innerHTML='<b>OK</b> '+(TM.running?'Pauza':'Start')+' &nbsp;·&nbsp; '+(TM.mode==='rest'?'← -15 s · → +15 s':'← Restart · → Pomiń fazę')+' &nbsp;·&nbsp; Wstecz = Reset';
+ }else if(st&&st.type==='prep'){
+  // ZERO kółek 1-5 przy rozgrzewce!
+  h='';
+  wh.innerHTML='<b>↑ ↓</b> wybierz punkt &nbsp;·&nbsp; <b>OK</b> odhacz / odznacz &nbsp;·&nbsp; <b>→</b> Moc na świeżo';
+ }else if(st&&st.sets){
   const done=setState[st.key]||0;
+  const ph=TM.phases[TM.idx]||{};
+  const activeRunSet=(st.type==='carry'&&TM.running&&!ph.isBreak)?(ph.r||done+1):null;
   for(let i=1;i<=st.sets;i++){
-   const isD=i<=done,isNx=i===done+1;
-   sHtml+='<button type="button" class="sdot'+(isD?' done':isNx?' now':'')+'" data-dock-set="'+i+'" title="'+(isD?'Kliknij aby odznaczyć S'+i:'Odhacz S'+i)+'">'+(isD?'✓':i)+'</button>';
+   const isD=i<=done,isRun=activeRunSet===i,isNx=!isD&&i===done+1;
+   h+='<button type="button" class="spill'+(isD?' done':isRun?' active-run':isNx?' now':'')+'" data-set-num="'+i+'">S'+i+(isD?' ✓':'')+'</button>';
   }
-  sHtml+='<button type="button" class="dbtn undo" data-dock="undo"'+(done===0?' disabled':'')+'><svg class="ic" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>'+(done>0?('Cofnij S'+done):'Cofnij')+'</button>';
- }else if(!standalone&&st&&st.type==='prep'){
-  const arr=getPrepArr(st),doneN=arr.filter(Boolean).length,firstOpen=arr.indexOf(false);
-  for(let i=0;i<arr.length;i++){
-   const isD=arr[i],isNx=i===firstOpen;
-   sHtml+='<button type="button" class="sdot'+(isD?' done':isNx?' now':'')+'" data-dock-prep="'+i+'" title="'+(isD?'Odznacz poz. '+(i+1):'Odhacz poz. '+(i+1))+'">'+(isD?'✓':(i+1))+'</button>';
+  h+='<button type="button" class="spill undo" data-set-act="undo"'+(done===0?' disabled':'')+'><svg class="ic" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>'+(done>0?('Cofnij S'+done):'Cofnij')+'</button>';
+
+  if(st.type==='carry'){
+   wh.innerHTML=TM.running
+    ?'<b>OK</b> Pauza &nbsp;·&nbsp; ← Restart · → Pomiń fazę &nbsp;·&nbsp; Serie przeskakują automatycznie S1 → S'+st.sets
+    :'<b>OK</b> Start Auto Carry (S1 → S'+st.sets+') &nbsp;·&nbsp; <b>← →</b> zmień ćwiczenie &nbsp;·&nbsp; <b>↓</b> Cofnij';
+  }else if(TM.running){
+   wh.innerHTML='<b>OK</b> Pauza &nbsp;·&nbsp; <b>← →</b> -15 / +15 s &nbsp;·&nbsp; <b>↓</b> Cofnij S'+done;
+  }else if(done>=st.sets){
+   const nx=steps[stepIdx+1];
+   wh.innerHTML='<b>OK</b> '+(nx?('Dalej: '+esc(nx.name.split(' (')[0])):'Sesja ukończona!')+' &nbsp;·&nbsp; <b>↓</b> Odznacz serię';
+  }else{
+   const rl=st.rest>=120?(st.rest/60)+' min':st.rest+' s';
+   wh.innerHTML='<b>OK</b> '+(done+1<st.sets?('Odhacz S'+(done+1)+' i przerwa '+rl):('Odhacz ostatnią serię S'+(done+1)))+' &nbsp;·&nbsp; <b>← →</b> zmień ćwiczenie'+(done>0?' &nbsp;·&nbsp; <b>↓</b> Cofnij':'');
   }
-  sHtml+='<button type="button" class="dbtn undo" data-dock="undo"'+(doneN===0?' disabled':'')+'><svg class="ic" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Cofnij</button>';
- }else if(!standalone&&st){
-  const isD=!!setState[st.key];
-  if(isD)sHtml='<button type="button" class="dbtn undo" data-dock="undo"><svg class="ic" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Odznacz</button>';
-  else sHtml='<span style="font-size:13px;color:rgba(255,255,255,0.45);padding-left:6px">'+esc(st.tag)+'</span>';
- }else{
-  sHtml='<button type="button" class="dbtn undo" data-dock="exit-quick">← Wróć do sesji</button>';
+ }else if(st&&st.type==='circuit'){
+  // Auto-przeskakujące rundy R1 → R5!
+  const ph=TM.phases[TM.idx]||{r:1,tr:5},tr=ph.tr||5,curR=TM.running||TM.idx>0?(ph.r||1):0,allD=!!setState[st.key];
+  for(let r=1;r<=tr;r++){
+   const isD=allD||(curR>0&&r<curR),isRun=TM.running&&r===curR;
+   h+='<span class="spill static'+(isD?' done':isRun?' active-run':'')+'">R'+r+(isD?' ✓':'')+'</span>';
+  }
+  wh.innerHTML=TM.running
+   ?'<b>OK</b> Pauza &nbsp;·&nbsp; <b>←</b> Restart fazy &nbsp;·&nbsp; <b>→</b> Pomiń fazę &nbsp;·&nbsp; 2× Wstecz Reset'
+   :'<b>OK</b> Start obwodu (rundy przeskakują automatycznie) &nbsp;·&nbsp; <b>← →</b> zmień krok';
+ }else if(st&&st.type==='breath'){
+  wh.innerHTML=TM.running?'<b>OK</b> Pauza &nbsp;·&nbsp; 2× Wstecz Reset':'<b>OK</b> Start wyciszenia 3 min &nbsp;·&nbsp; <b>←</b> poprzedni krok';
  }
- ds.innerHTML=sHtml;
-
- $('#dock-cue').textContent=(!standalone&&st&&st.cue)?st.cue:(standalone?TM.title:'Rozgrzej stawy przed pracą na świeżo.');
-
- const nx=steps[stepIdx+1],pr=steps[stepIdx-1];
- $('#dock-prev').disabled=!!standalone||!pr;
- $('#dock-next').disabled=!!standalone||!nx;
- $('#dock-next-lbl').innerHTML=nx?('Dalej: <b>'+esc(nx.name.split(' (')[0])+' →</b>'):'<b>Koniec sesji</b>';
+ sb.innerHTML=h;
  renderPeek();
  renderFocus();
 }
 
-function stepIsDone(st){
- if(st.type==='prep'){const a=getPrepArr(st);return a.length>0&&a.every(Boolean)}
- return st.sets?(setState[st.key]||0)>=st.sets:!!setState[st.key];
-}
 function renderPeek(){
- const doneCnt=steps.filter(stepIsDone).length;
- const remCnt=steps.length-doneCnt;
+ const doneCnt=steps.filter(stepIsDone).length,remCnt=steps.length-doneCnt;
  const [ws,ds]=cur.slice(1).split('-'),P=plan(Number(ws),Number(ds));
- $('#dock-sess-lbl').textContent=remCnt===0?'Gotowe ✓':('Zostało '+remCnt);
+ $('#edge-lbl').textContent=remCnt===0?'Gotowe ✓':('Zostało '+remCnt);
+ $('#edge-dots').innerHTML=steps.map((st,i)=>{
+  const done=stepIsDone(st);
+  return '<i class="'+(i===stepIdx&&!standalone?'now':done?'done':'')+'"></i>';
+ }).join('');
  $('#peek-title').textContent='T'+ws+' · '+TN[P.ab];
  const pr=$('#peek-rem');
  pr.textContent=remCnt===0?'Wszystko gotowe ✓':('Zostało: '+remCnt);
@@ -1281,30 +1322,20 @@ function renderPeek(){
   else if(st.sets)stat=(setState[st.key]||0)+'/'+st.sets;
   else stat=done?'✓':st.type==='breath'?'3m':'15m';
   return '<button type="button" class="prow'+(done?' done':'')+(now?' now':'')+'" data-pi="'+i+'">'+
-   '<span class="ptag">'+esc(st.tag)+'</span>'+
-   '<span class="pnm">'+esc(st.name)+'</span>'+
-   '<span class="pst">'+stat+'</span>'+
-  '</button>';
+   '<span class="ptag">'+esc(st.tag)+'</span><span class="pnm">'+esc(st.name)+'</span><span class="pst">'+stat+'</span></button>';
  }).join('');
 }
 function syncPeekVisibility(){
- const items=getDockItems();
- const dockOnPeek=focusZone==='dock'&&items[dockIdx]&&items[dockIdx].dataset.dock==='peek';
- const show=!activeModal&&!standbyOn&&(peekHover||focusZone==='peek'||dockOnPeek);
+ const show=!activeModal&&!standbyOn&&(peekHover||focusZone==='peek');
  $('#session-peek').classList.toggle('show',show);
 }
 function openPeekInteractive(){
- closeMenu();closeModal();
- focusZone='peek';peekIdx=stepIdx;
- renderPeek();renderFocus();
+ closeMenu();closeModal();focusZone='peek';peekIdx=stepIdx;renderPeek();renderFocus();
 }
+function getSetBtns(){return [...$$('#sets-bar button:not(:disabled)')]}
 
-function getDockItems(){
- return [...$$('#dock button:not(:disabled)')];
-}
 function renderFocus(){
  for(const el of $$('.foc'))el.classList.remove('foc');
- $('#dock').classList.toggle('z-foc',focusZone==='dock');
  if(activeModal){
   const items=getModalItems();
   if(items[modalIdx]){items[modalIdx].classList.add('foc');items[modalIdx].scrollIntoView({block:'nearest'})}
@@ -1312,32 +1343,23 @@ function renderFocus(){
  }
  if(focusZone==='menu'){
   const b=$('[data-mi="'+menuIdx+'"]');if(b)b.classList.add('foc');
- }else if(focusZone==='dock'){
-  const items=getDockItems();
-  if(items.length){
-   dockIdx=Math.max(0,Math.min(items.length-1,dockIdx));
-   items[dockIdx].classList.add('foc');
-  }
+ }else if(focusZone==='sets'){
+  const items=getSetBtns();
+  if(items.length){setsIdx=Math.max(0,Math.min(items.length-1,setsIdx));items[setsIdx].classList.add('foc')}
+  else focusZone='stage';
  }else if(focusZone==='peek'){
   const rows=$$('#peek-list .prow');
-  if(rows.length){
-   peekIdx=Math.max(0,Math.min(rows.length-1,peekIdx));
-   rows[peekIdx].classList.add('foc');
-   rows[peekIdx].scrollIntoView({block:'nearest'});
-  }
+  if(rows.length){peekIdx=Math.max(0,Math.min(rows.length-1,peekIdx));rows[peekIdx].classList.add('foc');rows[peekIdx].scrollIntoView({block:'nearest'})}
  }else if(focusZone==='stage'){
   const st=!standalone?steps[stepIdx]:null;
   if(st&&st.type==='prep'){
    const rows=$$('#prep-ul .pitem');
-   if(rows.length){
-    prepIdx=Math.max(0,Math.min(rows.length-1,prepIdx));
-    rows[prepIdx].classList.add('foc');
-   }
+   if(rows.length){prepIdx=Math.max(0,Math.min(rows.length-1,prepIdx));rows[prepIdx].classList.add('foc')}
   }
  }
  syncPeekVisibility();
 }
-function renderAll(){renderTop();renderMain();renderDock()}
+function renderAll(){renderTop();renderMain();renderFoot()}
 
 // --- Slide-down Menu (↑) & Modale ---
 function openMenu(){focusZone='menu';$('#menu-sheet').classList.add('show');renderFocus()}
@@ -1359,7 +1381,7 @@ const QUICK_LIST=[
 ];
 function loadStandalone(key,autoStart){
  const item=QUICK_LIST.find(x=>x.key===key);if(!item)return;
- stopTimer(true);standalone=item;
+ stopTimer(true);standalone=item;TM.active=true;
  if(item.type==='rest'){
   TM.mode='rest';TM.title=item.lbl;TM.endCues=['start'];
   TM.phases=[{name:item.lbl,sub:item.sub,sec:item.sec,kind:'rest',voice:['break']}];
@@ -1381,8 +1403,7 @@ function getModalItems(){
 function modalCols(){return activeModal==='day'?6:activeModal==='quick'?3:4}
 
 function openModal(name){
- closeMenu();closeModal();
- activeModal=name;focusZone='modal';
+ closeMenu();closeModal();activeModal=name;focusZone='modal';
  if(name==='day'){
   const td=todayYMD();
   $('#day-grid').innerHTML=IDS.map(id=>{
@@ -1391,8 +1412,7 @@ function openModal(name){
    return '<button type="button" class="mbtn'+(id===cur?' cur':'')+(isD?' done':'')+(isT?' today':'')+'" data-day="'+id+'">'+
     '<span>T'+w+' · '+ab+(isD?' ✓':'')+'</span><small>'+WD_S[wdPL(sd)]+' '+dm(sd)+'</small></button>';
   }).join('');
-  modalIdx=Math.max(0,IDS.indexOf(cur));
-  $('#mod-day').classList.add('show');
+  modalIdx=Math.max(0,IDS.indexOf(cur));$('#mod-day').classList.add('show');
  }else if(name==='quick'){
   $('#quick-grid').innerHTML=QUICK_LIST.map(x=>'<button type="button" class="mbtn" data-qk="'+x.key+'"><span>'+esc(x.lbl)+'</span><small>'+esc(x.sub)+'</small></button>').join('');
   modalIdx=0;$('#mod-quick').classList.add('show');
@@ -1488,17 +1508,17 @@ function selectSession(id){
  cur=id;loadSets();buildSteps();stepIdx=0;prepIdx=0;standalone=null;loadStepPreview();
 }
 
-// --- Sterowanie 3-warstwowe pilotem (↑ Menu / ● Main View / ↓ Dock z Cofnij) ---
+// --- Sterowanie pilotem ---
 function handleBack(){
  if(standbyOn){closeStandby();return}
  if(activeModal){closeModal();return}
  if(focusZone==='menu'){closeMenu();return}
  if(focusZone==='peek'){focusZone='stage';peekHover=false;renderFocus();return}
- if(focusZone==='dock'){focusZone='stage';renderFocus();return}
+ if(focusZone==='sets'){focusZone='stage';renderFocus();return}
  if(TM.running){
   if(!backArm){
    backArm=true;
-   showToast('Kliknij Wstecz ponownie, aby zresetować (lub ↓ → Cofnij serię)');
+   showToast('Kliknij Wstecz ponownie, aby zresetować (lub ↓ → Cofnij)');
    clearTimeout(backArmTm);backArmTm=setTimeout(()=>{backArm=false},2600);
    return;
   }
@@ -1508,8 +1528,7 @@ function handleBack(){
   showToast('Timer zresetowany');return;
  }
  if(standalone){standalone=null;loadStepPreview();showToast('Powrót do sesji');return}
- const ph=TM.phases[TM.idx];
- if(ph&&TM.remainMs!==ph.sec*1000){loadStepPreview();showToast('Timer zresetowany');return}
+ if(TM.active&&TM.mode==='rest'){loadStepPreview();showToast('Anulowano przerwę');return}
  if(undoLastSet())return;
  openMenu();
 }
@@ -1554,7 +1573,7 @@ document.addEventListener('keydown',e=>{
   renderFocus();return;
  }
 
- // Floating Session Peek (nawigacja ↑↓ + OK)
+ // Pływający prawy panel sesji
  if(focusZone==='peek'){
   if(isDown)peekIdx=(peekIdx+1)%steps.length;
   else if(isUp)peekIdx=(peekIdx-1+steps.length)%steps.length;
@@ -1566,18 +1585,18 @@ document.addEventListener('keydown',e=>{
   renderFocus();return;
  }
 
- // Bottom Dock (↓ — serie + Cofnij + Poprz/Dalej + Sesja Peek)
- if(focusZone==='dock'){
-  const items=getDockItems();
+ // Inline przyciski serii + Cofnij (↓)
+ if(focusZone==='sets'){
+  const items=getSetBtns();
   if(isUp){focusZone='stage';renderFocus();return}
   if(!items.length){focusZone='stage';renderFocus();return}
-  if(isRight)dockIdx=(dockIdx+1)%items.length;
-  else if(isLeft)dockIdx=(dockIdx-1+items.length)%items.length;
-  else if(isOK){items[dockIdx].click();return}
+  if(isRight)setsIdx=(setsIdx+1)%items.length;
+  else if(isLeft)setsIdx=(setsIdx-1+items.length)%items.length;
+  else if(isOK){items[setsIdx].click();return}
   renderFocus();return;
  }
 
- // Main View (domyślny stan)
+ // Main View
  const curSt=!standalone?steps[stepIdx]:null;
  const onPrep=!!(curSt&&curSt.type==='prep');
  if(isOK){handleStageOK();return}
@@ -1586,14 +1605,18 @@ document.addEventListener('keydown',e=>{
   openMenu();return;
  }
  if(isDown){
-  if(onPrep&&prepIdx<curSt.items.length-1){prepIdx++;renderFocus();return}
-  const items=getDockItems();
+  if(onPrep){
+   if(prepIdx<curSt.items.length-1){prepIdx++;renderFocus()}
+   return;
+  }
+  const items=getSetBtns();
   if(items.length){
-   focusZone='dock';
-   // Domyślnie ustaw fokus prosto na „Cofnij Sx”, jeśli jest aktywne!
-   const uIdx=items.findIndex(b=>b.dataset.dock==='undo');
-   dockIdx=uIdx>=0?uIdx:0;
+   focusZone='sets';
+   const uIdx=items.findIndex(b=>b.dataset.setAct==='undo');
+   setsIdx=uIdx>=0?uIdx:0;
    renderFocus();
+  }else{
+   openPeekInteractive();
   }
   return;
  }
@@ -1611,7 +1634,6 @@ document.addEventListener('keydown',e=>{
   }else moveStep(1);
   return;
  }
- // Skróty na Macu
  if(k==='f'||k==='F')activateMenu(8);
  else if(k==='m'||k==='M')activateMenu(3);
  else if(k==='s'||k==='S')openStandby();
@@ -1619,42 +1641,37 @@ document.addEventListener('keydown',e=>{
  else if(k==='r'||k==='R'){loadStepPreview();showToast('Timer zresetowany')}
 });
 
-// Obsługa kliknięć myszą / AirMouse
+// Kliknięcia myszą / AirMouse
 $('#top-trigger').addEventListener('click',()=>focusZone==='menu'?closeMenu():openMenu());
+$('#top-next').addEventListener('click',()=>moveStep(1));
 $('#center-stage').addEventListener('click',e=>{
  const pb=e.target.closest('[data-prep-i]');
  if(pb){ensureAudio();prepIdx=Number(pb.dataset.prepI);togglePrepItem(prepIdx);return}
  if(focusZone==='menu')closeMenu();else handleStageOK();
 });
+$('#sets-bar').addEventListener('click',e=>{
+ const sn=e.target.closest('[data-set-num]');
+ if(sn){ensureAudio();toggleSetNum(Number(sn.dataset.setNum));focusZone='stage';renderFocus();return}
+ const sa=e.target.closest('[data-set-act]');
+ if(!sa)return;
+ ensureAudio();
+ if(sa.dataset.setAct==='undo'){undoLastSet();focusZone='stage';renderFocus()}
+ else if(sa.dataset.setAct==='exit-quick'){standalone=null;loadStepPreview();focusZone='stage';renderFocus()}
+});
 $('#menu-pills').addEventListener('click',e=>{
  const b=e.target.closest('[data-mi]');if(!b)return;
  menuIdx=Number(b.dataset.mi);activateMenu(menuIdx);
 });
-$('#dock').addEventListener('click',e=>{
- const pb=e.target.closest('[data-dock-prep]');
- if(pb){ensureAudio();togglePrepItem(Number(pb.dataset.dockPrep));return}
- const sb=e.target.closest('[data-dock-set]');
- if(sb){ensureAudio();toggleSetNum(Number(sb.dataset.dockSet));return}
- const db=e.target.closest('[data-dock]');
- if(!db)return;
- ensureAudio();
- const act=db.dataset.dock;
- if(act==='undo'){undoLastSet();focusZone='stage';renderFocus()}
- else if(act==='prev'){moveStep(-1)}
- else if(act==='next'){moveStep(1)}
- else if(act==='peek'){openPeekInteractive()}
- else if(act==='exit-quick'){standalone=null;loadStepPreview();focusZone='stage';renderFocus()}
-});
+$('#edge-trigger').addEventListener('click',openPeekInteractive);
 $('#peek-list').addEventListener('click',e=>{
  const b=e.target.closest('[data-pi]');if(!b)return;
  const idx=Number(b.dataset.pi);
  if(TM.running&&idx!==stepIdx){showToast('Timer działa — najpierw Pauza (OK)');return}
  stepIdx=idx;standalone=null;focusZone='stage';peekHover=false;loadStepPreview();
 });
-// Hover otwiera pływającą listę sesji (Mac / AirMouse)
 const enterPeek=()=>{clearTimeout(peekCloseTm);peekHover=true;renderPeek();syncPeekVisibility()};
-const leavePeek=()=>{clearTimeout(peekCloseTm);peekCloseTm=setTimeout(()=>{peekHover=false;syncPeekVisibility()},180)};
-for(const el of [$('#dock-sess'),$('#session-peek'),$('#seg-dots')]){
+const leavePeek=()=>{clearTimeout(peekCloseTm);peekCloseTm=setTimeout(()=>{peekHover=false;syncPeekVisibility()},200)};
+for(const el of [$('#edge-trigger'),$('#session-peek')]){
  el.addEventListener('mouseenter',enterPeek);
  el.addEventListener('mouseleave',leavePeek);
 }
