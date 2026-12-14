@@ -298,6 +298,30 @@ textarea{min-height:92px;resize:vertical}
 .mini-tm-lbl{font-size:12px;color:#c7d9ff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:190px}
 .mini-tm button{min-height:34px;padding:5px 11px;font-size:13px}
 
+/* OLED Screensaver Overlay (true #000 black + clear double-tap unlock) */
+.oled-lock{
+ position:fixed;inset:0;z-index:90;background:#000000;color:#7f91b5;
+ display:none;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;
+ padding:calc(36px + env(safe-area-inset-top)) 20px calc(42px + env(safe-area-inset-bottom));
+ user-select:none;-webkit-user-select:none;touch-action:manipulation;
+}
+.oled-lock.show{display:flex}
+.oled-top{font:700 12px Barlow,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#4a556b}
+.oled-mid{display:flex;flex-direction:column;align-items:center;gap:6px}
+.oled-clock{font:800 clamp(78px,24vw,126px)/1 "Barlow Condensed",Barlow,sans-serif;font-variant-numeric:tabular-nums;color:#8397bf;transition:color .2s}
+.oled-lock.st-work .oled-clock{color:#6cc485}
+.oled-lock.st-warn .oled-clock{color:#e0b646}
+.oled-phase{font:700 clamp(22px,5.5vw,30px) "Barlow Condensed",sans-serif;color:#687899}
+.oled-sub{font-size:14px;color:#475269;max-width:32ch}
+.oled-bot{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%}
+.oled-hint{font-size:12px;color:#434d63}
+.oled-btn{
+ min-height:52px;padding:12px 26px;border-radius:28px;
+ background:#0f141f;color:#c7d5f0;border:1.5px solid #35476e;
+ font:600 15px Barlow,sans-serif;cursor:pointer;min-width:240px;
+}
+.oled-btn.arm{background:#182b52;color:#fff;border-color:var(--acc)}
+
 /* TAB 4: ZASADY */
 .subtabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
 .subtab{min-height:38px;padding:6px 14px;border-radius:20px;background:var(--card);color:var(--mut);border:1px solid var(--line2);font:600 14px Barlow,sans-serif;cursor:pointer}
@@ -479,6 +503,7 @@ th{font-family:"Barlow Condensed",sans-serif;font-size:18px;color:var(--acc)}
    <div class="tm-opts">
     <button type="button" class="tog-btn on" id="tm-horn" aria-pressed="true">📣 Klakson + 3–2–1</button>
     <button type="button" class="tog-btn on" id="tm-round-en" aria-pressed="true">🎙 Głos EN (David)</button>
+    <button type="button" class="tog-btn" id="tm-oled">🌙 Wygaszacz OLED</button>
     <button type="button" class="tog-btn" id="tm-test-horn">Test: Sygnał (Praca / Marsz)</button>
     <button type="button" class="tog-btn" id="tm-test-en">Test: „Round two · Start”</button>
     <span class="st" id="tm-wake" style="font-size:12px"></span>
@@ -649,9 +674,24 @@ th{font-family:"Barlow Condensed",sans-serif;font-size:18px;color:var(--acc)}
   <div class="mini-tm-lbl" id="mini-tm-lbl">Przerwa 90 s</div>
  </div>
  <div style="display:flex;gap:6px">
+  <button type="button" class="btn-sec" id="mini-tm-oled" title="Wygaszacz OLED">🌙</button>
   <button type="button" class="btn-sec" id="mini-tm-skip" style="display:none" title="Następna faza">⏭</button>
   <button type="button" id="mini-tm-toggle">Pauza</button>
   <button type="button" class="btn-sec" id="mini-tm-stop">✕</button>
+ </div>
+</div>
+
+<!-- Wygaszacz OLED (czarne tło + widoczny licznik + bezpieczne wyjście 2× tap) -->
+<div class="oled-lock" id="oled-lock" role="dialog" aria-modal="true" aria-label="Wygaszacz OLED">
+ <div class="oled-top" id="oled-top">WYGASZACZ OLED · EKRAN WYBUDZONY</div>
+ <div class="oled-mid">
+  <div class="oled-clock" id="oled-clock">01:30</div>
+  <div class="oled-phase" id="oled-phase">Przerwa 90 s</div>
+  <div class="oled-sub" id="oled-sub"></div>
+ </div>
+ <div class="oled-bot">
+  <div class="oled-hint">Czarny ekran oszczędza baterię · Spotify i komendy działają normalnie</div>
+  <button type="button" class="oled-btn" id="oled-unlock">🔓 Odblokuj ekran (kliknij 2×)</button>
  </div>
 </div>
 
@@ -2031,6 +2071,7 @@ function nextPhase(manual){
   return;
  }
  TM.running=false;clearInterval(TM.iv);TM.iv=null;TM.remainMs=0;relWakeLock();
+ closeOled();
  const sndActive=soundMode!=='mute';
  if(TM.mode==='rest'){
   playSound('work');
@@ -2078,6 +2119,32 @@ function renderTimer(){
  $('#tm-minus').style.display=showAdj?'inline-flex':'none';
  $('#tm-plus').style.display=showAdj?'inline-flex':'none';
  updateMiniBar();
+ syncOled(ph,meta,isWarn);
+}
+let oledOn=false,oledArmed=false,oledArmTm=null;
+function openOled(){
+ oledOn=true;oledArmed=false;clearTimeout(oledArmTm);
+ const el=$('#oled-lock'),ub=$('#oled-unlock');
+ if(ub){ub.classList.remove('arm');ub.textContent='🔓 Odblokuj ekran (kliknij 2×)'}
+ if(el)el.classList.add('show');
+ reqWakeLock();
+ renderTimer();
+}
+function closeOled(){
+ if(!oledOn)return;
+ oledOn=false;oledArmed=false;clearTimeout(oledArmTm);
+ const el=$('#oled-lock');if(el)el.classList.remove('show');
+ if(!TM.running)relWakeLock();
+}
+function syncOled(ph,meta,isWarn){
+ if(!oledOn)return;
+ const el=$('#oled-lock');if(!el)return;
+ el.className='oled-lock show'+(isWarn?' st-warn':ph.kind==='work'?' st-work':'');
+ $('#oled-top').textContent=meta.toUpperCase();
+ $('#oled-clock').textContent=fmtMMSS(TM.remainMs);
+ $('#oled-phase').textContent=ph.name;
+ const nxt=TM.phases[TM.idx+1];
+ $('#oled-sub').textContent=nxt?('Za chwilę: '+nxt.name+' ('+nxt.sec+' s)'):(ph.sub||'');
 }
 function updateMiniBar(){
  const ph=TM.phases[TM.idx]||TM.phases[0];
@@ -2095,7 +2162,7 @@ function updateMiniBar(){
   $('#mini-tm-skip').style.display=TM.phases.length>1?'inline-flex':'none';
  }
 }
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&TM.running)reqWakeLock()});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&(TM.running||oledOn))reqWakeLock()});
 
 // Eventy Timera
 $('#tm-go').addEventListener('click',()=>TM.running?pauseTimer():startTimer());
@@ -2147,9 +2214,23 @@ applyVol();renderSoundBtn();
 for(const b of $$('[data-rest]'))b.addEventListener('click',()=>loadRest(Number(b.dataset.rest),b.dataset.lbl,b.dataset.sub,true));
 for(const b of $$('[data-circ]'))b.addEventListener('click',()=>loadCircuit(b.dataset.circ,true));
 $('#mini-tm-open').addEventListener('click',()=>setTab('timer'));
+$('#mini-tm-oled').addEventListener('click',openOled);
 $('#mini-tm-skip').addEventListener('click',()=>nextPhase(true));
 $('#mini-tm-toggle').addEventListener('click',()=>TM.running?pauseTimer():startTimer());
 $('#mini-tm-stop').addEventListener('click',()=>stopTimer(false));
+$('#tm-oled').addEventListener('click',openOled);
+$('#oled-unlock').addEventListener('click',()=>{
+ const ub=$('#oled-unlock');
+ if(oledArmed){closeOled();return}
+ oledArmed=true;
+ if(ub){ub.classList.add('arm');ub.textContent='Kliknij jeszcze raz, aby wyjść →'}
+ clearTimeout(oledArmTm);
+ oledArmTm=setTimeout(()=>{
+  oledArmed=false;
+  if(ub){ub.classList.remove('arm');ub.textContent='🔓 Odblokuj ekran (kliknij 2×)'}
+ },2500);
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&oledOn)closeOled()});
 
 // --- Eventy główne ---
 $('#btn-top-sync').addEventListener('click',()=>setTab(activeTab==='sync'?'plan':'sync'));
