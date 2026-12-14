@@ -1,0 +1,25 @@
+{
+  "name": "Plan treningowy 8 tygodni",
+  "short_name": "Plan 8 tyg.",
+  "description": "Ośmiotygodniowy plan siłowy i kondycyjny w domowej siłowni z dziennikiem offline i synchronizacją.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#111214",
+  "theme_color": "#1c46c9",
+  "lang": "pl",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
