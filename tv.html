@@ -26,6 +26,7 @@
  --red:#f87171;
  --aura:rgba(59,130,246,0.09);
  --barA:#3b82f6;--barB:#93c5fd;
+ --ts:1;
 }
 *{box-sizing:border-box;margin:0;padding:0;min-width:0;user-select:none;-webkit-user-select:none}
 html,body{
@@ -56,7 +57,7 @@ html,body{
 /* TOP LINE: Left = Session + Time, Right = Gently Faded Next Exercise */
 .top{
  display:flex;align-items:center;justify-content:space-between;gap:20px;
- font-size:clamp(13px,1.2vw,18px);font-weight:500;z-index:5;
+ font-size:calc(clamp(13px,1.2vw,18px) * var(--ts));font-weight:500;z-index:5;
 }
 .top-l{
  display:inline-flex;align-items:center;gap:10px;color:var(--mut);
@@ -74,7 +75,7 @@ html,body{
 .top-next{
  background:transparent;border:1px solid transparent;border-radius:999px;
  padding:6px 14px;cursor:pointer;
- font:500 clamp(13px,1.25vw,18px) inherit;
+ font:500 calc(clamp(13px,1.25vw,18px) * var(--ts)) inherit;
  color:rgba(255,255,255,0.36);white-space:nowrap;
  display:inline-flex;align-items:center;gap:7px;
  transition:color .16s,background .16s,border-color .16s;
@@ -93,7 +94,7 @@ html,body{
 .phase-pill{
  display:inline-flex;align-items:center;gap:9px;
  padding:8px 22px;border-radius:999px;
- font-size:clamp(14px,1.35vw,20px);font-weight:650;letter-spacing:0.10em;text-transform:uppercase;
+ font-size:calc(clamp(14px,1.35vw,20px) * var(--ts));font-weight:650;letter-spacing:0.10em;text-transform:uppercase;
  background:rgba(255,255,255,0.065);color:rgba(255,255,255,0.82);
  border:1px solid rgba(255,255,255,0.14);
  margin-bottom:2.8vh;transition:all .22s;
@@ -108,20 +109,20 @@ html,body{
 /* MODE A: PURE EXERCISE VIEW (NO CLOCK — 100% pure Apple vertical symmetry!) */
 .ex-view{display:flex;flex-direction:column;align-items:center;text-align:center;gap:1.1vh;width:100%}
 .ex-hero{
- font-size:clamp(46px,6.8vw,108px);font-weight:700;letter-spacing:-0.036em;line-height:0.96;
- color:#ffffff;max-width:84vw;text-wrap:balance;
+ font-size:min(14.5vh, calc(clamp(46px,6.8vw,108px) * var(--ts)));font-weight:700;letter-spacing:-0.036em;line-height:0.96;
+ color:#ffffff;max-width:86vw;text-wrap:balance;
 }
 .ex-sub-title{
- font-size:clamp(22px,2.5vw,36px);font-weight:500;letter-spacing:-0.015em;
+ font-size:min(5.2vh, calc(clamp(22px,2.5vw,36px) * var(--ts)));font-weight:500;letter-spacing:-0.015em;
  color:rgba(255,255,255,0.54);line-height:1.15;
 }
 .ex-dose-big{
  margin-top:0.8vh;
- font-size:clamp(23px,2.6vw,38px);font-weight:600;letter-spacing:-0.015em;
+ font-size:min(5.5vh, calc(clamp(23px,2.6vw,38px) * var(--ts)));font-weight:600;letter-spacing:-0.015em;
  color:rgba(255,255,255,0.88);line-height:1.15;
 }
 .ex-load{
- font-size:clamp(16px,1.65vw,24px);font-weight:500;
+ font-size:min(3.8vh, calc(clamp(16px,1.65vw,24px) * var(--ts)));font-weight:500;
  color:rgba(147,197,253,0.88);line-height:1.25;
 }
 .ex-load.hint-load{color:rgba(255,255,255,0.46)}
@@ -130,15 +131,15 @@ html,body{
 /* MODE B: TIMED / ACTIVE REST VIEW (Monumental Apple StandBy Clock) */
 .clock-view{display:flex;flex-direction:column;align-items:center;text-align:center;width:100%}
 .ex-head{
- font-size:clamp(26px,3.2vw,48px);font-weight:650;letter-spacing:-0.025em;line-height:1.06;
- color:rgba(255,255,255,0.95);max-width:84vw;text-wrap:balance;
+ font-size:min(6.6vh, calc(clamp(26px,3.2vw,48px) * var(--ts)));font-weight:650;letter-spacing:-0.025em;line-height:1.06;
+ color:rgba(255,255,255,0.95);max-width:86vw;text-wrap:balance;
 }
 .clk-sub-title{
- margin-top:4px;font-size:clamp(15px,1.5vw,22px);font-weight:500;
+ margin-top:4px;font-size:min(3.4vh, calc(clamp(15px,1.5vw,22px) * var(--ts)));font-weight:500;
  color:rgba(255,255,255,0.52);line-height:1.2;
 }
 .clock{
- font-size:clamp(112px,21vw,286px);font-weight:700;letter-spacing:-0.048em;line-height:0.88;
+ font-size:min(33vh, calc(clamp(112px,21vw,286px) * var(--ts)));font-weight:700;letter-spacing:-0.048em;line-height:0.88;
  color:#ffffff;margin:1.8vh 0 2.6vh;
  text-shadow:0 12px 48px rgba(0,0,0,0.45);
  transition:color .2s;
@@ -154,9 +155,9 @@ html,body{
  box-shadow:0 0 18px var(--barA);transition:width .15s linear;
 }
 .sub-row{
- margin-top:2vh;font-size:clamp(15px,1.5vw,22px);font-weight:500;
+ margin-top:2vh;font-size:min(3.5vh, calc(clamp(15px,1.5vw,22px) * var(--ts)));font-weight:500;
  color:rgba(255,255,255,0.62);display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;
- max-width:80vw;
+ max-width:82vw;
 }
 .sub-row b{color:rgba(255,255,255,0.92);font-weight:600}
 .sub-sep{opacity:0.35}
@@ -165,24 +166,24 @@ html,body{
 .cue-pill{
  margin-top:1.4vh;padding:1.5vh 2.6vw;border-radius:18px;
  background:rgba(255,255,255,0.042);border:1px solid rgba(255,255,255,0.09);
- font-size:clamp(17px,1.75vw,25px);color:rgba(255,255,255,0.76);line-height:1.38;
- max-width:min(940px,84vw);
+ font-size:min(3.8vh, calc(clamp(17px,1.75vw,25px) * var(--ts)));color:rgba(255,255,255,0.76);line-height:1.38;
+ max-width:min(980px,86vw);
 }
 
 /* MODE C: WARM-UP CHECKLIST (zero bottom dock, zero 1–5 circles!) */
 .prep-wrap{
- width:min(820px,80vw);text-align:left;display:flex;flex-direction:column;gap:1.1vh;
+ width:min(860px,82vw);text-align:left;display:flex;flex-direction:column;gap:1.1vh;
 }
 .prep-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
-.prep-top h2{font-size:clamp(28px,3.2vw,44px);font-weight:700;letter-spacing:-0.03em;color:#fff}
-.prep-top span{font-size:clamp(13px,1.25vw,18px);color:var(--mut)}
-.prep-note{font-size:clamp(14px,1.3vw,19px);color:rgba(255,255,255,0.48);margin-bottom:0.8vh;line-height:1.35}
+.prep-top h2{font-size:min(6vh, calc(clamp(28px,3.2vw,44px) * var(--ts)));font-weight:700;letter-spacing:-0.03em;color:#fff}
+.prep-top span{font-size:calc(clamp(13px,1.25vw,18px) * var(--ts));color:var(--mut)}
+.prep-note{font-size:calc(clamp(14px,1.3vw,19px) * var(--ts));color:rgba(255,255,255,0.48);margin-bottom:0.8vh;line-height:1.35}
 .prep-ul{display:grid;gap:0.9vh}
 .pitem{
  width:100%;text-align:left;background:rgba(255,255,255,0.035);
  border:1px solid rgba(255,255,255,0.08);border-radius:14px;
  padding:1.2vh 1.3vw;color:rgba(255,255,255,0.88);cursor:pointer;
- font:500 clamp(15px,1.4vw,20px)/1.3 inherit;
+ font:500 calc(clamp(15px,1.4vw,20px) * var(--ts))/1.3 inherit;
  display:flex;align-items:center;gap:14px;
  transition:background .14s,border-color .14s,color .14s;
 }
@@ -204,10 +205,10 @@ html,body{
 }
 .sets-bar{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
 .spill{
- height:46px;padding:0 20px;border-radius:999px;
+ height:clamp(40px, calc(46px * var(--ts)), 56px);padding:0 20px;border-radius:999px;
  border:1.5px solid rgba(255,255,255,0.14);
  background:rgba(255,255,255,0.055);color:rgba(255,255,255,0.66);
- font:650 clamp(14px,1.3vw,18px) inherit;cursor:pointer;
+ font:650 calc(clamp(14px,1.3vw,18px) * var(--ts)) inherit;cursor:pointer;
  display:inline-flex;align-items:center;gap:7px;white-space:nowrap;
  transition:all .15s;
 }
@@ -221,7 +222,7 @@ html,body{
 .spill.static{cursor:default;pointer-events:none}
 
 .whisper{
- font-size:clamp(11px,1vw,14px);color:rgba(255,255,255,0.30);letter-spacing:0.01em;
+ font-size:calc(clamp(11px,1vw,14px) * var(--ts));color:rgba(255,255,255,0.30);letter-spacing:0.01em;
  text-align:center;
 }
 .whisper b{color:rgba(255,255,255,0.58);font-weight:600}
@@ -306,16 +307,18 @@ html,body{
  transition:opacity .18s ease,transform .18s ease;
 }
 .menu-sheet.show{opacity:1;transform:translateY(0);pointer-events:auto}
-.menu-pills{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.menu-pills{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
 .mitem{
- height:42px;padding:0 15px;border-radius:999px;border:1px solid rgba(255,255,255,0.14);
+ height:42px;padding:0 13px;border-radius:999px;border:1px solid rgba(255,255,255,0.14);
  background:rgba(255,255,255,0.06);color:rgba(255,255,255,0.88);
- font:600 clamp(13px,1.1vw,15px) inherit;cursor:pointer;
+ font:600 clamp(13px,1.05vw,15px) inherit;cursor:pointer;
  display:inline-flex;align-items:center;gap:7px;white-space:nowrap;
  transition:all .14s;
 }
 .mitem:hover{background:rgba(255,255,255,0.12);border-color:rgba(255,255,255,0.28);color:#fff}
 .mitem.on{background:rgba(59,130,246,0.2);border-color:rgba(96,165,250,0.45);color:#dbeafe}
+.mitem.warn-act{background:rgba(239,68,68,0.22);border-color:rgba(248,113,113,0.58);color:#fecaca}
+.mitem.warn-act.foc{background:rgba(239,68,68,0.38)!important;border-color:#fca5a5!important;color:#fff!important}
 .menu-hint{font-size:12px;color:var(--mut);white-space:nowrap}
 
 /* MODALS (Wybór dnia, Szybkie timery, Sync) */
@@ -479,9 +482,11 @@ html,body{
   <button type="button" class="mitem on" data-mi="3" id="mi-snd"><svg class="ic" viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a9 9 0 0 1 0 14"/></svg><span id="mi-snd-lbl">Klakson</span></button>
   <button type="button" class="mitem on" data-mi="4" id="mi-voice"><svg class="ic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1M12 18v4M8 22h8"/></svg><span id="mi-voice-lbl">David EN</span></button>
   <button type="button" class="mitem" data-mi="5" id="mi-vol"><svg class="ic" viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg><span id="mi-vol-lbl">85%</span></button>
-  <button type="button" class="mitem" data-mi="6"><svg class="ic" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>StandBy</button>
-  <button type="button" class="mitem" data-mi="7" id="mi-sync"><span class="sync-dot" id="mi-sync-dot"></span><span id="mi-sync-lbl">Sync</span></button>
-  <button type="button" class="mitem" data-mi="8"><svg class="ic" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>Pełny ekran</button>
+  <button type="button" class="mitem" data-mi="6" id="mi-scale"><svg class="ic" viewBox="0 0 24 24"><path d="M4 19L9 5l5 14M6 14h6"/><path d="M16 19l2.5-7L21 19M17 16.5h3"/></svg><span id="mi-scale-lbl">Tekst 100%</span></button>
+  <button type="button" class="mitem" data-mi="7"><svg class="ic" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>StandBy</button>
+  <button type="button" class="mitem" data-mi="8" id="mi-sync"><span class="sync-dot" id="mi-sync-dot"></span><span id="mi-sync-lbl">Sync</span></button>
+  <button type="button" class="mitem" data-mi="9"><svg class="ic" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>Pełny ekran</button>
+  <button type="button" class="mitem" data-mi="10" id="mi-clear"><svg class="ic" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 14h10l1-14"/><path d="M10 11v6M14 11v6"/></svg><span id="mi-clear-lbl">Wyczyść sesję</span></button>
  </div>
  <span class="menu-hint">↓ lub Wstecz = ukryj</span>
 </nav>
@@ -551,7 +556,7 @@ const wdPL=d=>(d.getDay()+6)%7;
 const todayYMD=()=>fmtYMD(new Date());
 
 // --- Dane planu (100% zgodne z index.html) ---
-const CFG_K='plan8v2-cfg',LK='plan8v2-logs',GHK='plan8v2-gh',SND_K='plan8v2-snd',VOL_K='plan8v2-vol';
+const CFG_K='plan8v2-cfg',LK='plan8v2-logs',GHK='plan8v2-gh',SND_K='plan8v2-snd',VOL_K='plan8v2-vol',SCALE_K='plan8tv-scale';
 const GIST_FILE='plan-mateusz-8tyg-sync.json';
 const DEF_CFG={start:'2026-12-28',days:[0,2,4],time:'18:00',seq:1};
 let cfg=(()=>{try{const v=JSON.parse(localStorage.getItem(CFG_K)||'null');if(v&&v.start&&Array.isArray(v.days)&&v.days.length===3)return{...DEF_CFG,...v}}catch(e){}return{...DEF_CFG}})();
@@ -901,8 +906,11 @@ let cur='w1-1',steps=[],stepIdx=0,standalone=null;
 let focusZone='stage'; // 'stage' | 'sets' | 'menu' | 'peek' | 'modal'
 let menuIdx=0,setsIdx=0,peekIdx=0,prepIdx=0,activeModal=null,modalIdx=0;
 let peekHover=false,peekCloseTm=null;
-let standbyOn=false,idleTm=null,backArm=false,backArmTm=null,toastTm=null;
+let standbyOn=false,idleTm=null,backArm=false,backArmTm=null,clearArm=false,clearArmTm=null,toastTm=null;
 let setState={};
+const SCALES=[85,100,115,130];
+let fontScale=(()=>{try{const v=Number(localStorage.getItem(SCALE_K));return SCALES.includes(v)?v:100}catch(e){return 100}})();
+function applyFontScale(){try{document.documentElement.style.setProperty('--ts',String(fontScale/100))}catch(e){}}
 
 function setsKey(){return 'plan8tv-sets-'+cur}
 function loadSets(){try{setState=JSON.parse(localStorage.getItem(setsKey())||'{}')||{}}catch(e){setState={}}}
@@ -1191,6 +1199,8 @@ function renderTop(){
  $('#mi-voice-lbl').textContent=roundVoiceEN?'David EN':'Głos WYŁ';
  $('#mi-voice').classList.toggle('on',roundVoiceEN);
  $('#mi-vol-lbl').textContent=hornVol+'%';
+ $('#mi-scale-lbl').textContent='Tekst '+fontScale+'%';
+ $('#mi-scale').classList.toggle('on',fontScale!==100);
 }
 
 function renderMain(){
@@ -1418,8 +1428,23 @@ function renderFocus(){
 function renderAll(){renderTop();renderMain();renderFoot()}
 
 // --- Slide-down Menu (↑) & Modale ---
+function resetClearArm(){
+ clearArm=false;clearTimeout(clearArmTm);
+ const b=$('#mi-clear'),l=$('#mi-clear-lbl');
+ if(b)b.classList.remove('warn-act');
+ if(l)l.textContent='Wyczyść sesję';
+}
+function clearCurrentSession(){
+ stopTimer(true);
+ setState={};
+ try{localStorage.removeItem(setsKey())}catch(e){}
+ standalone=null;stepIdx=0;prepIdx=0;
+ resetClearArm();closeMenu();
+ loadStepPreview();
+ showToast('Wyczyszczono postęp sesji');
+}
 function openMenu(){focusZone='menu';$('#menu-sheet').classList.add('show');renderFocus()}
-function closeMenu(){$('#menu-sheet').classList.remove('show');if(focusZone==='menu'){focusZone='stage';renderFocus()}}
+function closeMenu(){resetClearArm();$('#menu-sheet').classList.remove('show');if(focusZone==='menu'){focusZone='stage';renderFocus()}}
 
 const QUICK_LIST=[
  {key:'r60',lbl:'Przerwa 60 s',sub:'Snap-down (moc)',type:'rest',sec:60},
@@ -1486,6 +1511,7 @@ function closeModal(){
 
 function activateMenu(i){
  ensureAudio();
+ if(i!==10)resetClearArm();
  if(i===0){openPeekInteractive();return}
  if(i===1){openModal('day');return}
  if(i===2){openModal('quick');return}
@@ -1508,12 +1534,29 @@ function activateMenu(i){
   if(masterGain&&audioCtx)masterGain.gain.setTargetAtTime(volGain(hornVol),audioCtx.currentTime,0.015);
   renderTop();playSound('preview',true);showToast('Głośność: '+hornVol+'%');return;
  }
- if(i===6){openStandby();return}
- if(i===7){openModal('sync');return}
- if(i===8){
+ if(i===6){
+  fontScale=SCALES[(SCALES.indexOf(fontScale)+1)%SCALES.length];
+  try{localStorage.setItem(SCALE_K,String(fontScale))}catch(e){}
+  applyFontScale();renderTop();
+  showToast('Skala fontu: '+fontScale+'%');return;
+ }
+ if(i===7){openStandby();return}
+ if(i===8){openModal('sync');return}
+ if(i===9){
   closeMenu();
   if(!document.fullscreenElement)document.documentElement.requestFullscreen?.().catch(()=>{});
   else document.exitFullscreen?.().catch(()=>{});
+  return;
+ }
+ if(i===10){
+  if(!clearArm){
+   clearArm=true;
+   $('#mi-clear').classList.add('warn-act');
+   $('#mi-clear-lbl').textContent='Potwierdź wyczyszczenie?';
+   clearTimeout(clearArmTm);clearArmTm=setTimeout(resetClearArm,4500);
+   showToast('Naciśnij jeszcze raz, aby wyzerować postęp tej sesji');return;
+  }
+  clearCurrentSession();return;
  }
 }
 
@@ -1621,9 +1664,9 @@ document.addEventListener('keydown',e=>{
 
  // Slide-down Menu (↑)
  if(focusZone==='menu'){
-  const maxM=8;
-  if(isRight)menuIdx=(menuIdx+1)%(maxM+1);
-  else if(isLeft)menuIdx=(menuIdx-1+maxM+1)%(maxM+1);
+  const maxM=Math.max(0,$$('#menu-pills .mitem').length-1);
+  if(isRight){menuIdx=(menuIdx+1)%(maxM+1);if(menuIdx!==10)resetClearArm()}
+  else if(isLeft){menuIdx=(menuIdx-1+maxM+1)%(maxM+1);if(menuIdx!==10)resetClearArm()}
   else if(isDown){closeMenu();return}
   else if(isOK){activateMenu(menuIdx);return}
   renderFocus();return;
@@ -1690,7 +1733,7 @@ document.addEventListener('keydown',e=>{
   }else moveStep(1);
   return;
  }
- if(k==='f'||k==='F')activateMenu(8);
+ if(k==='f'||k==='F')activateMenu(9);
  else if(k==='m'||k==='M')activateMenu(3);
  else if(k==='s'||k==='S')openStandby();
  else if(k==='z'||k==='Z')undoLastSet();
@@ -1753,6 +1796,7 @@ for(const m of $$('.modal-bg'))m.addEventListener('click',e=>{if(e.target===m)cl
 updateStandby();setInterval(updateStandby,30000);
 
 // Start
+applyFontScale();
 checkHashImport();
 buildSchedule();
 cur=pickDefaultSession();
