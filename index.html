@@ -26,7 +26,7 @@
  --red:#e8484f;--yel:#f2b705;--grn:#2eb854;
 }
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:76px;background:var(--bg)}
+html{scroll-padding-top:calc(76px + env(safe-area-inset-top));background:var(--bg)}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.06;margin:0}
 h1{font-size:clamp(22px,3vw,28px);letter-spacing:.01em}
@@ -36,11 +36,14 @@ p{margin:0 0 10px;max-width:74ch}
 a{color:var(--acc)}
 a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid var(--yel);outline-offset:2px}
 input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--yel);outline-offset:0;border-color:var(--yel)}
+.ic{width:15px;height:15px;flex-shrink:0;display:inline-block;vertical-align:-2px;stroke:currentColor;fill:none;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.ic.f{fill:currentColor;stroke:none}
+.btn-go .ic{width:16px;height:16px}
 
-/* Top App Bar (obsidian glass) */
-.topbar{background:rgba(12,14,19,.88);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);color:var(--ink);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30;padding-top:env(safe-area-inset-top)}
+/* Top App Bar (solid obsidian, no backdrop-filter so iOS fixed bars & Dynamic Island stay clean) */
+.topbar{background:var(--bg);color:var(--ink);position:static;z-index:30;padding-top:env(safe-area-inset-top)}
 .topbar-in{max-width:1100px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand{display:flex;align-items:center;gap:10px;min-width:0;flex:1;overflow:hidden}
 .brand-mark{width:32px;height:32px;border-radius:50%;background:radial-gradient(circle at 32% 30%,#4372ff,#17379c);border:2px solid #8eb1ff;display:grid;place-items:center;font:800 14px "Barlow Condensed",sans-serif;color:#fff;flex-shrink:0;box-shadow:inset 0 0 0 3px rgba(0,0,0,.22)}
 .brand-t{display:flex;flex-direction:column;min-width:0}
 .brand-sub{font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -52,9 +55,11 @@ input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px soli
 .btn-top{min-height:34px;padding:5px 12px;border-radius:18px;background:var(--card2);color:var(--ink);border:1px solid var(--line2);font:600 13px Barlow,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .btn-top:hover,.btn-top.on{border-color:var(--acc);color:#fff}
 .btn-top.on{background:#18274d}
+#btn-top-sync{background:#162035;border-color:#354a78}
 
-/* Tabs: 4 clean tabs — Plan, Ćwiczenia, Timer, Zasady (Sync u góry) */
-.tabbar{display:flex;gap:4px;max-width:1100px;margin:0 auto;padding:0 16px 10px}
+/* Tabs: sibling of .topbar so mobile position:fixed is always viewport-anchored at bottom */
+.tabbar{background:var(--bg);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:29}
+.tabbar-in{display:flex;gap:4px;max-width:1100px;margin:0 auto;padding:4px 16px 10px}
 .tab-btn{all:unset;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:7px 15px;border-radius:11px;font:600 14px Barlow,sans-serif;color:var(--mut);position:relative;transition:background .15s,color .15s}
 .tab-btn svg{width:18px;height:18px;flex-shrink:0;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .tab-btn:hover{background:var(--card);color:var(--ink)}
@@ -257,7 +262,8 @@ textarea{min-height:92px;resize:vertical}
 .atlas-ext{margin-top:10px;padding:8px 12px;background:#112318;border-left:3px solid var(--grn);border-radius:0 8px 8px 0;font-size:14px;color:#dff7e7}
 .atlas-cr{margin-top:8px;padding:8px 12px;background:#131b2e;border-left:3px solid var(--acc);border-radius:0 8px 8px 0;font-size:14px;color:#d6e4ff}
 .vids{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px}
-.vids a{display:inline-flex;align-items:center;min-height:34px;font-weight:600;font-size:14px;text-underline-offset:3px}
+.vids a{display:inline-flex;align-items:center;gap:6px;min-height:34px;font-weight:600;font-size:14px;text-underline-offset:3px}
+.vids a .ic{width:12px;height:12px;opacity:.9}
 
 /* TAB 3: TIMER (Klakson puszkowy + Głos EN rundy/serii) */
 .tm-stage{border-radius:18px;padding:22px 18px;text-align:center;border:1px solid var(--line2);background:var(--card);margin-bottom:14px;transition:background .25s,border-color .25s}
@@ -279,7 +285,7 @@ textarea{min-height:92px;resize:vertical}
 .tm-ctrls .btn-go{min-width:144px;min-height:48px;font-size:17px}
 .tm-opts{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin-top:16px;padding-top:14px;border-top:1px solid #ffffff18}
 .tm-vol-row{display:flex;align-items:center;justify-content:center;gap:12px;max-width:420px;margin:12px auto 0;padding:8px 14px;background:#ffffff0d;border:1px solid #ffffff1a;border-radius:14px}
-.tm-vol-row label{margin:0;white-space:nowrap;font-size:13px;color:#cfd9ee}
+.tm-vol-row label{margin:0;white-space:nowrap;font-size:13px;color:#cfd9ee;display:inline-flex;align-items:center;gap:6px}
 .tm-vol-row input[type=range]{padding:0;min-height:28px;height:28px;border:0;background:transparent;accent-color:var(--acc);flex:1;cursor:pointer}
 .tm-vol-row span{font:700 13px Barlow,sans-serif;font-variant-numeric:tabular-nums;min-width:38px;text-align:right;color:#fff}
 .tog-btn{min-height:36px;padding:5px 12px;border-radius:18px;background:#ffffff10;color:#cfd6e3;border:1px solid #ffffff26;font:600 13px Barlow,sans-serif;cursor:pointer}
@@ -343,21 +349,28 @@ th{font-family:"Barlow Condensed",sans-serif;font-size:18px;color:var(--acc)}
 .sync-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin-top:10px}
 
 @media(max-width:760px){
- .topbar-in{padding:9px 14px}
+ .topbar{position:sticky;top:0;border-bottom:1px solid var(--line);padding-top:calc(env(safe-area-inset-top) + 4px)}
+ .topbar-in{padding:8px 12px;gap:8px}
+ .brand{gap:8px}
+ .brand-mark{width:30px;height:30px;font-size:13px}
+ .topbar h1{font-size:20px}
+ .brand-sub{font-size:11px}
+ .top-acts{gap:6px}
+ .btn-top{min-height:32px;padding:4px 10px;font-size:12.5px;gap:5px}
  .tabbar{
-  position:fixed;bottom:0;left:0;right:0;z-index:40;max-width:none;margin:0;
-  background:rgba(12,14,19,.94);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
-  border-top:1px solid var(--line);
+  position:fixed;bottom:0;left:0;right:0;top:auto;z-index:40;
+  background:rgba(12,14,19,.98);
+  border-top:1px solid var(--line);border-bottom:0;
   padding:6px 8px calc(6px + env(safe-area-inset-bottom));
-  display:grid;grid-template-columns:repeat(4,1fr);gap:4px
  }
+ .tabbar-in{max-width:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
  .tab-btn{flex-direction:column;gap:3px;padding:6px 4px;font-size:11px;border-radius:12px;color:var(--mut)}
  .tab-btn svg{width:20px;height:20px}
  .tab-btn.on{background:#18274d;color:var(--acc)}
  .tab-badge{position:absolute;top:2px;right:10px;padding:0 5px;font-size:10px}
  .wrap{padding:12px 12px calc(92px + env(safe-area-inset-bottom))}
  body.has-mini .wrap{padding-bottom:calc(154px + env(safe-area-inset-bottom))}
- .mini-tm{left:10px;right:10px;bottom:calc(66px + env(safe-area-inset-bottom));justify-content:space-between;max-width:none}
+ .mini-tm{left:10px;right:10px;bottom:calc(68px + env(safe-area-inset-bottom));justify-content:space-between;max-width:none}
  .hero{padding:15px 14px 14px;border-radius:18px}
  .ex{grid-template-columns:minmax(0,1fr);gap:14px;padding:13px 13px}
  .f3{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,.85fr);gap:8px;align-self:stretch}
@@ -393,7 +406,9 @@ th{font-family:"Barlow Condensed",sans-serif;font-size:18px;color:var(--acc)}
    <button type="button" class="btn-top" id="btn-top-sync" title="Synchronizacja Gist i Kopia"><span class="sync-dot" id="sync-dot"></span><span id="sync-lbl">Sync</span></button>
   </div>
  </div>
- <nav class="tabbar" aria-label="Nawigacja główna">
+</header>
+<nav class="tabbar" aria-label="Nawigacja główna">
+ <div class="tabbar-in">
   <button type="button" class="tab-btn on" data-tab="plan" aria-current="page">
    <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
    <span>Plan</span>
@@ -411,8 +426,8 @@ th{font-family:"Barlow Condensed",sans-serif;font-size:18px;color:var(--acc)}
    <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
    <span>Zasady</span>
   </button>
- </nav>
-</header>
+ </div>
+</nav>
 
 <main class="wrap">
  <div class="toast" id="toast" role="status"><span id="toast-txt"></span><div class="toast-acts" id="toast-acts"></div></div>
@@ -493,23 +508,23 @@ th{font-family:"Barlow Condensed",sans-serif;font-size:18px;color:var(--acc)}
    <div class="tm-next" id="tm-next">Wybierz preset poniżej lub kliknij serię S1–S3 w Planie</div>
 
    <div class="tm-ctrls">
-    <button type="button" class="btn-go" id="tm-go">▶ Start</button>
-    <button type="button" class="btn-sec" id="tm-skip" style="display:none">Pomiń fazę ⏭</button>
+    <button type="button" class="btn-go" id="tm-go"><svg class="ic f" viewBox="0 0 24 24" aria-hidden="true"><polygon points="6,4 20,12 6,20"/></svg> Start</button>
+    <button type="button" class="btn-sec" id="tm-skip" style="display:none">Pomiń fazę <svg class="ic f" viewBox="0 0 24 24" aria-hidden="true"><polygon points="5,4 15,12 5,20"/><rect x="17" y="4" width="3" height="16" rx="1"/></svg></button>
     <button type="button" class="btn-sec" id="tm-minus" style="display:none">-15 s</button>
     <button type="button" class="btn-sec" id="tm-plus" style="display:none">+15 s</button>
-    <button type="button" class="btn-sec" id="tm-reset">Reset</button>
+    <button type="button" class="btn-sec" id="tm-reset"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg> Reset</button>
    </div>
 
    <div class="tm-opts">
-    <button type="button" class="tog-btn on" id="tm-horn" aria-pressed="true">📣 Klakson + 3–2–1</button>
-    <button type="button" class="tog-btn on" id="tm-round-en" aria-pressed="true">🎙 Głos EN (David)</button>
-    <button type="button" class="tog-btn" id="tm-oled">🌙 Wygaszacz OLED</button>
+    <button type="button" class="tog-btn on" id="tm-horn" aria-pressed="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a9 9 0 0 1 0 14"/></svg> Klakson + 3–2–1</button>
+    <button type="button" class="tog-btn on" id="tm-round-en" aria-pressed="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1M12 18v4M8 22h8"/></svg> Głos EN (David)</button>
+    <button type="button" class="tog-btn" id="tm-oled"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg> Wygaszacz OLED</button>
     <button type="button" class="tog-btn" id="tm-test-horn">Test: Sygnał (Praca / Marsz)</button>
     <button type="button" class="tog-btn" id="tm-test-en">Test: „Round two · Start”</button>
     <span class="st" id="tm-wake" style="font-size:12px"></span>
    </div>
    <div class="tm-vol-row">
-    <label for="tm-vol">🔊 Głośność (sygnał + głos)</label>
+    <label for="tm-vol"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg> Głośność (sygnał + głos)</label>
     <input type="range" id="tm-vol" min="10" max="100" step="5" value="85" aria-label="Głośność sygnału i głosu">
     <span id="tm-vol-val">85%</span>
    </div>
@@ -584,7 +599,7 @@ th{font-family:"Barlow Condensed",sans-serif;font-size:18px;color:var(--acc)}
     </div>
     <div><h3>2. Przesiew kulszowo-goleniowych i punkt startowy (10 min)</h3>
      <ul class="t"><li><b>Test Slump (30 s):</b> sprawdź w siadzie ze zgięciem tułowia, czy dodanie zgięcia szyi lub grzbietowego stopy wyraźnie zmienia ciągnięcie z tyłu uda. Jeśli tak — szanuj komponent nerwowy i nie rozciągaj na siłę w bólu.</li><li><b>Test próbny bez obciążenia:</b> wykonaj po 5 powtórzeń płytkiego <b>Cossack squata</b> i statycznego <b>Split squata</b> (oznacz długość kroku) — zanotuj, która strona jest słabsza lub sztywniejsza.</li><li><b>Prosta higiena w pracy (bez przymusu rytuałów core):</b> koci grzbiet 1×8 dla komfortu oraz krótka zmiana pozycji / wstanie na 1–2 min co 30–45 min siedzenia.</li></ul>
-     <div class="vids"><a href="https://www.youtube.com/watch?v=HFGfP84uwEo" target="_blank" rel="noopener">▶ Test Slump · Physiotutors</a><a href="https://www.youtube.com/watch?v=uNMTbxi0e4Y" target="_blank" rel="noopener">▶ Koci grzbiet · Movement As Medicine</a><a href="https://www.youtube.com/watch?v=PTwV9G4M84I" target="_blank" rel="noopener">▶ Cossack squat (przywodziciele) · The Sustainable Training Method</a></div>
+     <div class="vids"><a href="https://www.youtube.com/watch?v=HFGfP84uwEo" target="_blank" rel="noopener"><svg class="ic f" viewBox="0 0 24 24" aria-hidden="true"><polygon points="6,4 20,12 6,20"/></svg> Test Slump · Physiotutors</a><a href="https://www.youtube.com/watch?v=uNMTbxi0e4Y" target="_blank" rel="noopener"><svg class="ic f" viewBox="0 0 24 24" aria-hidden="true"><polygon points="6,4 20,12 6,20"/></svg> Koci grzbiet · Movement As Medicine</a><a href="https://www.youtube.com/watch?v=PTwV9G4M84I" target="_blank" rel="noopener"><svg class="ic f" viewBox="0 0 24 24" aria-hidden="true"><polygon points="6,4 20,12 6,20"/></svg> Cossack squat (przywodziciele) · The Sustainable Training Method</a></div>
     </div>
    </div>
    <div class="card" style="margin-top:14px">
@@ -674,10 +689,10 @@ th{font-family:"Barlow Condensed",sans-serif;font-size:18px;color:var(--acc)}
   <div class="mini-tm-lbl" id="mini-tm-lbl">Przerwa 90 s</div>
  </div>
  <div style="display:flex;gap:6px">
-  <button type="button" class="btn-sec" id="mini-tm-oled" title="Wygaszacz OLED">🌙</button>
-  <button type="button" class="btn-sec" id="mini-tm-skip" style="display:none" title="Następna faza">⏭</button>
+  <button type="button" class="btn-sec" id="mini-tm-oled" title="Wygaszacz OLED" aria-label="Wygaszacz OLED"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+  <button type="button" class="btn-sec" id="mini-tm-skip" style="display:none" title="Następna faza" aria-label="Następna faza"><svg class="ic f" viewBox="0 0 24 24" aria-hidden="true"><polygon points="5,4 15,12 5,20"/><rect x="17" y="4" width="3" height="16" rx="1"/></svg></button>
   <button type="button" id="mini-tm-toggle">Pauza</button>
-  <button type="button" class="btn-sec" id="mini-tm-stop">✕</button>
+  <button type="button" class="btn-sec" id="mini-tm-stop" title="Zatrzymaj timer" aria-label="Zatrzymaj timer"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
  </div>
 </div>
 
@@ -691,7 +706,7 @@ th{font-family:"Barlow Condensed",sans-serif;font-size:18px;color:var(--acc)}
  </div>
  <div class="oled-bot">
   <div class="oled-hint">Czarny ekran oszczędza baterię · Spotify i komendy działają normalnie</div>
-  <button type="button" class="oled-btn" id="oled-unlock">🔓 Odblokuj ekran (kliknij 2×)</button>
+  <button type="button" class="oled-btn" id="oled-unlock"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-2"/></svg> Odblokuj ekran (kliknij 2×)</button>
  </div>
 </div>
 
@@ -700,6 +715,17 @@ th{font-family:"Barlow Condensed",sans-serif;font-size:18px;color:var(--acc)}
 const $=s=>document.querySelector(s);
 const $$=s=>[...document.querySelectorAll(s)];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const IC={
+ play:'<svg class="ic f" viewBox="0 0 24 24" aria-hidden="true"><polygon points="6,4 20,12 6,20"/></svg>',
+ pause:'<svg class="ic f" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>',
+ skip:'<svg class="ic f" viewBox="0 0 24 24" aria-hidden="true"><polygon points="5,4 15,12 5,20"/><rect x="17" y="4" width="3" height="16" rx="1"/></svg>',
+ reset:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>',
+ horn:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a9 9 0 0 1 0 14"/></svg>',
+ clock:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5M9 2h6"/></svg>',
+ mute:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M22 9l-6 6M16 9l6 6"/></svg>',
+ unlock:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-2"/></svg>',
+ book:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2V4z"/><path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8V4z"/></svg>'
+};
 const WD_S=['Pn','Wt','Śr','Cz','Pt','So','Nd'];
 const WD_F=['Poniedziałek','Wtorek','Środa','Czwartek','Piątek','Sobota','Niedziela'];
 const parseYMD=s=>{if(!s||!/^\d{4}-\d{2}-\d{2}$/.test(s))return new Date(2026,11,28,12);const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d,12)};
@@ -1218,8 +1244,8 @@ function exRow(e,dose,setCount,restSec,tag,extraCls){
  const isCarry=e.k==='sc';
  const carrySec=curW<=2?30:curW<=4?40:50;
  const actionBtn=isCarry
-  ?'<button type="button" class="rest-b" data-start-auto="'+restSec+'" data-auto-ex="'+e.id+'" data-auto-tot="'+setCount+'" data-auto-lbl="'+esc(e.n)+'">▶ Auto ('+setCount+'×'+carrySec+'s L/P)</button>'
-  :'<button type="button" class="rest-b" data-start-rest="'+restSec+'" data-rest-ex="'+e.id+'" data-rest-tot="'+setCount+'" data-rest-lbl="'+esc(e.n)+'">⏱ '+restLbl+'</button>';
+  ?'<button type="button" class="rest-b" data-start-auto="'+restSec+'" data-auto-ex="'+e.id+'" data-auto-tot="'+setCount+'" data-auto-lbl="'+esc(e.n)+'">'+IC.play+' Auto ('+setCount+'×'+carrySec+'s L/P)</button>'
+  :'<button type="button" class="rest-b" data-start-rest="'+restSec+'" data-rest-ex="'+e.id+'" data-rest-tot="'+setCount+'" data-rest-lbl="'+esc(e.n)+'">'+IC.clock+' '+restLbl+'</button>';
  const setsBar='<div class="sets-row">'+setBtns+actionBtn+'</div>';
 
  const txtIn=(k,l,ph)=>'<div><label for="f-'+e.id+'-'+k+'">'+l+'</label><input id="f-'+e.id+'-'+k+'" data-ex="'+e.id+'" data-k="'+k+'"'+(ph?' placeholder="'+esc(ph)+'"':'')+'></div>';
@@ -1236,7 +1262,7 @@ function exRow(e,dose,setCount,restSec,tag,extraCls){
    '<div class="ds">'+dose+'</div>'+
    prevHtml+setsBar+
    (I.ext?'<div class="ext-mini"><b>Wskazówka:</b> '+I.ext+'</div>':'')+
-   '<div class="ex-foot"><button type="button" class="atlas-link" data-atlas-key="'+e.k+'">📖 Opis, błędy i film →</button></div>'+
+   '<div class="ex-foot"><button type="button" class="atlas-link" data-atlas-key="'+e.k+'">'+IC.book+' Opis, błędy i film →</button></div>'+
   '</div>'+
   '<div class="'+gridCls+'">'+ins+'</div>'+
  '</div>';
@@ -1252,16 +1278,16 @@ function updateExerciseCardState(exId){
  if(ab){
   const curW=Number(cur.slice(1).split('-')[0])||1;
   const cSec=curW<=2?30:curW<=4?40:50;
-  if(done>=tot)ab.textContent='↺ Auto od nowa';
-  else if(done>0)ab.textContent='▶ Auto od S'+(done+1)+'/'+tot;
-  else ab.textContent='▶ Auto ('+tot+'×'+cSec+'s L/P)';
+  if(done>=tot)ab.innerHTML=IC.reset+' Auto od nowa';
+  else if(done>0)ab.innerHTML=IC.play+' Auto od S'+(done+1)+'/'+tot;
+  else ab.innerHTML=IC.play+' Auto ('+tot+'×'+cSec+'s L/P)';
   return;
  }
  const rb=card.querySelector('[data-start-rest]');
  if(rb){
   const sec=Number(rb.dataset.startRest)||90;
   const base=sec>=120?(sec/60)+' min':sec+' s';
-  rb.textContent=done>0&&done<tot?('⏱ Po S'+done+'/'+tot+' · '+base):('⏱ '+base);
+  rb.innerHTML=done>0&&done<tot?(IC.clock+' Po S'+done+'/'+tot+' · '+base):(IC.clock+' '+base);
  }
 }
 
@@ -1312,8 +1338,8 @@ function renderDetail(){
 
  h+='<div class="sec-h"><h3>Kondycja i wyciszenie</h3><span>'+(day===2?'regeneracja':'Strefa 1 · <VT1')+'</span></div><div class="cond"><b>'+P.cond.n+'</b><ul>'+P.cond.items.map(x=>'<li>'+x+'</li>').join('')+'</ul>'+
   '<div class="row">'+
-   (P.cond.circ?'<button type="button" data-launch-circ="'+P.cond.circ+'">▶ Otwórz timer obwodu</button>':'')+
-   '<button type="button" class="btn-sec" data-launch-circ="breath">▶ Wyciszenie 3 min (oddech)</button>'+
+   (P.cond.circ?'<button type="button" data-launch-circ="'+P.cond.circ+'">'+IC.play+' Otwórz timer obwodu</button>':'')+
+   '<button type="button" class="btn-sec" data-launch-circ="breath">'+IC.play+' Wyciszenie 3 min (oddech)</button>'+
   '</div></div>';
 
  const khrChips=day===2
@@ -1362,7 +1388,7 @@ function renderAtlas(){
  });
  list.innerHTML=keys.map(k=>{
   const I=INFO[k];
-  const vids=(I.v||[]).map(vk=>V[vk]).filter(Boolean).map(([u,l])=>'<a href="'+u+'" target="_blank" rel="noopener">▶ '+esc(l)+'</a>').join('');
+  const vids=(I.v||[]).map(vk=>V[vk]).filter(Boolean).map(([u,l])=>'<a href="'+u+'" target="_blank" rel="noopener">'+IC.play+' '+esc(l)+'</a>').join('');
   return '<article class="atlas-card" id="atlas-'+k+'">'+
    '<div class="atlas-top"><h3>'+esc(I.title)+'</h3><span class="chip '+(I.group==='moc'?'yel':'acc')+'">'+esc(I.stage)+'</span></div>'+
    '<div class="atlas-meta"><span class="chip">Trening '+I.cat+'</span><span class="chip">'+esc(I.pattern)+'</span><span class="chip">'+esc(I.eq)+'</span></div>'+
@@ -1678,11 +1704,11 @@ function applyVol(){
  if(s)s.value=String(hornVol);
  if(l)l.textContent=hornVol+'%';
 }
-const SND_OPTS=[['horn','📣 Klakson + 3–2–1'],['clock','⏰ Zegar siłowniany'],['mute','🔇 Wyciszony']];
+const SND_OPTS=[['horn',IC.horn+' Klakson + 3–2–1'],['clock',IC.clock+' Zegar siłowniany'],['mute',IC.mute+' Wyciszony']];
 function renderSoundBtn(){
  const b=$('#tm-horn');if(!b)return;
  const m=SND_OPTS.find(x=>x[0]===soundMode)||SND_OPTS[0];
- b.textContent=m[1];
+ b.innerHTML=m[1];
  b.classList.toggle('on',soundMode!=='mute');
  b.setAttribute('aria-pressed',soundMode!=='mute'?'true':'false');
 }
@@ -2111,10 +2137,11 @@ function renderTimer(){
  $('#tm-bar').style.width=pct+'%';
  const nxt=TM.phases[TM.idx+1];
  $('#tm-next').textContent=nxt?('Za chwilę: '+nxt.name+' ('+nxt.sec+' s) · Łącznie: '+fmtMMSS(totalRemainMs())):(TM.phases.length>1?'Ostatnia faza · Łącznie: '+fmtMMSS(totalRemainMs()):'Koniec przerwy: 3–2–1 + sygnał + głos EN');
- $('#tm-go').textContent=TM.running?'⏸ Pauza':(TM.remainMs<ph.sec*1000&&TM.remainMs>0?'▶ Wznów':'▶ Start');
+ const goBtn=$('#tm-go');
+ const goHtml=TM.running?(IC.pause+' Pauza'):(TM.remainMs<ph.sec*1000&&TM.remainMs>0?(IC.play+' Wznów'):(IC.play+' Start'));
+ if(goBtn.dataset.st!==goHtml){goBtn.innerHTML=goHtml;goBtn.dataset.st=goHtml}
  const sk=$('#tm-skip');
  sk.style.display=TM.phases.length>1?'inline-flex':'none';
- sk.textContent='Pomiń fazę ⏭';
  const showAdj=TM.mode==='rest'||TM.mode==='autoset';
  $('#tm-minus').style.display=showAdj?'inline-flex':'none';
  $('#tm-plus').style.display=showAdj?'inline-flex':'none';
@@ -2125,7 +2152,7 @@ let oledOn=false,oledArmed=false,oledArmTm=null;
 function openOled(){
  oledOn=true;oledArmed=false;clearTimeout(oledArmTm);
  const el=$('#oled-lock'),ub=$('#oled-unlock');
- if(ub){ub.classList.remove('arm');ub.textContent='🔓 Odblokuj ekran (kliknij 2×)'}
+ if(ub){ub.classList.remove('arm');ub.innerHTML=IC.unlock+' Odblokuj ekran (kliknij 2×)'}
  if(el)el.classList.add('show');
  reqWakeLock();
  renderTimer();
@@ -2227,7 +2254,7 @@ $('#oled-unlock').addEventListener('click',()=>{
  clearTimeout(oledArmTm);
  oledArmTm=setTimeout(()=>{
   oledArmed=false;
-  if(ub){ub.classList.remove('arm');ub.textContent='🔓 Odblokuj ekran (kliknij 2×)'}
+  if(ub){ub.classList.remove('arm');ub.innerHTML=IC.unlock+' Odblokuj ekran (kliknij 2×)'}
  },2500);
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&oledOn)closeOled()});
