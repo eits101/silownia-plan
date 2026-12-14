@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#0d1016">
+<meta name="theme-color" content="#0c0e13">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Plan 8 tyg.">
@@ -12,7 +12,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
 <title>Plan treningowy 8 tygodni</title>
-<meta name="claude:search" content="Ośmiotygodniowy plan treningu siłowego i kondycyjnego w domowej siłowni w układzie A/B (ABA/BAB): siła bazowa bez klatki (RDL, martwy ciąg z podłogi, goblet i landmine squat, landmine press i row, pompki, podciąganie, split squat, suitcase carry), moc na świeżo (snap-down, skok w dal, dead-stop i pełny swing KB) oraz 2×/tydz. obwód tlenowy ze skakanką i KB. Kryteria przejścia zamiast kalendarza, dziennik z L/P, zadaniem porównywalnym L-S, głośnym timerem buzzer/gong i synchronizacją GitHub Gist.">
+<meta name="claude:search" content="Ośmiotygodniowy plan treningu siłowego i kondycyjnego w domowej siłowni w układzie A/B (ABA/BAB): siła bazowa bez klatki (RDL, martwy ciąg z podłogi, goblet i landmine squat, landmine press i row, pompki, podciąganie, split squat, suitcase carry), moc na świeżo (snap-down, skok w dal, dead-stop i pełny swing KB) oraz 2×/tydz. obwód tlenowy ze skakanką i KB. Atlas ćwiczeń, listy wyboru obciążenia/gum 4FIZJO/RPE, serie powiązane z timerem klaksonowym i synchronizacja GitHub Gist.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -35,7 +35,7 @@ h3{font-size:21px;margin:22px 0 9px;letter-spacing:.01em}
 p{margin:0 0 10px;max-width:74ch}
 a{color:var(--acc)}
 a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid var(--yel);outline-offset:2px}
-input:focus-visible,textarea:focus-visible{outline:2px solid var(--yel);outline-offset:0;border-color:var(--yel)}
+input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--yel);outline-offset:0;border-color:var(--yel)}
 
 /* Top App Bar (obsidian glass) */
 .topbar{background:rgba(12,14,19,.88);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);color:var(--ink);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30;padding-top:env(safe-area-inset-top)}
@@ -50,9 +50,10 @@ input:focus-visible,textarea:focus-visible{outline:2px solid var(--yel);outline-
 .sync-dot.off{background:var(--yel)}
 .sync-dot.err{background:var(--red);box-shadow:0 0 8px rgba(232,72,79,.75)}
 .btn-top{min-height:34px;padding:5px 12px;border-radius:18px;background:var(--card2);color:var(--ink);border:1px solid var(--line2);font:600 13px Barlow,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
-.btn-top:hover{border-color:var(--acc)}
+.btn-top:hover,.btn-top.on{border-color:var(--acc);color:#fff}
+.btn-top.on{background:#18274d}
 
-/* Tabs: 4 clean tabs — Desktop inline, Mobile native bottom dock */
+/* Tabs: 4 clean tabs — Plan, Ćwiczenia, Timer, Zasady (Sync u góry) */
 .tabbar{display:flex;gap:4px;max-width:1100px;margin:0 auto;padding:0 16px 10px}
 .tab-btn{all:unset;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:7px 15px;border-radius:11px;font:600 14px Barlow,sans-serif;color:var(--mut);position:relative;transition:background .15s,color .15s}
 .tab-btn svg{width:18px;height:18px;flex-shrink:0;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -60,14 +61,14 @@ input:focus-visible,textarea:focus-visible{outline:2px solid var(--yel);outline-
 .tab-btn.on{background:var(--blue);color:#fff}
 .tab-badge{font:700 11px Barlow,sans-serif;background:var(--grn);color:#041a0a;border-radius:10px;padding:1px 6px;line-height:1.3;display:none}
 .tab-badge.show{display:inline-block}
-.tab-badge.err{background:var(--red);color:#fff}
 
 /* Main Container */
 .wrap{max-width:1100px;margin:0 auto;padding:16px 16px calc(40px + env(safe-area-inset-bottom))}
 .view{display:none}.view.on{display:block}
-.toast{background:#182440;border:1px solid #3c5da8;color:#e6efff;border-radius:12px;padding:10px 14px;margin-bottom:14px;font-size:14px;display:none;align-items:center;justify-content:space-between;gap:10px}
+.toast{background:#182440;border:1px solid #3c5da8;color:#e6efff;border-radius:12px;padding:10px 14px;margin-bottom:14px;font-size:14px;display:none;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .toast.show{display:flex}
-.toast button{min-height:30px;padding:4px 10px;font-size:13px}
+.toast-acts{display:flex;gap:8px;align-items:center}
+.toast button{min-height:30px;padding:4px 11px;font-size:13px}
 
 /* Cards & Controls */
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:14px}
@@ -75,6 +76,7 @@ input:focus-visible,textarea:focus-visible{outline:2px solid var(--yel);outline-
 .chip{display:inline-flex;align-items:center;gap:5px;background:var(--zone);border:1px solid var(--line);border-radius:20px;padding:4px 11px;font-size:13px;font-weight:600;color:var(--ink)}
 .chip.acc{background:var(--acc);border-color:var(--acc);color:var(--accInk)}
 .chip.ok{background:#13351e;border-color:#266b3c;color:#98f2b3}
+.chip.yel{background:#332609;border-color:#7d5e13;color:#ffe28a}
 .note{border-left:4px solid var(--yel);padding:10px 14px;background:var(--zone);border-radius:0 10px 10px 0;margin:10px 0;font-size:14px;max-width:84ch}
 .note.err{border-left-color:var(--red);background:#291417;color:#ffd9dc}
 .hint{color:var(--mut);font-size:14px;margin:0 0 8px;max-width:84ch}
@@ -91,9 +93,16 @@ button:disabled{opacity:.42;cursor:default}
 .st{color:var(--mut);font-size:14px}
 
 label{font-size:12px;line-height:1.3;color:var(--mut);display:block;margin-bottom:5px;font-weight:500}
-input,textarea{font:16px Barlow,sans-serif;color:var(--ink);background:var(--field);border:1px solid var(--line2);border-radius:10px;padding:9px 11px;width:100%;max-width:100%;min-height:44px;display:block}
+input,textarea,select{font:16px Barlow,sans-serif;color:var(--ink);background:var(--field);border:1px solid var(--line2);border-radius:10px;padding:9px 11px;width:100%;max-width:100%;min-height:44px;display:block}
+select{
+ -webkit-appearance:none;appearance:none;cursor:pointer;
+ padding-right:30px;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2396a0b2' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+ background-repeat:no-repeat;background-position:right 10px center;
+}
 input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;min-width:0}
 textarea{min-height:92px;resize:vertical}
+.custom-in{margin-top:6px;min-height:38px;padding:7px 10px;font-size:15px;border-color:var(--acc)}
 
 /* HERO FRONT: 8-Week Olympic Bumper Plate Card */
 .hero{
@@ -121,7 +130,6 @@ textarea{min-height:92px;resize:vertical}
 .grid .rl{font:800 17px "Barlow Condensed",sans-serif;color:#fff;text-align:left;line-height:1.1;position:sticky;left:0;z-index:5;background:rgba(16,36,102,.94);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:5px 8px 5px 4px;border-radius:8px}
 .grid .rl small{display:block;font:500 10px Barlow,sans-serif;color:#b8cbff;text-transform:uppercase;letter-spacing:.03em}
 
-/* Olympic bumper plate look */
 .plate{
  all:unset;cursor:pointer;justify-self:center;width:100%;max-width:58px;min-width:46px;aspect-ratio:1;border-radius:50%;
  background:rgba(255,255,255,.07);
@@ -175,37 +183,44 @@ textarea{min-height:92px;resize:vertical}
 .prep-chk{width:22px;height:22px;border-radius:6px;border:2px solid var(--line2);display:grid;place-items:center;flex-shrink:0;margin-top:1px;font-size:13px;font-weight:700;color:#051a0a}
 .prep-item.done .prep-chk{background:var(--grn);border-color:var(--grn)}
 
-/* Exercise Cards with phase accent borders */
-.ex{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:14px;padding:14px 16px;margin-bottom:12px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:12px 20px}
+/* Lean Working Exercise Cards on Plan (centered inputs!) */
+.ex{
+ background:var(--card);border:1px solid var(--line);border-left:3px solid var(--acc);
+ border-radius:14px;padding:14px 16px;margin-bottom:12px;
+ display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px 20px;align-items:center;
+ transition:border-color .2s,background .2s;
+}
 .ex.ex-pow{border-left-color:var(--yel)}
 .ex.ex-b{border-left-color:var(--grn)}
+.ex.ex-done{border-color:#255c37;background:linear-gradient(180deg,#141d18 0%,#14181f 100%)}
+.ex-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .ex .nm{font-weight:700;font-size:17px;line-height:1.25}
+.ex-done-pill{display:none;font:700 11px Barlow,sans-serif;background:#153c22;border:1px solid #2d7a47;color:#9cf2b6;border-radius:12px;padding:2px 8px;white-space:nowrap}
+.ex.ex-done .ex-done-pill{display:inline-flex;align-items:center;gap:4px}
 .ex .ds{font-weight:600;color:var(--acc);font-size:14px;margin-top:3px}
-.ex .cu{color:var(--mut);font-size:14px;margin-top:4px}
-.ex .ext{font-size:14px;margin-top:8px;padding:7px 10px;background:var(--zone);border-left:3px solid var(--grn);border-radius:0 7px 7px 0}
-.ex .cr{font-size:13px;color:var(--mut);margin-top:6px}
+.ex .ext-mini{font-size:13px;margin-top:8px;padding:6px 10px;background:var(--zone);border-left:3px solid var(--grn);border-radius:0 7px 7px 0;color:#dce4f2}
 .tag{display:inline-block;font:800 14px "Barlow Condensed",sans-serif;background:var(--acc);color:var(--accInk);border-radius:6px;padding:1px 7px;margin-right:7px;vertical-align:1px}
 .ex.ex-b .tag{background:var(--grn);color:#041a0a}
-.vids{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:6px}
-.vids a{display:inline-flex;align-items:center;min-height:32px;font-weight:600;font-size:14px;text-underline-offset:3px}
-.wa{margin-top:4px;font-size:14px}
-.wa summary{cursor:pointer;font-weight:600;padding:5px 0;color:#cfd6e3}
-.wa ul{margin:4px 0 0;padding-left:18px;color:var(--mut)}.wa li{margin-bottom:4px}
+.ex-foot{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:8px}
+.atlas-link{min-height:30px;padding:4px 10px;border-radius:14px;background:transparent;color:var(--acc);border:1px solid #2b3f70;font:600 13px Barlow,sans-serif;cursor:pointer}
+.atlas-link:hover{background:#182442;border-color:var(--acc)}
 
 /* Previous history + Set bubbles */
-.prev-bar{margin-top:8px;padding:8px 10px;background:#11192b;border:1px solid #263c6b;border-radius:10px;font-size:13px;color:#d2e2ff;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px}
+.prev-bar{margin-top:8px;padding:7px 10px;background:#11192b;border:1px solid #263c6b;border-radius:10px;font-size:13px;color:#d2e2ff;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px}
 .prev-bar .prev-older{color:#8da6d6;font-size:12px;display:block;margin-top:2px}
 .btn-copy{min-height:28px;padding:3px 10px;font-size:12px;border-radius:14px;background:#223a70;color:#e0ebff;border:1px solid #3f62b0}
 .btn-copy:hover{background:#2d4c91}
 
 .sets-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px}
-.set-b{min-height:34px;min-width:44px;padding:4px 10px;border-radius:18px;background:var(--zone);color:var(--ink);border:1px solid var(--line2);font:700 13px Barlow,sans-serif;cursor:pointer}
+.set-b{min-height:36px;min-width:46px;padding:4px 10px;border-radius:18px;background:var(--zone);color:var(--ink);border:1px solid var(--line2);font:700 13px Barlow,sans-serif;cursor:pointer}
 .set-b.on{background:var(--grn);border-color:var(--grn);color:#051a0a}
-.rest-b{min-height:34px;padding:4px 11px;border-radius:18px;background:#192540;color:#bfd5ff;border:1px solid #324d85;font:600 13px Barlow,sans-serif;cursor:pointer;margin-left:auto}
+.rest-b{min-height:36px;padding:4px 11px;border-radius:18px;background:#192540;color:#bfd5ff;border:1px solid #324d85;font:600 13px Barlow,sans-serif;cursor:pointer;margin-left:auto}
 .rest-b:hover{background:#223359}
 
-.f3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-self:start}
-.f3.f4{grid-template-columns:repeat(4,minmax(0,1fr))}
+/* Input grids: centered vertically inside .ex */
+.f3{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,.85fr);gap:8px;align-self:center;align-items:end}
+.f3.f2{grid-template-columns:minmax(0,1.2fr) minmax(0,.9fr)}
+.f3.f4{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 8px}
 
 /* Conditioning box */
 .cond{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 17px}
@@ -225,7 +240,26 @@ textarea{min-height:92px;resize:vertical}
 .save-st{margin-top:14px;padding:9px 12px;background:var(--zone);border:1px solid var(--line);border-radius:10px;font-size:14px;color:#cfd8ea}
 .save-st:empty{display:none}
 
-/* Timer Tab */
+/* TAB 2: ĆWICZENIA (Atlas ćwiczeń tego planu) */
+.atlas-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.filter-pills{display:flex;flex-wrap:wrap;gap:6px}
+.fpill{min-height:36px;padding:5px 13px;border-radius:18px;background:var(--card);color:var(--mut);border:1px solid var(--line2);font:600 13px Barlow,sans-serif;cursor:pointer}
+.fpill.on{background:var(--acc);color:var(--accInk);border-color:var(--acc)}
+.atlas-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:14px;transition:border-color .25s,box-shadow .25s}
+.atlas-card.hl{border-color:var(--acc);box-shadow:0 0 0 2px rgba(125,166,255,.35),0 10px 28px rgba(0,0,0,.4)}
+.atlas-top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:6px}
+.atlas-top h3{margin:0;font-size:23px}
+.atlas-meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.atlas-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px;margin-top:10px}
+.atlas-box{background:var(--zone);border:1px solid var(--line);border-radius:12px;padding:11px 13px;font-size:14px}
+.atlas-box h4{font:700 13px Barlow,sans-serif;text-transform:uppercase;letter-spacing:.05em;color:var(--acc);margin:0 0 7px}
+.atlas-box ol,.atlas-box ul{margin:0;padding-left:18px}.atlas-box li{margin-bottom:5px}
+.atlas-ext{margin-top:10px;padding:8px 12px;background:#112318;border-left:3px solid var(--grn);border-radius:0 8px 8px 0;font-size:14px;color:#dff7e7}
+.atlas-cr{margin-top:8px;padding:8px 12px;background:#131b2e;border-left:3px solid var(--acc);border-radius:0 8px 8px 0;font-size:14px;color:#d6e4ff}
+.vids{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px}
+.vids a{display:inline-flex;align-items:center;min-height:34px;font-weight:600;font-size:14px;text-underline-offset:3px}
+
+/* TAB 3: TIMER (Klakson puszkowy + Głos EN rundy/serii) */
 .tm-stage{border-radius:18px;padding:22px 18px;text-align:center;border:1px solid var(--line2);background:var(--card);margin-bottom:14px;transition:background .25s,border-color .25s}
 .tm-stage.st-work{background:linear-gradient(180deg,#123a24 0%,#0f2318 100%);border-color:#297848}
 .tm-stage.st-rest{background:linear-gradient(180deg,#152447 0%,#101930 100%);border-color:#32549e}
@@ -244,6 +278,10 @@ textarea{min-height:92px;resize:vertical}
 .tm-ctrls{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:16px}
 .tm-ctrls .btn-go{min-width:144px;min-height:48px;font-size:17px}
 .tm-opts{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin-top:16px;padding-top:14px;border-top:1px solid #ffffff18}
+.tm-vol-row{display:flex;align-items:center;justify-content:center;gap:12px;max-width:420px;margin:12px auto 0;padding:8px 14px;background:#ffffff0d;border:1px solid #ffffff1a;border-radius:14px}
+.tm-vol-row label{margin:0;white-space:nowrap;font-size:13px;color:#cfd9ee}
+.tm-vol-row input[type=range]{padding:0;min-height:28px;height:28px;border:0;background:transparent;accent-color:var(--acc);flex:1;cursor:pointer}
+.tm-vol-row span{font:700 13px Barlow,sans-serif;font-variant-numeric:tabular-nums;min-width:38px;text-align:right;color:#fff}
 .tog-btn{min-height:36px;padding:5px 12px;border-radius:18px;background:#ffffff10;color:#cfd6e3;border:1px solid #ffffff26;font:600 13px Barlow,sans-serif;cursor:pointer}
 .tog-btn.on{background:#193b25;color:#a2f5bc;border-color:#2f854b}
 .preset-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:8px;margin-top:8px}
@@ -257,10 +295,10 @@ textarea{min-height:92px;resize:vertical}
 .mini-tm.show{display:flex}
 .mini-tm-info{cursor:pointer;min-width:0}
 .mini-tm-time{font:800 25px/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums;color:#fff}
-.mini-tm-lbl{font-size:12px;color:#c7d9ff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:170px}
+.mini-tm-lbl{font-size:12px;color:#c7d9ff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:190px}
 .mini-tm button{min-height:34px;padding:5px 11px;font-size:13px}
 
-/* Zasady Sub-tabs */
+/* TAB 4: ZASADY */
 .subtabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
 .subtab{min-height:38px;padding:6px 14px;border-radius:20px;background:var(--card);color:var(--mut);border:1px solid var(--line2);font:600 14px Barlow,sans-serif;cursor:pointer}
 .subtab.on{background:var(--acc);color:var(--accInk);border-color:var(--acc)}
@@ -297,8 +335,9 @@ th{font-family:"Barlow Condensed",sans-serif;font-size:18px;color:var(--acc)}
  body.has-mini .wrap{padding-bottom:calc(154px + env(safe-area-inset-bottom))}
  .mini-tm{left:10px;right:10px;bottom:calc(66px + env(safe-area-inset-bottom));justify-content:space-between;max-width:none}
  .hero{padding:15px 14px 14px;border-radius:18px}
- .ex{grid-template-columns:minmax(0,1fr);gap:12px;padding:13px 13px}
- .f3{gap:8px}
+ .ex{grid-template-columns:minmax(0,1fr);gap:14px;padding:13px 13px}
+ .f3{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,.85fr);gap:8px;align-self:stretch}
+ .f3.f2{grid-template-columns:minmax(0,1.25fr) minmax(0,.85fr)}
  .f3.f4{grid-template-columns:repeat(2,minmax(0,1fr))}
  .sess{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px}
  .sess .m1{grid-column:1/-1}
@@ -327,13 +366,17 @@ th{font-family:"Barlow Condensed",sans-serif;font-size:18px;color:var(--acc)}
   </div>
   <div class="top-acts">
    <button type="button" class="btn-top" id="btn-top-today">Dziś</button>
-   <button type="button" class="btn-top" id="btn-top-sync" title="Status synchronizacji"><span class="sync-dot" id="sync-dot"></span><span id="sync-lbl">Lokalnie</span></button>
+   <button type="button" class="btn-top" id="btn-top-sync" title="Synchronizacja Gist i Kopia"><span class="sync-dot" id="sync-dot"></span><span id="sync-lbl">Sync</span></button>
   </div>
  </div>
  <nav class="tabbar" aria-label="Nawigacja główna">
   <button type="button" class="tab-btn on" data-tab="plan" aria-current="page">
    <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
    <span>Plan</span>
+  </button>
+  <button type="button" class="tab-btn" data-tab="cwiczenia">
+   <svg viewBox="0 0 24 24"><path d="M6.5 6.5v11M17.5 6.5v11M3 9v6M21 9v6M6.5 12h11"/></svg>
+   <span>Ćwiczenia</span>
   </button>
   <button type="button" class="tab-btn" data-tab="timer">
    <svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5M9 2h6"/></svg>
@@ -344,18 +387,13 @@ th{font-family:"Barlow Condensed",sans-serif;font-size:18px;color:var(--acc)}
    <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
    <span>Zasady</span>
   </button>
-  <button type="button" class="tab-btn" data-tab="sync">
-   <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
-   <span>Sync</span>
-   <span class="tab-badge err" id="tab-sync-badge">!</span>
-  </button>
  </nav>
 </header>
 
 <main class="wrap">
- <div class="toast" id="toast" role="status"><span id="toast-txt"></span><button type="button" class="btn-sec btn-sm" id="toast-x">OK</button></div>
+ <div class="toast" id="toast" role="status"><span id="toast-txt"></span><div class="toast-acts" id="toast-acts"></div></div>
 
- <!-- TAB 1 (FRONT): PLAN + AKTYWNA SESJA BEZPOŚREDNIO PONIŻEJ -->
+ <!-- TAB 1 (FRONT): PLAN + AKTYWNA SESJA -->
  <section class="view on" id="tab-plan" aria-label="Plan 8 tygodni i aktywna sesja">
   <div class="hero" id="hero-grid">
    <div class="hero-top">
@@ -400,7 +438,27 @@ th{font-family:"Barlow Condensed",sans-serif;font-size:18px;color:var(--acc)}
   <div id="det"></div>
  </section>
 
- <!-- TAB 2: TIMER (Głośny Buzzer / Gong + opcjonalna Runda EN) -->
+ <!-- TAB 2: ĆWICZENIA (Atlas ćwiczeń tego planu) -->
+ <section class="view" id="tab-cwiczenia" aria-label="Atlas ćwiczeń planu">
+  <div class="atlas-bar">
+   <div>
+    <h2 style="margin-bottom:2px">Atlas ćwiczeń planu</h2>
+    <p class="hint" style="margin:0">Przebieg krok po kroku, najczęstsze błędy, kryteria awansu i zweryfikowane filmy.</p>
+   </div>
+   <button type="button" class="btn-sec btn-sm" id="btn-atlas-back">← Wróć do sesji</button>
+  </div>
+  <div class="filter-pills" id="atlas-filters" style="margin-bottom:14px">
+   <button type="button" class="fpill on" data-af="all">Wszystkie (18)</button>
+   <button type="button" class="fpill" data-af="A">Trening A</button>
+   <button type="button" class="fpill" data-af="B">Trening B</button>
+   <button type="button" class="fpill" data-af="moc">Moc na świeżo</button>
+   <button type="button" class="fpill" data-af="e1">Etap 1</button>
+   <button type="button" class="fpill" data-af="e2">Etap 2</button>
+  </div>
+  <div id="atlas-list"></div>
+ </section>
+
+ <!-- TAB 3: TIMER (Klakson puszkowy + Głos EN rundy/serii) -->
  <section class="view" id="tab-timer" aria-label="Timer przerw i obwodów">
   <div class="tm-stage" id="tm-stage">
    <div class="tm-meta" id="tm-meta">PRZERWA SIŁOWA</div>
@@ -408,7 +466,7 @@ th{font-family:"Barlow Condensed",sans-serif;font-size:18px;color:var(--acc)}
    <div class="tm-phase" id="tm-phase">Przerwa 90 s</div>
    <div class="tm-sub" id="tm-sub">Swing KB · para B1–B2</div>
    <div class="tm-bar-bg"><div class="tm-bar" id="tm-bar"></div></div>
-   <div class="tm-next" id="tm-next">Wybierz preset poniżej i naciśnij Start</div>
+   <div class="tm-next" id="tm-next">Wybierz preset poniżej lub kliknij serię S1–S3 w Planie</div>
 
    <div class="tm-ctrls">
     <button type="button" class="btn-go" id="tm-go">▶ Start</button>
@@ -419,11 +477,17 @@ th{font-family:"Barlow Condensed",sans-serif;font-size:18px;color:var(--acc)}
    </div>
 
    <div class="tm-opts">
-    <button type="button" class="tog-btn on" id="tm-sound" aria-pressed="true">🔊 Buzzer (głośny)</button>
-    <button type="button" class="tog-btn on" id="tm-round-en" aria-pressed="true">🎙 Runda EN</button>
-    <button type="button" class="tog-btn" id="tm-test-buzz">Test: Buzzer (Praca/Marsz)</button>
-    <button type="button" class="tog-btn" id="tm-test-en">Test: „Round 2”</button>
+    <button type="button" class="tog-btn on" id="tm-horn" aria-pressed="true">📣 Klakson + 3–2–1</button>
+    <button type="button" class="tog-btn on" id="tm-round-en" aria-pressed="true">🎙 Voice EN (Round / Set)</button>
+    <button type="button" class="tog-btn" id="tm-test-horn">Test: Klakson (Praca / Marsz)</button>
+    <button type="button" class="tog-btn" id="tm-test-en">Test: „Round two”</button>
+    <span class="st" id="tm-voice-name" style="font-size:12px"></span>
     <span class="st" id="tm-wake" style="font-size:12px"></span>
+   </div>
+   <div class="tm-vol-row">
+    <label for="tm-vol">🔊 Głośność klaksonu</label>
+    <input type="range" id="tm-vol" min="10" max="100" step="5" value="85" aria-label="Głośność klaksonu">
+    <span id="tm-vol-val">85%</span>
    </div>
   </div>
 
@@ -437,7 +501,7 @@ th{font-family:"Barlow Condensed",sans-serif;font-size:18px;color:var(--acc)}
    </div>
 
    <h3>Obwód tlenowy Strefa 1</h3>
-   <p class="hint">Praca = wysoki pojedynczy buzzer · Marsz = niższy podwójny buzz · Koniec = potrójny sygnał. Głos EN ogłasza wyłącznie numer rundy (<code>Round 1</code>…<code>Final round</code>).</p>
+   <p class="hint"><b>1 długi klakson (0,9 s)</b> = Start pracy / Koniec przerwy · <b>2 średnie klaksony</b> = Marsz / Odpoczynek · <b>2 długie</b> = Koniec obwodu. Głos EN ogłasza wyłącznie numer rundy/serii.</p>
    <div class="preset-grid" id="circuit-presets">
     <button type="button" class="preset-btn" data-circ="w12"><strong>Obwód Tyg. 1–2 (15 min)</strong><small>5 rund × 3 min · 20 s skakanka / 40 s marsz · ruch · KB L/P</small></button>
     <button type="button" class="preset-btn" data-circ="w34"><strong>Obwód Tyg. 3–4 (15 min)</strong><small>5 rund × 3 min · 30 s skakanka / 30 s marsz · ruch · KB L/P</small></button>
@@ -454,12 +518,12 @@ th{font-family:"Barlow Condensed",sans-serif;font-size:18px;color:var(--acc)}
    </div>
 
    <div class="note" style="margin-top:14px">
-    <b>Spotify + Dockin D-Fine na iPhone’ie:</b> sam <b>Buzzer / Gong (WebAudio)</b> miesza się z muzyką ze Spotify — <b>nie zatrzymuje i nie przełącza źródła</b> (pilnuj tylko, żeby przełącznik wyciszenia z boku iPhone’a nie był włączony, i nie blokuj ekranu). Jeśli głos <b>Runda EN</b> na Twojej wersji iOS pauzuje Spotify zamiast je ściszać, kliknij wyżej <b>Runda EN</b> (wyłącz) — zostaje sam głośny buzzer na muzyce.
+    <b>Spotify + Dockin D-Fine na iPhone’ie:</b> klakson WebAudio miesza się z muzyką bez zatrzymywania Spotify (wyłącz fizyczny tryb cichy z boku telefonu i nie blokuj ekranu — Wake Lock utrzymuje go wybudzony). Jeśli głos <b>Voice EN</b> na Twoim iOS pauzuje Spotify, kliknij przycisk powyżej, aby zostawić sam klakson.
    </div>
   </div>
  </section>
 
- <!-- TAB 3: ZASADY (Podzakładki: Zasady / Tydzień 0 / Po klatce) -->
+ <!-- TAB 4: ZASADY -->
  <section class="view" id="tab-zasady" aria-label="Zasady, Tydzień 0 i Po klatce">
   <div class="subtabs" role="tablist">
    <button type="button" class="subtab on" data-sub="reguly">Zasady planu</button>
@@ -530,14 +594,18 @@ th{font-family:"Barlow Condensed",sans-serif;font-size:18px;color:var(--acc)}
   </div>
  </section>
 
- <!-- TAB 4: SYNC & BACKUP -->
+ <!-- WIDOK SYNC (otwierany z górnego paska statusu) -->
  <section class="view" id="tab-sync" aria-label="Synchronizacja i Kalendarz">
+  <div class="atlas-bar">
+   <h2 style="margin:0">Synchronizacja i Kopia</h2>
+   <button type="button" class="btn-sec btn-sm" id="btn-sync-back">← Wróć do Planu</button>
+  </div>
   <div class="note err" id="gh-401-alert" style="display:none">
    <b>Token GitHub wygasł lub jest nieprawidłowy (HTTP 401).</b> Dane lokalne na tym urządzeniu są bezpieczne, ale synchronizacja nie działa. Wygeneruj nowy Personal Access Token (classic) z zakresem <code>gist</code> (najlepiej na 90 dni lub rok), wklej go poniżej i kliknij „Połącz / Utwórz Gist” z dotychczasowym Gist ID.
   </div>
 
   <div class="card">
-   <h2 style="margin-bottom:6px">Auto-sync dziennika (Mac ↔ iPhone)</h2>
+   <h3 style="margin-top:0">Auto-sync dziennika (Mac ↔ iPhone)</h3>
    <p class="hint">Wszystkie wpisy zapisują się natychmiast lokalnie (działa offline w piwnicy). Prywatny <b>GitHub Gist</b> synchronizuje sesje, notatkę Tyg. 0 i harmonogram między urządzeniami bez żadnego serwera.</p>
    <div class="sync-grid">
     <div><label for="gh-token">GitHub Token (scope: gist)</label><input type="password" id="gh-token" autocomplete="off" placeholder="ghp_... lub github_pat_..."></div>
@@ -592,10 +660,10 @@ const wdPL=d=>(d.getDay()+6)%7;
 const todayYMD=()=>fmtYMD(new Date());
 const smoothScroll=el=>{if(!el||!el.scrollIntoView)return;el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})};
 
-// --- Nawigacja 4 zakładek (Plan = Front) ---
+// --- Nawigacja (4 zakładki dolne + widok Sync z górnego paska) ---
 let activeTab='plan';
-function setTab(tab){
- if(!['plan','timer','zasady','sync'].includes(tab))return;
+function setTab(tab,noScroll){
+ if(!['plan','cwiczenia','timer','zasady','sync'].includes(tab))return;
  activeTab=tab;
  for(const v of $$('.view'))v.classList.toggle('on',v.id==='tab-'+tab);
  for(const b of $$('.tab-btn')){
@@ -603,8 +671,9 @@ function setTab(tab){
   b.classList.toggle('on',on);
   if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
  }
+ const sb=$('#btn-top-sync');if(sb)sb.classList.toggle('on',tab==='sync');
  updateMiniBar();
- window.scrollTo({top:0,behavior:'auto'});
+ if(!noScroll)window.scrollTo({top:0,behavior:'auto'});
 }
 for(const b of $$('.tab-btn'))b.addEventListener('click',()=>setTab(b.dataset.tab));
 for(const b of $$('.subtab'))b.addEventListener('click',()=>{
@@ -614,11 +683,15 @@ for(const b of $$('.subtab'))b.addEventListener('click',()=>{
 });
 
 let toastTm=null;
-function showToast(msg){
- const t=$('#toast');$('#toast-txt').textContent=msg;t.classList.add('show');
- clearTimeout(toastTm);toastTm=setTimeout(()=>t.classList.remove('show'),5200);
+function showToast(msg,actBtn){
+ const t=$('#toast');$('#toast-txt').textContent=msg;
+ const acts=$('#toast-acts');
+ acts.innerHTML=(actBtn?'<button type="button" id="toast-act">'+esc(actBtn.label)+'</button>':'')+'<button type="button" class="btn-sec" id="toast-x">OK</button>';
+ $('#toast-x').addEventListener('click',()=>t.classList.remove('show'));
+ if(actBtn&&$('#toast-act'))$('#toast-act').addEventListener('click',()=>{t.classList.remove('show');actBtn.fn()});
+ t.classList.add('show');
+ clearTimeout(toastTm);toastTm=setTimeout(()=>t.classList.remove('show'),6500);
 }
-$('#toast-x').addEventListener('click',()=>$('#toast').classList.remove('show'));
 
 // --- Konfiguracja i harmonogram ---
 const CFG_K='plan8v2-cfg';
@@ -651,12 +724,24 @@ function buildSchedule(){
 }
 const sdate=id=>schedDates[id]||parseYMD(cfg.start);
 
-// --- Dane planu ---
+// --- Dane planu + Kontekstowe listy wyboru obciążenia/oporu ---
 const abOf=(w,day)=>{const odd=w%2===1;return day===2?(odd?'B':'A'):(odd?'A':'B')};
 const TN={A:'Trening A',B:'Trening B'};
 const TD={A:'zawias · pchanie poziome · ciągnięcie pionowe · tułów L/P',B:'przysiad · pchanie pionowe · ciągnięcie poziome · jednonóż L/P'};
 const SETS={1:[2,3,3,2],2:[3,3,4,2]};
 const RPE={1:['6','6–7','7','7'],2:['7','7–8','8','7']};
+
+const LOAD_PRESETS={
+ none:null,
+ bar:{lbl:'Ciężar (sztanga)',opts:['20 kg (gryf)','25 kg','30 kg','35 kg','40 kg','45 kg','50 kg','55 kg','60 kg','65 kg','70 kg','75 kg','80 kg','85 kg','87,5 kg']},
+ lm:{lbl:'Talerz (landmine)',opts:['Pusty gryf','+5 kg','+10 kg','+15 kg','+20 kg','+25 kg','+30 kg','+35 kg','+40 kg']},
+ kb:{lbl:'Kettlebell',opts:['KB 12 kg','KB 16 kg']},
+ ssq1:{lbl:'Obciążenie',opts:['Masa ciała (BW)','KB 12 kg','KB 16 kg']},
+ band:{lbl:'Guma (4FIZJO)',opts:['Zielona (26–36 kg)','Fioletowa (17–26 kg)','Czarna (12–17 kg)','Czerwona (6–10 kg)','Żółta (1–5 kg)','Bez gumy (BW)']},
+ push:{lbl:'Wariant',opts:['Podłoga (pauza 1 s)','Deficyt (2×10 kg)','Stopy wyżej','Z gumą na plecach','Podwyższenie','TRX']},
+ trx:{lbl:'Linia stóp',opts:['Linia 1 (łatwiej)','Linia 2 (średnio)','Linia 3 (nisko)','Stopy pod kotwą']}
+};
+const RPE_OPTS=[['5','5 · lekko'],['6','6 · RIR 4'],['7','7 · RIR 3'],['8','8 · RIR 2'],['9','9 · RIR 1'],['10','10 · maks']];
 
 const Y='https://www.youtube.com/watch?v=';
 const V={
@@ -696,119 +781,176 @@ const PREP=ab=>[
     '2 krótkie serie wstępne przysiadu (bez ciężaru → lekki ciężar)'])
 ];
 
+// Pełny Atlas Ćwiczeń (używany w zakładce Ćwiczenia i skrótowo na Planie)
 const INFO={
- snap:{v:['snap','land'],
+ snap:{
+  title:'Snap-down (zejście do lądowania)',cat:'A',group:'moc',stage:'Etap 1',pattern:'Hamowanie lądowania',eq:'Masa ciała · mata 30 mm',load:'none',v:['snap','land'],
+  steps:['Stań wysoko na palcach, ręce wyprostowane nad głową, ciało długie i napięte.','Gwałtownie „ściągnij” biodra w tył i w dół do stabilnego ćwierćprzysiadu, jednocześnie energicznie ściągając ręce za biodra.','Wyląduj bezgłośnie na całych stopach i zamroź pozycję na pełne 2 sekundy (bez kroku korygującego).','Wstań spokojnie, weź 1 oddech i powtórz — 3 × 5 z przerwą 60 s.'],
   ext:'Ląduj bezgłośnie na całych stopach i zamroź pozycję na 2 s.',
   cr:'Przejście na skok w dal: 2 kolejne sesje 3 × 5 z cichym, symetrycznym zatrzymaniem i bez bólu po 24 h.',
-  w:['Zaczynasz wysoko na palcach z rękami w górze i gwałtownie „ściągasz” biodra w tył do ćwierćprzysiadu — bez wyskoku w górę.','Kolana lądują nad stopami, nie uciekają do środka; stopy stabilnie, bez kroku korygującego.','Głośne, sztywne lądowanie oznacza brak amortyzacji w 3 stawach (kostka–kolano–biodro).','Przerwa 60 s między seriami — to praca na świeżo, nie cardio.']},
- bj:{v:['bj','land'],
+  w:['Nie wyskakujesz w górę — to celowe szybkie wyhamowanie własnej masy.','Kolana lądują w osi stóp, nie zapadają się do środka.','Głośne, sztywne lądowanie oznacza brak amortyzacji w 3 stawach (kostka–kolano–biodro).','Przerwa 60 s między seriami — to praca na świeżo, nie cardio.']
+ },
+ bj:{
+  title:'Skok w dal obunóż z zatrzymaniem',cat:'A',group:'moc',stage:'Etap 2',pattern:'Moc pozioma',eq:'Masa ciała · przekątna maty 3×3 m',load:'none',v:['bj','land'],
+  steps:['Ustaw się w narożniku wyspy 3 × 3 m (skaczesz po przekątnej ok. 4,2 m, aby zawsze lądować na gumie).','Zrób szybki zamach rękami w tył z cofnięciem bioder i dynamicznie wyrzuć ręce w przód przy wybiciu.','Wyląduj miękko na całych stopach w półprzysiadzie i przyklej pozycję na 2 sekundy.','Zrób pełny reset i 15–20 s oddechu przed kolejnym pojedynczym skokiem (3 × 3 · przerwa 2 min).'],
   ext:'Wyrzuć ręce w przód i przyklej ciche lądowanie na 2 s.',
   cr:'Zostań na 3 × 3 (9 kontaktów) — liczy się jakość i miękkie hamowanie, nie dokładanie serii.',
-  w:['Skacz po przekątnej wyspy 3 × 3 m (ok. 4,2 m), żeby zawsze lądować na macie, nie na płytkach.','Pełny reset i 15–20 s oddechu między pojedynczymi skokami; 2 min między seriami.','Jeśli lądowanie staje się głośne lub chwiejne — zakończ serię (kryterium mocy).']},
- dsw:{v:['dsw','sw2'],
+  w:['Zawsze celuj w lądowanie na macie, nie na płytkach.','Jeśli lądowanie staje się głośne lub chwiejne — zakończ serię (kryterium mocy).','Nie rób skoków ciągłych (odbijanych) — każda próba ze spokojnym resetem.']
+ },
+ dsw:{
+  title:'Dead-stop swing KB',cat:'B',group:'moc',stage:'Etap 1',pattern:'Moc biodra (zawias)',eq:'Kettlebell 12 kg',load:'kb',v:['dsw','sw2'],
+  steps:['Postaw kettlę ok. jedną stopę przed palcami stóp, cofnij biodra i pochyl rączkę lekko do siebie (długie plecy, barki w dole).','Wciągnij kettlę wysoko między uda (jak podanie piłki futbolowej) i gwałtownie wyprostuj biodra do pionu.','Pozwól kettli opaść z powrotem między uda i odstaw ją dokładnie w punkt startowy na podłogę — pełny stop.','Zresetuj oddech oraz napięcie tułowia i wykonaj kolejne pojedyncze wahnięcie (3 × 6 · przerwa 90 s).'],
   ext:'Wciągnij kettlę wysoko między uda jak podanie piłki i mocno wyprostuj biodra.',
   cr:'Przejście na płynny swing KB: 2 kolejne sesje 3 × 6 bez zaokrąglania w starcie, z czystym torem z bioder i spokojnymi L–S następnego dnia.',
-  w:['Po każdym jednym wahnięciu odstawiasz kettlę z powrotem przed siebie na podłogę (pełny stop) i resetujesz ustawienie.','Kettla startuje ok. jedną stopę przed palcami stóp — nie między piętami jak w martwym ciągu.','Ręce są jak liny: napęd daje wyłącznie wyprost bioder, w górze stoisz pionowo bez odchylania lędźwi.','Nigdy nie zakładaj pasków do swingu.']},
- sw:{v:['sw1','sw2'],
+  w:['Kettla startuje przed palcami stóp, nie między piętami jak w martwym ciągu.','Ręce działają jak liny — nie unoś kettli barkami; napęd daje sam wyprost bioder.','W górze stoisz pionowo jak w desce, bez odchylania się w lędźwiach.','Nigdy nie zakładaj pasków do swingu.']
+ },
+ sw:{
+  title:'Swing KB oburącz (płynny)',cat:'B',group:'moc',stage:'Etap 2',pattern:'Moc biodra (zawias)',eq:'Kettlebell 12 → 16 kg',load:'kb',v:['sw1','sw2'],
+  steps:['Rozpocznij identycznie jak w dead-stop swingu: kettla stopę przed palcami, mocny „hike” wysoko między uda.','Wyprostuj biodra dynamicznie, napinając pośladki i brzuch w górze (kettla unosi się na wysokość klatki/mostka).','Czekaj w pionie aż spadające przedramiona dotkną pachwin — dopiero wtedy ostro cofnij biodra w zawias.','Ostatnie wahnięcie odłóż spokojnie przed siebie jak w starcie (4 × 8–10 · przerwa 90 s).'],
   ext:'Złam biodra dopiero w ostatniej chwili, gdy przedramiona dotykają pachwin.',
   cr:'Najpierw opanuj 4 × 10 z KB 12 kg, potem przejdź na 4 × 8 z KB 16 kg.',
-  w:['To zawias, nie przysiad — kolana ugięte lekko, biodra idą daleko w tył.','W górze pośladki i brzuch napięte jak w desce, bez przeprostu lędźwiowego.','Przerwa 90 s; kończ serię, gdy wyraźnie spada dynamika bioder.','Nigdy nie zakładaj pasków.']},
- rdl:{v:['rdl'],
+  w:['To zawias, nie przysiad — kolana lekko ugięte, biodra idą daleko w tył.','Kończ serię, gdy wyraźnie spada dynamika bioder lub pojawia się ciągnięcie w lędźwiach.','Nigdy nie zakładaj pasków.']
+ },
+ rdl:{
+  title:'RDL ze sztangą (Rumuński martwy ciąg)',cat:'A',group:'sila',stage:'Etap 1',pattern:'Zawias biodrowy (A1)',eq:'Gryf ODIN 20 kg + bumpery (+ opcjonalnie paski)',load:'bar',v:['rdl'],
+  steps:['Zdejmij gryf z ziemi czystym martwym ciągiem do pozycji stojącej, stopy na szerokość bioder, kolana minimalnie ugięte.','Cofaj biodra powoli w tył przez 2–3 sekundy, prowadząc gryf cały czas w kontakcie z udami i goleniami.','Zatrzymaj ruch w momencie, gdy biodra przestają się cofać (zwykle pod kolanami / połowa goleni — pełny kontrolowany rozciąg tyłu uda).','Wciśnij stopy w podłogę i wróć biodrami do pionu bez przeprostu w lędźwiach.'],
   ext:'Zamknij biodrami drzwi za sobą, prowadząc gryf blisko po nogach.',
   cr:'Przejście na martwy ciąg z podłogi: 2 kolejne sesje 3 × 10 przy RPE ≤ 7 z pełnym komfortowym zakresem i brakiem pogorszenia L–S następnego dnia.',
-  w:['Opuszczaj 2–3 s w pełnym kontrolowanym zakresie — to jednocześnie główny bodziec na tolerancję rozciągania kulszowo-goleniowych.','Ustal lekkie ugięcie kolan na starcie i utrzymuj ten kąt; gdy kolana jadą do przodu, robisz przysiad.','Zakres wyznacza moment, w którym przestajesz cofać biodra (zwykle pod kolanami / połowa goleni), a nie dotknięcie podłogi.','Jeśli dominująco męczą się prostowniki grzbietu przed tyłem uda — zmniejsz ciężar lub skróć serię.']},
- dl:{v:['dl5','dlj'],
+  w:['Tempo 2–3 s w dół buduje jednocześnie tolerancję rozciągania kulszowo-goleniowych (na 1. sesji T1 wejdź lekko i płynnie, bez długiej ekscentryki!).','Utrzymuj stały mały kąt w kolanach; gdy kolana jadą do przodu, ruch zamienia się w przysiad.','Jeśli szybciej męczą się prostowniki grzbietu niż tył uda — zmniejsz ciężar lub skróć serię.','Od RPE 7 śmiało używaj pasków (ochrona dłoni fizjoterapeuty).']
+ },
+ dl:{
+  title:'Martwy ciąg ze sztangą z podłogi',cat:'A',group:'sila',stage:'Etap 2',pattern:'Zawias biodrowy (A1)',eq:'Gryf ODIN 20 kg + bumpery 10 kg (Ø 45 cm)',load:'bar',v:['dl5','dlj'],
+  steps:['Podejdź tak, by gryf leżał dokładnie nad środkiem stopy (ok. 2–3 cm od goleni), stopy na szerokość bioder.','Pochyl się z prostymi rękami, złap gryf na szerokość barków, przybliż golenie do gryfu i wybierz luz w tulejach (klatka lekko w górę, pachy „ściśnięte”).','Odepchnij podłogę stopami — biodra i barki ruszają razem; gryf sunie przy samych nogach aż do wyprostu.','Odkładaj sztangę kontrolowanie zawiasem w tył aż do pełnego spoczynku na macie (bez odbijania).'],
   ext:'Odepchnij podłogę stopami, trzymając gryf cały czas przy piszczelach.',
   cr:'Progresuj ciężar od 40 kg (pełnowymiarowe 10-tki Ø 45 cm) po domknięciu 8 powt. we wszystkich seriach przy docelowym RPE.',
-  w:['Gryf nad środkiem stopy; przed oderwaniem wybierz luz w tulejach bez szarpnięcia.','Biodra i barki ruszają razem; na górze stań prosto bez przeprostu lędźwi.','Koniec serii wyznacza utrata uzgodnionego toru, szarpnięcie albo narastający ból — samo minimalne zgięcie lędźwi nie jest automatycznym alarmem, ale nagłe załamanie pozycji pod ciężarem kończy serię.','Paski dopuszczalne od RPE 7; przy samych 5-tkach na gryfie (Ø 39 cm) nie rzucaj sztangi.']},
- pu:{v:['pu'],
+  w:['Nie szarp sztangi z ziemi — najpierw słyszalnie wybierz luz w tulejach.','Koniec serii wyznacza utrata uzgodnionego toru, szarpnięcie albo narastający ból — nagłe załamanie pozycji kończy serię.','Paski dopuszczalne od RPE 7; przy samych 5-tkach na gryfie (Ø 39 cm) nie zrzucaj sztangi.']
+ },
+ pu:{
+  title:'Pompki z pauzą 1 s',cat:'A',group:'sila',stage:'Etap 1',pattern:'Pchanie poziome (A2)',eq:'Mata 30 mm (lub podwyższenie / TRX)',load:'push',v:['pu'],
+  steps:['Ustaw dłonie nieco szerzej niż barki, ciało w jednej linii od pięt do głowy (pośladki i brzuch lekko napięte).','Opuść klatkę kontrolowanie w dół z łokciami prowadzonymi ukośnie (30–45° od tułowia).','Zatrzymaj ruch na pełną 1 sekundę tuż nad matą — bez odbicia i bez zapadania bioder.','Wypchnij podłogę do pełnego wyprostu łokci, pozwalając łopatkom swobodnie rozsunąć się na górze.'],
   ext:'Odepchnij podłogę od siebie, trzymając ciało w jednej linii.',
   cr:'Przejście na pompki w deficycie / ze stopami wyżej: 2 kolejne sesje 3 × 12 z pełnym zakresem i pauzą 1 s przy RPE ≤ 7.',
-  w:['Pauza 1 s z klatką tuż nad matą usuwa odbicie i uczy kontroli dna.','Łokcie ukośnie ok. 30–45° od tułowia, nie na boki w literę T.','Pozwól łopatkom swobodnie odsunąć się od siebie na górze (nie zamrażaj ich w stałym ściągnięciu).','Jeśli biodra opadają przed 6. powtórzeniem — podnieś dłonie na stabilne podwyższenie lub użyj TRX i zapisz wysokość.']},
- pud:{v:['pu'],
+  w:['Nie rozstawiaj łokci na boki w literę T — trzymaj kształt strzałki 30–45°.','Nie zamrażaj łopatek w stałym ściągnięciu na górze.','Jeśli biodra opadają przed 6. powtórzeniem — podnieś dłonie na stabilne podwyższenie lub TRX i zapisz wariant.']
+ },
+ pud:{
+  title:'Pompki w deficycie (na bumperach)',cat:'A',group:'sila',stage:'Etap 2',pattern:'Pchanie poziome (A2)',eq:'2 leżące bumpery 10 kg (lub stopy wyżej / powerband)',load:'push',v:['pu'],
+  steps:['Ułóż płasko dwa bumpery 10 kg na szerokość pompek i oprzyj na nich stabilnie dłonie.','Zejdź spokojnie klatką lekko poniżej linii dłoni (do komfortowego zakresu przedniego barku).','Utrzymaj 1 sekundę czystej pauzy na dole bez rozluźniania tułowia.','Wypchnij ciało mocno w górę do pełnego wyprostu i swobodnej protrakcji łopatek.'],
   ext:'Zejdź spokojnie między podkładki i wypchnij podłogę z pauzą na dole.',
   cr:'Gdy 3–4 × 12 w deficycie ma RPE ≤ 7, podnieś stopy na podwyższenie albo dołóż powerband na plecy.',
-  w:['Dłonie na 2 stabilnych leżących bumperach 10 kg zwiększają zakres bez zmiany mechaniki pompki (prawdziwa progresja zamiast regresji do lekkiego floor pressa).','Głębokość dobierz do komfortu przedniej części barku — zakres jest zmienną dawki, nie testem charakteru.','Utrzymuj 1 s pauzy na dole i neutralną linię bioder.']},
- pl:{v:['pl'],
+  w:['Głębokość dobieraj do komfortu przedniej części barku — zakres to zmienna dawki, nie test charakteru.','Bumpery 10 kg (6 cm grubości) są ciężkie i stabilne — nie ślizgają się na macie 30 mm.','Utrzymuj neutralną linię bioder w całej serii.']
+ },
+ pl:{
+  title:'Podciąganie na drążku (z gumą 4FIZJO / bez)',cat:'A',group:'sila',stage:'Etap 1–2',pattern:'Ciągnięcie pionowe (B1)',eq:'Drążek ścienny + guma Power Band 4FIZJO',load:'band',v:['pl'],
+  steps:['Zaciśnij wybraną gumę 4FIZJO pewnie na środku drążka i włóż stabilnie stopę (lub kolano) w pętlę.','Zacznij z pełnego zwisu z aktywnymi barkami (ściągnij lekko barki w dół od uszu), chwyt u nasady palców.','Przyciągnij klatkę w stronę drążka, prowadząc łokcie w dół i lekko przed siebie, aż broda przejdzie nad drążek.','Opuść się kontrolowanie przez 2 s do pełnego wyprostu rąk przed kolejnym powtórzeniem.'],
   ext:'Przyciągnij klatkę w stronę drążka i opuść się kontrolowanie do pełnego zwisu.',
   cr:'Przejście na cieńszą gumę / bez gumy: 2 kolejne sesje po 6 pełnych powtórzeń we wszystkich seriach przy RPE ≤ 7.',
-  w:['Zapisuj dokładnie kolor/grubość gumy — bez tego dawka jest nieporównywalna.','Guma zaciśnięta pewnie na drążku, stopa lub kolano stabilnie w pętli; przed pierwszą serią sprawdź mocowanie drążka do ściany.','Na dole pełny wyprost rąk z aktywnymi barkami, na górze broda nad drążkiem bez wyciągania szyi i bujania.']},
- sc:{v:['sc'],
+  w:['Zapisuj zawsze dokładny kolor gumy 4FIZJO — inaczej dawka jest nieporównywalna.','Przed 1. serią sprawdź mocowanie drążka do ściany i pewne zaczepienie gumy pod stopą.','Nie wyciągaj szyi nad drążek i nie bujaj nogami — lepiej zrobić mniej powtórzeń czysto.']
+ },
+ sc:{
+  title:'Suitcase carry (marsz walizkowy KB)',cat:'A',group:'sila',stage:'Etap 1–2',pattern:'Stabilizacja boczna L/P (B2)',eq:'Kettlebell 16 kg (lub 12 kg)',load:'kb',v:['sc'],
+  steps:['Podnieś kettlę z podłogi zawiasem jednorącz (zawsze zacznij od słabszej strony!).','Ustaw tułów idealnie pionowo — barki i biodra na równym poziomie, wolna ręka luźno w bok dla balansu.','Idź spokojnym, równym krokiem po macie przez 30–50 s, nie przechylając się w żadną stronę.','Odłóż kettlę zawiasem, odpocznij 15 s i wykonaj dokładnie ten sam czas na drugą stronę.'],
   ext:'Idź tak, jakbyś niósł pełną szklankę na czubku głowy.',
   cr:'Progresuj czas 30 → 40 → 50 s na stronę; w Etapie 2 możesz dodać wolny marsz z wyraźnym uniesieniem kolana.',
-  w:['Zawsze zaczynaj od słabszej strony i zapisuj odczucie L vs P osobno.','Nie przechylaj się ani w stronę kettla, ani w nadkorekcję w drugą stronę — raz na 2 tygodnie nagraj 10 s od przodu (ważne przy prawym zgięciu bocznym).','Podnoszenie i odkładanie kettla zawsze zawiasem; bez pasków (dodatkowo trenujesz chwyt).']},
- gs:{v:['gs'],
+  w:['Zawsze zaczynaj od słabszej strony i zapisuj L oraz P osobno.','Nie przechylaj się ani w stronę kettla, ani w nadkorekcję w drugą stronę — raz na 2 tygodnie nagraj 10 s od przodu (ważne przy prawym zgięciu bocznym).','Bez pasków — przy okazji bezpiecznie trenujesz chwyt.']
+ },
+ gs:{
+  title:'Goblet squat z kettlebell',cat:'B',group:'sila',stage:'Etap 1',pattern:'Przysiad (A1)',eq:'Kettlebell 16 kg',load:'kb',v:['gs'],
+  steps:['Trzymaj kettlę oburącz przy klatce za boki rączki (łokcie skierowane w dół), stopy nieco szerzej niż biodra, palce lekko na zewnątrz.','Usiądź spokojnie między pięty w tempie 2 sekund w dół, utrzymując pięty przyklejone do maty.','Zatrzymaj pozycję na dole przez 1–2 sekundy bez zapadania się w biodrach i bez odbicia.','Wciśnij całe stopy w matę i wstań płynnie do pełnego wyprostu.'],
   ext:'Rozepchnij podłogę stopami i usiądź spokojnie między pięty.',
   cr:'Przejście na Landmine squat: 2 kolejne sesje 3 × 12 z KB 16 kg i pauzą 2 s na dole przy RPE ≤ 7 (możesz przejść wcześniej niż w T5, jeśli 16 kg jest już lekkie).',
-  w:['Tempo 2 s w dół + 1–2 s pauzy na dole bez odbicia — to buduje kontrolę dna i mobilność bioder/przywodzicieli.','Pięty cały czas przy macie, kolana idą w osi stóp (nie uciekają do środka).','Schodź do pełnej kontrolowanej głębokości bez gwałtownego zapadnięcia na dole.']},
- lmsq:{v:['lmsq'],
+  w:['Pauza 1–2 s na dole buduje siłę w pełnym zakresie i mobilność bioder/przywodzicieli.','Kolana podążają w osi palców stóp — nie zapadają się do środka.','Jeśli 16 kg od początku daje RPE < 6 przy 12 powt., przejdź od razu na Landmine squat.']
+ },
+ lmsq:{
+  title:'Landmine squat (przysiad z końcówką gryfu)',cat:'B',group:'sila',stage:'Etap 2',pattern:'Przysiad (A1)',eq:'Gryf ODIN w narożniku (piłka tenisowa) + talerze +5…+30 kg',load:'lm',v:['lmsq'],
+  steps:['Włóż tylny koniec gryfu (z naciętą piłką tenisową) stabilnie w narożnik przy macie; załóż talerz i zacisk na przednią tuleję.','Podnieś końcówkę zawiasem i oprzyj ją symetrycznie oburącz przy mostku; stań w takiej odległości, by lekko opierać się w łuk gryfu.','Zejdź do pełnego, kontrolowanego przysiadu przy pionowym tułowiu (tor łuku odciąża lędźwie).','Wypchnij podłogę stopami w dół i w przód po łuku gryfu do wyprostu.'],
   ext:'Oprzyj koniec gryfu przy klatce i wypchnij podłogę w dół.',
-  cr:'Progresuj co 5 kg (pojedynczy talerz na tulei: +5 → +10 → +15 → +20 → +25 → +30 kg) po domknięciu 10 powt. przy docelowym RPE.',
-  w:['100% symetryczny tor bez zarzutu — nacięta piłka tenisowa na tylnym końcu gryfu w narożniku przy macie.','Stań w takiej odległości od końca gryfu, żeby w dole opierać się lekko w łuk sztangi przy pionowym tułowiu.','Podnoś końcówkę z podłogi krótkim zawiasem z neutralnym tułowiem; zakładaj zawsze zacisk.']},
- lmp1:{v:['lm2'],
+  cr:'Progresuj co 5 kg (+5 → +10 → +15 → +20 → +25 → +30 kg) po domknięciu 10 powt. przy docelowym RPE.',
+  w:['100% symetryczny przysiad bez zarzutu sztangi i bez klatki — idealny zamiennik do czasu KSG037.','Zawsze zakładaj zacisk na tuleję przed podniesieniem.','Trzymaj końcówkę z dala od wyremontowanej ściany przy świetliku.']
+ },
+ lmp1:{
+  title:'Landmine press 1R w półklęku',cat:'B',group:'sila',stage:'Etap 1',pattern:'Pchanie pionowe 1R (A2)',eq:'Gryf ODIN w narożniku + skoki co 5 kg',load:'lm',v:['lm2'],
+  steps:['Uklęknij na miękkiej podkładce na nodze PO STRONIE RĘKI PCHAJĄCEJ; przednia stopa stabilnie na macie (kolano 90°).','Zawsze zaczynaj od słabszej ręki: oprzyj koniec tulei przy barku, napnij pośladek nogi klęczącej i ściągnij żebra w dół.','Wypchnij gryf płynnie w górę i w przód po naturalnym łuku, na końcu pozwalając łopatce lekko sięgnąć naprzód.','Opuść kontrolowanie do barku bez odchylania się w tył i powtórz tyle samo powtórzeń mocniejszą ręką.'],
   ext:'Wypchnij koniec gryfu w górę i w przód do zaznaczonego punktu.',
   cr:'Przejście na Landmine press stojąc w wykroku: 2 kolejne sesje 3 × 10/str przy RPE ≤ 7 bez przeprostu lędźwi.',
-  w:['Zawsze zaczynaj od słabszej ręki i pod nią dobieraj powtórzenia.','Klęczysz na nodze po stronie ręki pchającej (miękka podkładka pod kolano); pośladek nogi klęczącej napięty, żebra w dół.','Skok ciężaru co 5 kg (pusty gryf → +5 → +10 kg). W końcówce pozwól łopatce naturalnie sięgnąć do przodu i w górę.']},
- lmp2:{v:['lm1'],
+  w:['Półklęk stabilizuje miednicę i nie pozwala „oszukiwać” przeprostem lędźwi.','Zaczynaj od słabszej strony i nie rób więcej powtórzeń mocniejszą.','Skok ciężaru na pojedynczej tulei to tylko 5 kg (pusty gryf → +5 → +10 kg).']
+ },
+ lmp2:{
+  title:'Landmine press 1R stojąc w wykroku',cat:'B',group:'sila',stage:'Etap 2',pattern:'Pchanie pionowe 1R (A2)',eq:'Gryf ODIN w narożniku + skoki co 5 kg',load:'lm',v:['lm1'],
+  steps:['Stań w lekkim wykroku ze stopą PRZECIWNĄ do ręki pchającej z przodu, stopy na szerokość bioder (jak na torach).','Ustaw żebra nad miednicą, złap końcówkę tulei przy barku (zawsze od słabszej strony).','Wypchnij gryf w górę i w przód po łuku bez rotowania tułowia i bez wyginania pleców w tył.','Opuść kontrolowanie do barku; powtórz dokładnie tę samą liczbę powtórzeń drugą ręką.'],
   ext:'Wypchnij koniec gryfu w górę i w przód, trzymając żebra nad miednicą.',
   cr:'Dokładaj po 5 kg na tuleję po domknięciu 10 powtórzeń na słabszą stronę przy docelowym RPE.',
-  w:['Z przodu stopa przeciwna do ręki pchającej, stopy na szerokość bioder (jak na torach).','Bez odchylania tułowia w tył i bez skręcania za ręką — kończysz serię, gdy tułów przejmuje ruch.','Zaczynaj od słabszej strony i zapisuj L i P osobno.']},
- trx:{v:['trx'],
+  w:['Kończ serię, gdy tułów zaczyna się odchylać lub skręcać za ręką.','Zapisuj lewą i prawą rękę osobno.','Stopy na szerokość bioder — nie stawiaj jednej przed drugą jak na linie.']
+ },
+ trx:{
+  title:'Wiosłowanie na TRX',cat:'B',group:'sila',stage:'Etap 1',pattern:'Ciągnięcie poziome (B1)',eq:'Pasy TRX na drążku ściennym + taśma na macie',load:'trx',v:['trx'],
+  steps:['Naklej kawałek taśmy na macie w miejscu pięt (stała linia = porównywalna dawka!).','Chwyć uchwyty, ustaw ciało w jednej napiętej linii (jak odwrócona deska) z rękami w pełni wyprostowanymi.','Przyciągnij uchwyty do dolnych żeber, prowadząc łokcie wzdłuż tułowia i pozwalając łopatkom zsunąć się ku kręgosłupowi.','Wróć wolno przez 2 s do pełnego wyprostu rąk bez opadania bioder.'],
   ext:'Przyciągnij uchwyty do dolnych żeber i powoli wyprostuj ręce.',
   cr:'Przejście na Landmine row 1R: 2 kolejne sesje 3 × 12 z nisko ustawioną (oznaczoną) linią stóp przy RPE ≤ 7.',
-  w:['Naklej kawałek taśmy na macie w miejscu pięt — bez stałej linii stóp nie porównasz trudności między sesjami.','Zatrzymuj łokcie przy linii tułowia (bez nadmiernego cofania za plecy i wypychania głowy barku do przodu).','Pozwól łopatkom poruszać się współbieżnie z ramieniem; ciało w jednej linii, bez opadania bioder.']},
- lmrw:{v:['lmrw'],
+  w:['Zatrzymuj łokcie przy linii tułowia — nie cofaj ich mocno za plecy (chroni przednią torebkę barku).','Im bliżej kotwy ustawisz pięty (Linia 1 → 2 → 3), tym trudniejsze ćwiczenie.','Biodra pozostają w jednej linii — nie wypychaj brzucha w górę podczas przyciągania.']
+ },
+ lmrw:{
+  title:'Wiosłowanie landmine 1R z podparciem',cat:'B',group:'sila',stage:'Etap 2',pattern:'Ciągnięcie poziome 1R (B1)',eq:'Gryf ODIN w narożniku + skoki co 5 kg (+ opcjonalnie pasek)',load:'lm',v:['lmrw'],
+  steps:['Stań bokiem obok przedniej tulei gryfu w stabilnym wykroku, wolną rękę mocno oprzyj o przednie udo (odciąża lędźwie!).','Złap końcówkę tulei słabszą ręką (możesz założyć pasek, jeśli chwyt ogranicza serię przed plecami).','Prowadź łokieć w stronę biodra aż znajdzie się na linii tułowia, bez skręcania klatki piersiowej.','Opuść ciężar kontrolowanie do pełnego rozciągnięcia ramienia w dole i powtórz.'],
   ext:'Prowadź łokieć w stronę biodra bez skrętu tułowia.',
   cr:'Dokładaj po 5 kg po domknięciu 12 powt. na słabszą stronę przy docelowym RPE.',
-  w:['Stój obok końcówki gryfu w lekkim wykroku, wolna ręka stabilnie oparta o udo — odciąża lędźwie i izoluje plecy.','Zaczynaj od słabszej ręki; chwyt na tulei (możesz użyć paska, jeśli chwyt ogranicza serię przed plecami).','Zatrzymaj łokieć na linii tułowia, bez szarpania i rotowania klatki; w dole pełny wyprost ręki.']},
- ssq:{v:['ssq'],
+  w:['Mocne podparcie wolnej dłoni na udzie izoluje plecy i chroni odcinek L–S.','Zatrzymuj łokieć na linii tułowia — bez szarpania z bioder i bez rotacji klatki.','Zaczynaj od słabszej strony i zapisuj L/P osobno.']
+ },
+ ssq:{
+  title:'Wykrok statyczny (Split squat)',cat:'B',group:'sila',stage:'Etap 1',pattern:'Jednonóż L/P (B2)',eq:'Masa ciała → KB 12 → KB 16 kg goblet + taśma na macie',load:'ssq1',v:['ssq'],
+  steps:['Oznacz taśmą długość kroku na macie; ustaw stopy na szerokość bioder (jak na torach, nie w jednej linii), zaczynając od słabszej nogi z przodu.','Opuść tylne kolano pionowo w dół w tempie 2 s do delikatnego muśnięcia maty (bez odbicia).','Wciśnij całą przednią stopę w podłogę i wstań płynnie do wyprostu, utrzymując kolano w osi stopy.','Po zakończeniu serii na słabszą nogę wykonaj dokładnie tyle samo powtórzeń na drugą.'],
   ext:'Opuść tylne kolano pionowo w dół i wciśnij przednią stopę w podłogę.',
   cr:'Progresja: masa ciała → KB 12 → KB 16 goblet. Po 2 sesjach 3 × 10/str z KB 16 (RPE ≤ 7) przejdź na Landmine split squat.',
-  w:['Zawsze zaczynaj od słabszej nogi i nie rób więcej powtórzeń mocniejszą.','Stopy na szerokość bioder (jak na torach, nie w jednej linii!) — oznacz taśmą długość kroku na macie, żeby nie pływała między seriami.','Tempo 2 s w dół, lekkie dotknięcie maty kolanem bez odbicia; wyjście kolana przed palce jest normalne, pilnuj tylko osi nad stopą.']},
- ssq2:{v:['ssq','lmsq'],
+  w:['Na 1. sesji T1 wejdź samą masą ciała (ochrona przed ostrym DOMS pośladków i czworogłowych!).','Wyjście przedniego kolana przed linię palców jest fizjologiczne i bezpieczne — pilnuj tylko, by nie uciekało do środka.','Stała długość kroku pozwala porównywać sesje.']
+ },
+ ssq2:{
+  title:'Landmine split squat (lub wykrok w tył KB 16)',cat:'B',group:'sila',stage:'Etap 2',pattern:'Jednonóż L/P (B2)',eq:'Gryf ODIN w narożniku (+5…+25 kg) lub KB 16 kg',load:'lm',v:['ssq','lmsq'],
+  steps:['Ustaw tę samą oznaczoną taśmą długość kroku i szerokość bioder; trzymaj końcówkę gryfu symetrycznie oburącz przy klatce.','Zaczynaj od słabszej nogi z przodu; opuść tylne kolano pionowo w dół w tempie 2 s do lekkiego dotknięcia maty.','Wciśnij przednią stopę w podłogę i wróć do pionu, utrzymując neutralny tułów bez bujania na boki.','Alternatywnie (jeśli chcesz element hamowania): wykrok w tył z KB 16 kg w chwycie goblet.'],
   ext:'Opuść tylne kolano pionowo w dół, trzymając gryf symetrycznie przy klatce.',
   cr:'Dokładaj po 5 kg na tuleję po domknięciu 10 powt. na słabszą nogę przy docelowym RPE.',
-  w:['Trzymasz końcówkę gryfu oburącz przy klatce (jak w Landmine squat) — zero asymetrii obciążenia na tułowiu i płynne skoki co 5 kg.','Alternatywnie, jeśli chcesz element hamowania: wykrok w tył z KB 16 kg goblet (tylko przy pewnej kontroli statycznej).','Zachowaj tę samą, oznaczoną długość kroku i start od słabszej strony.']}
+  w:['Trzymanie gryfu oburącz przy klatce eliminuje asymetrię obciążenia tułowia i daje skoki co 5 kg.','Zawsze zaczynaj od słabszej nogi i zapisuj L/P osobno.','Zakładaj zacisk przed każdą serią.']
+ }
 };
+
+const ATLAS_ORDER=['snap','bj','dsw','sw','rdl','dl','pu','pud','pl','sc','gs','lmsq','lmp1','lmp2','trx','lmrw','ssq','ssq2'];
 
 const POW={
  1:{
-  A:[{id:'pA',k:'snap',s:3,rest:60,n:'Snap-down (zejście do lądowania)',d:'3 × 5 (15 hamowań) · przerwa 60 s',c:'Etap 1 kontinuum plyometrii: nauka cichego hamowania na 3 stawach przed jakimikolwiek skokami.'}],
-  B:[{id:'pB',k:'dsw',s:3,rest:90,n:'Dead-stop swing KB 12 kg',d:'3 × 6 (pojedyncze z resetem) · przerwa 90 s',c:'Każde powtórzenie z pełnym odłożeniem KB na matę — czysta moc biodra bez kumulacji zmęczenia L–S.'}]
+  A:[{id:'pA',k:'snap',s:3,rest:60,n:'Snap-down (zejście do lądowania)',d:'3 × 5 (15 hamowań) · przerwa 60 s'}],
+  B:[{id:'pB',k:'dsw',s:3,rest:90,n:'Dead-stop swing KB 12 kg',d:'3 × 6 (pojedyncze z resetem) · przerwa 90 s'}]
  },
  2:{
-  A:[{id:'pA2',k:'bj',s:3,rest:120,n:'Skok w dal obunóż z zatrzymaniem',d:'3 × 3 (9 kontaktów) · przerwa 2 min',c:'Tylko po spełnieniu kryterium Snap-down. Skok po przekątnej maty, pełny reset między próbami.'}],
-  B:[{id:'pB2',k:'sw',s:4,rest:90,n:'Swing KB oburącz (12 → 16 kg)',d:'4 × 8 · przerwa 90 s',c:'Tylko po spełnieniu kryterium Dead-stop swing. Najpierw 12 kg (do 4 × 10), potem 16 kg.'}]
+  A:[{id:'pA2',k:'bj',s:3,rest:120,n:'Skok w dal obunóż z zatrzymaniem',d:'3 × 3 (9 kontaktów) · przerwa 2 min'}],
+  B:[{id:'pB2',k:'sw',s:4,rest:90,n:'Swing KB oburącz (12 → 16 kg)',d:'4 × 8 · przerwa 90 s'}]
  }
 };
 
 const STR={
  1:{
   A:[
-   {id:'sA1',k:'rdl',n:'RDL ze sztangą',r:'6–10',c:'Tempo 2–3 s w dół, pełny kontrolowany zakres (20 → 50 kg). Buduje zawias i tolerancję kulszowo-goleniowych.'},
-   {id:'sA2',k:'pu',n:'Pompki (pauza 1 s na dole)',r:'6–12',c:'Jeśli <6 czystych powtórzeń → podwyższenie lub TRX ze zmierzoną wysokością.'},
-   {id:'sB1',k:'pl',n:'Podciąganie z powerbandem',r:'4–6',c:'Pełny zakres, zapisz dokładnie kolor/grubość gumy.'},
-   {id:'sB2',k:'sc',a:1,u:1,n:'Suitcase carry KB 16 kg',r:'30–40 s na stronę',c:'Start od słabszej strony. Celowa stabilizacja boczna tułowia (wskaźnik L/P).'}
+   {id:'sA1',k:'rdl',n:'RDL ze sztangą',r:'6–10'},
+   {id:'sA2',k:'pu',n:'Pompki (pauza 1 s na dole)',r:'6–12'},
+   {id:'sB1',k:'pl',n:'Podciąganie z powerbandem',r:'4–6'},
+   {id:'sB2',k:'sc',a:1,u:1,n:'Suitcase carry KB 16 kg',r:'30–40 s na stronę'}
   ],
   B:[
-   {id:'sA1',k:'gs',n:'Goblet squat KB 16 kg',r:'8–12',c:'Tempo 2 s w dół + 1–2 s pauzy na dole. Jeśli 16 kg od początku za lekkie → wejdź szybciej na Landmine squat.'},
-   {id:'sA2',k:'lmp1',u:1,n:'Landmine press 1R w półklęku',r:'6–10 na stronę',c:'Start od słabszej ręki. Pusty gryf → +5 → +10 kg (skoki co 5 kg!).'},
-   {id:'sB1',k:'trx',n:'Wiosłowanie na TRX',r:'8–12',c:'Oznacz taśmą linię stóp na macie, żeby każda sesja była porównywalna.'},
-   {id:'sB2',k:'ssq',a:1,u:1,n:'Wykrok statyczny (Split squat)',r:'8–10 na nogę',c:'Start od słabszej nogi, oznaczona długość kroku. Masa ciała → KB 12 → KB 16 goblet.'}
+   {id:'sA1',k:'gs',n:'Goblet squat KB 16 kg',r:'8–12'},
+   {id:'sA2',k:'lmp1',u:1,n:'Landmine press 1R w półklęku',r:'6–10 na stronę'},
+   {id:'sB1',k:'trx',n:'Wiosłowanie na TRX',r:'8–12'},
+   {id:'sB2',k:'ssq',a:1,u:1,n:'Wykrok statyczny (Split squat)',r:'8–10 na nogę'}
   ]
  },
  2:{
   A:[
-   {id:'sA1',k:'dl',n:'Martwy ciąg ze sztangą z podłogi',r:'5–8',c:'Po spełnieniu kryterium RDL (lub zostań dłużej przy RDL). Start od 40 kg na pełnych 10-tkach Ø 45 cm → 80 kg.'},
-   {id:'sA2',k:'pud',n:'Pompki w deficycie (na bumperach)',r:'6–12',c:'Po spełnieniu kryterium pompek: dłonie na 2 leżących 10-tkach + pauza 1 s (lub stopy wyżej / powerband).'},
-   {id:'sB1',k:'pl',n:'Podciąganie (cieńsza guma lub bez)',r:'3–6',c:'Zostaw 2 powtórzenia w zapasie; zapisuj zmianę gumy.'},
-   {id:'sB2',k:'sc',a:1,u:1,n:'Suitcase carry KB 16 kg (progresja)',r:'40–50 s na stronę',c:'Start od słabszej strony; opcjonalnie wolny marsz z wyraźnym uniesieniem kolana.'}
+   {id:'sA1',k:'dl',n:'Martwy ciąg ze sztangą z podłogi',r:'5–8'},
+   {id:'sA2',k:'pud',n:'Pompki w deficycie (na bumperach)',r:'6–12'},
+   {id:'sB1',k:'pl',n:'Podciąganie (cieńsza guma lub bez)',r:'3–6'},
+   {id:'sB2',k:'sc',a:1,u:1,n:'Suitcase carry KB 16 kg (progresja)',r:'40–50 s na stronę'}
   ],
   B:[
-   {id:'sA1',k:'lmsq',n:'Landmine squat',r:'6–10',c:'Po spełnieniu kryterium Goblet squat: 100% symetryczny, końcówka gryfu przy klatce, skoki co 5 kg (+5 → +30 kg).'},
-   {id:'sA2',k:'lmp2',u:1,n:'Landmine press 1R stojąc w wykroku',r:'6–10 na stronę',c:'Po spełnieniu kryterium półklęku. Start od słabszej ręki, skoki co 5 kg.'},
-   {id:'sB1',k:'lmrw',u:1,n:'Wiosłowanie landmine 1R z podparciem',r:'8–12 na stronę',c:'Po spełnieniu kryterium TRX. Start od słabszej ręki, wolna dłoń na udzie, skoki co 5 kg.'},
-   {id:'sB2',k:'ssq2',a:1,u:1,n:'Landmine split squat (lub wykrok w tył KB 16)',r:'8–10 na nogę',c:'Po spełnieniu kryterium split squata z KB 16. Oznaczona długość kroku, start od słabszej nogi.'}
+   {id:'sA1',k:'lmsq',n:'Landmine squat',r:'6–10'},
+   {id:'sA2',k:'lmp2',u:1,n:'Landmine press 1R stojąc w wykroku',r:'6–10 na stronę'},
+   {id:'sB1',k:'lmrw',u:1,n:'Wiosłowanie landmine 1R z podparciem',r:'8–12 na stronę'},
+   {id:'sB2',k:'ssq2',a:1,u:1,n:'Landmine split squat (lub wykrok w tył KB 16)',r:'8–10 na nogę'}
   ]
  }
 };
@@ -882,10 +1024,9 @@ function updateProgressUI(){
 }
 
 function setSyncVisual(state,label){
- const dot=$('#sync-dot'),lbl=$('#sync-lbl'),b=$('#tab-sync-badge'),al=$('#gh-401-alert');
+ const dot=$('#sync-dot'),lbl=$('#sync-lbl'),al=$('#gh-401-alert');
  if(dot){dot.className='sync-dot'+(state==='ok'?' ok':state==='off'?' off':state==='err'?' err':'')}
  if(lbl&&label)lbl.textContent=label;
- if(b)b.classList.toggle('show',state==='err');
  if(al)al.style.display=state==='err'?'block':'none';
 }
 
@@ -952,14 +1093,63 @@ function drawGrid(){
  if(selEl&&selEl.scrollIntoView)selEl.scrollIntoView({inline:'nearest',block:'nearest'});
 }
 
-// --- Widok aktywnej sesji (na tej samej 1. zakładce pod siatką) ---
+// --- Kontekstowe kontrolki wejściowe (select obciążenia + RPE 5-10) ---
+function loadFieldHtml(exId,loadKey){
+ const preset=LOAD_PRESETS[loadKey];
+ if(!preset)return '';
+ const opts=preset.opts.map(v=>'<option value="'+esc(v)+'">'+esc(v)+'</option>').join('');
+ return '<div><label for="f-'+exId+'-kg">'+esc(preset.lbl)+'</label>'+
+  '<select id="f-'+exId+'-kg" data-ex="'+exId+'" data-k="kg" data-has-custom="1">'+
+   '<option value="">— wybierz —</option>'+opts+'<option value="__other__">Inne (wpisz)…</option>'+
+  '</select>'+
+  '<input class="custom-in" id="f-'+exId+'-kg-custom" data-custom-for="f-'+exId+'-kg" placeholder="Wpisz własne…" style="display:none">'+
+ '</div>';
+}
+function rpeFieldHtml(exId){
+ const opts=RPE_OPTS.map(([v,l])=>'<option value="'+v+'">'+esc(l)+'</option>').join('');
+ return '<div><label for="f-'+exId+'-rpe">RPE (5–10)</label>'+
+  '<select id="f-'+exId+'-rpe" data-ex="'+exId+'" data-k="rpe">'+
+   '<option value="">—</option>'+opts+
+  '</select></div>';
+}
+function setSelectOrCustom(sel,val){
+ if(!sel)return;
+ const v=String(val??'').trim();
+ const cust=sel.dataset.hasCustom?$('#'+sel.id+'-custom'):null;
+ if(!v){
+  sel.value='';
+  if(cust){cust.value='';cust.style.display='none'}
+  return;
+ }
+ const hasOpt=[...sel.options].some(o=>o.value===v&&o.value!=='__other__');
+ if(hasOpt){
+  sel.value=v;
+  if(cust){cust.value='';cust.style.display='none'}
+  return;
+ }
+ if(cust){
+  sel.value='__other__';
+  cust.value=v;cust.style.display='block';
+ }else{
+  // np. starszy zapis RPE "6.5" — dodaj opcję żeby nie stracić danych
+  const o=document.createElement('option');o.value=v;o.textContent=v;sel.appendChild(o);sel.value=v;
+ }
+}
+function getFieldValue(el){
+ if(!el)return '';
+ if(el.tagName==='SELECT'&&el.value==='__other__'){
+  const cust=$('#'+el.id+'-custom');
+  return cust?cust.value.trim():'';
+ }
+ return el.value.trim();
+}
+
+// --- Odchudzone karty robocze ćwiczeń na zakładce Plan ---
 const TAGS=['A1','A2','B1','B2'];
 function exRow(e,dose,setCount,restSec,tag,extraCls){
- const I=INFO[e.k||e.id]||{};
- const vids=(I.v||[]).map(k=>V[k]).filter(Boolean).map(([u,l])=>'<a href="'+u+'" target="_blank" rel="noopener">▶ '+esc(l)+'</a>').join('');
- const ext=I.ext?'<div class="ext"><b>Wskazówka:</b> '+I.ext+'</div>':'';
- const cr=I.cr?'<div class="cr"><b>Kryterium:</b> '+I.cr+'</div>':'';
- const wa=I.w?'<details class="wa"><summary>Na co uważać</summary><ul>'+I.w.map(x=>'<li>'+x+'</li>').join('')+'</ul></details>':'';
+ const I=INFO[e.k]||{};
+ const loadKey=I.load||'bar';
+ const hasLoad=!!LOAD_PRESETS[loadKey];
 
  const hist=findPrevHistory(cur,e);
  let prevHtml='';
@@ -967,21 +1157,50 @@ function exRow(e,dose,setCount,restSec,tag,extraCls){
   const h1=hist[0],s1=fmtExEntry(h1.o,h1.u);
   const label=h1.same?('Ostatnio (T'+h1.w+' · '+h1.ab+'): '):('Poprz. szczebel ('+esc(h1.name)+', T'+h1.w+' · '+h1.ab+'): ');
   const older=hist[1]?('<span class="prev-older">Wcześniej (T'+hist[1].w+' · '+hist[1].ab+'): '+esc(fmtExEntry(hist[1].o,hist[1].u))+'</span>'):'';
-  const copyBtn=(h1.same&&h1.o.kg)?'<button type="button" class="btn-copy" data-copy-ex="'+e.id+'" data-copy-kg="'+esc(h1.o.kg)+'">Użyj '+esc(h1.o.kg)+'</button>':'';
+  const copyBtn=(hasLoad&&h1.same&&h1.o.kg)?'<button type="button" class="btn-copy" data-copy-ex="'+e.id+'" data-copy-kg="'+esc(h1.o.kg)+'">Użyj '+esc(h1.o.kg)+'</button>':'';
   prevHtml='<div class="prev-bar"><div><span><b>'+label+'</b>'+esc(s1)+'</span>'+older+'</div>'+copyBtn+'</div>';
  }
 
  let setBtns='';
- for(let i=1;i<=setCount;i++)setBtns+='<button type="button" class="set-b" data-set-ex="'+e.id+'" data-set-i="'+(i-1)+'" aria-pressed="false">S'+i+'</button>';
+ for(let i=1;i<=setCount;i++)setBtns+='<button type="button" class="set-b" data-set-ex="'+e.id+'" data-set-i="'+(i-1)+'" data-set-tot="'+setCount+'" data-set-rest="'+restSec+'" data-set-nm="'+esc(e.n)+'" aria-pressed="false">S'+i+'</button>';
  const restLbl=restSec>=120?(restSec/60)+' min':restSec+' s';
  const curW=Number(cur.slice(1).split('-')[0])||1;
  const carryKey=curW<=2?'carry30':curW<=4?'carry40':'carry50';
  const carryBtn=e.k==='sc'?'<button type="button" class="rest-b" style="margin-left:0" data-launch-circ="'+carryKey+'">⏱ Carry '+carryKey.slice(5)+' s</button>':'';
- const setsBar='<div class="sets-row">'+setBtns+'<button type="button" class="rest-b" data-start-rest="'+restSec+'" data-rest-lbl="'+esc(e.n)+'">⏱ '+restLbl+'</button>'+carryBtn+'</div>';
+ const setsBar='<div class="sets-row">'+setBtns+'<button type="button" class="rest-b" data-start-rest="'+restSec+'" data-rest-ex="'+e.id+'" data-rest-tot="'+setCount+'" data-rest-lbl="'+esc(e.n)+'">⏱ '+restLbl+'</button>'+carryBtn+'</div>';
 
- const f=(k,l,m)=>'<div><label for="f-'+e.id+'-'+k+'">'+l+'</label><input id="f-'+e.id+'-'+k+'"'+(m?' inputmode="'+m+'"':'')+' data-ex="'+e.id+'" data-k="'+k+'"></div>';
- const ins=e.u?f('kg','Ciężar')+f('p','Lewa')+f('pP','Prawa')+f('rpe','RPE','decimal'):f('kg','Ciężar')+f('p','Powt. lub czas')+f('rpe','RPE','decimal');
- return '<div class="ex'+(extraCls?' '+extraCls:'')+'"><div><div class="nm">'+(tag?'<span class="tag">'+tag+'</span>':'')+e.n+'</div><div class="ds">'+dose+'</div><div class="cu">'+e.c+'</div>'+prevHtml+setsBar+ext+cr+(vids?'<div class="vids">'+vids+'</div>':'')+wa+'</div><div class="f3'+(e.u?' f4':'')+'">'+ins+'</div></div>';
+ const txtIn=(k,l,ph)=>'<div><label for="f-'+e.id+'-'+k+'">'+l+'</label><input id="f-'+e.id+'-'+k+'" data-ex="'+e.id+'" data-k="'+k+'"'+(ph?' placeholder="'+esc(ph)+'"':'')+'></div>';
+ const loadH=loadFieldHtml(e.id,loadKey);
+ const rpeH=rpeFieldHtml(e.id);
+ const ins=e.u
+  ?(loadH+txtIn('p','Lewa','np. 10')+txtIn('pP','Prawa','np. 10')+rpeH)
+  :(hasLoad?(loadH+txtIn('p','Powt. / czas','np. 10/10/10')+rpeH):(txtIn('p','Powt. / wynik','np. 3×5 · cicho')+rpeH));
+ const gridCls=e.u?'f3 f4':(!hasLoad?'f3 f2':'f3');
+
+ return '<div class="ex'+(extraCls?' '+extraCls:'')+'" data-ex-card="'+e.id+'">'+
+  '<div>'+
+   '<div class="ex-head"><div class="nm">'+(tag?'<span class="tag">'+tag+'</span>':'')+e.n+'</div><span class="ex-done-pill">✓ Ukończono</span></div>'+
+   '<div class="ds">'+dose+'</div>'+
+   prevHtml+setsBar+
+   (I.ext?'<div class="ext-mini"><b>Wskazówka:</b> '+I.ext+'</div>':'')+
+   '<div class="ex-foot"><button type="button" class="atlas-link" data-atlas-key="'+e.k+'">📖 Opis, błędy i film →</button></div>'+
+  '</div>'+
+  '<div class="'+gridCls+'">'+ins+'</div>'+
+ '</div>';
+}
+
+function updateExerciseCardState(exId){
+ const card=document.querySelector('[data-ex-card="'+exId+'"]');
+ if(!card)return;
+ const btns=[...card.querySelectorAll('.set-b')];
+ const tot=btns.length,done=btns.filter(b=>b.classList.contains('on')).length;
+ card.classList.toggle('ex-done',tot>0&&done===tot);
+ const rb=card.querySelector('[data-start-rest]');
+ if(rb){
+  const sec=Number(rb.dataset.startRest)||90;
+  const base=sec>=120?(sec/60)+' min':sec+' s';
+  rb.textContent=done>0&&done<tot?('⏱ Po S'+done+'/'+tot+' · '+base):('⏱ '+base);
+ }
 }
 
 function qchips(targetId,items){
@@ -1019,10 +1238,10 @@ function renderDetail(){
   PREP(P.ab).map((x,i)=>'<div class="prep-item" data-prep-i="'+i+'" role="checkbox" aria-checked="false" tabindex="0"><span class="prep-chk"></span><span>'+x+'</span></div>').join('')+
  '</div>';
 
- h+='<div class="sec-h"><h3>Moc na świeżo</h3><span>8–10 min</span></div><p class="hint">Zawsze przed siłą, z pełną przerwą. Kończ serię przy spadku jakości lub głośnym lądowaniu.</p>'+
+ h+='<div class="sec-h"><h3>Moc na świeżo</h3><span>8–10 min</span></div><p class="hint">Zawsze przed siłą, z pełną przerwą. Kliknięcie S1/S2 uruchamia przerwę i rozpoznaje numer kolejnej serii.</p>'+
   P.pow.map(e=>exRow(e,e.d,e.s||3,e.rest||90,null,'ex-pow')).join('');
 
- h+='<div class="sec-h"><h3>Siła</h3><span>35–40 min</span></div><p class="hint">A1 i A2 w parze (przerwa 2 min po parze) albo A1 osobno (2–3 min przerwy). B1 i B2 w parze (90–120 s po parze). B2 maksymalnie 3 serie. Jednonóż/jednorącz zawsze od słabszej strony.</p>'+
+ h+='<div class="sec-h"><h3>Siła</h3><span>35–40 min</span></div><p class="hint">A1 i A2 w parze (przerwa 2 min) albo A1 solo (2–3 min). B1 i B2 w parze (90–120 s). Jednonóż/jednorącz od słabszej strony.</p>'+
   P.str.map((e,i)=>{
    const sc=e.a?Math.min(P.s,3):P.s;
    const rsec=i<2?120:90;
@@ -1066,6 +1285,57 @@ function highlightRecommendedCircuit(circKey){
  for(const b of $$('#circuit-presets [data-circ]'))b.classList.toggle('rec',!!circKey&&b.dataset.circ===circKey);
 }
 
+// --- TAB 2: Renderowanie Atlasu Ćwiczeń ---
+let atlasFilter='all';
+function renderAtlas(){
+ const list=$('#atlas-list');if(!list)return;
+ const keys=ATLAS_ORDER.filter(k=>{
+  const I=INFO[k];if(!I)return false;
+  if(atlasFilter==='A')return I.cat==='A';
+  if(atlasFilter==='B')return I.cat==='B';
+  if(atlasFilter==='moc')return I.group==='moc';
+  if(atlasFilter==='e1')return I.stage.includes('1');
+  if(atlasFilter==='e2')return I.stage.includes('2');
+  return true;
+ });
+ list.innerHTML=keys.map(k=>{
+  const I=INFO[k];
+  const vids=(I.v||[]).map(vk=>V[vk]).filter(Boolean).map(([u,l])=>'<a href="'+u+'" target="_blank" rel="noopener">▶ '+esc(l)+'</a>').join('');
+  return '<article class="atlas-card" id="atlas-'+k+'">'+
+   '<div class="atlas-top"><h3>'+esc(I.title)+'</h3><span class="chip '+(I.group==='moc'?'yel':'acc')+'">'+esc(I.stage)+'</span></div>'+
+   '<div class="atlas-meta"><span class="chip">Trening '+I.cat+'</span><span class="chip">'+esc(I.pattern)+'</span><span class="chip">'+esc(I.eq)+'</span></div>'+
+   '<div class="atlas-ext"><b>Główna wskazówka:</b> '+I.ext+'</div>'+
+   '<div class="atlas-cr"><b>Kryterium awansu:</b> '+I.cr+'</div>'+
+   '<div class="atlas-grid">'+
+    '<div class="atlas-box"><h4>Przebieg ruchu krok po kroku</h4><ol>'+I.steps.map(s=>'<li>'+s+'</li>').join('')+'</ol></div>'+
+    '<div class="atlas-box"><h4>Na co uważać / błędy</h4><ul>'+I.w.map(w=>'<li>'+w+'</li>').join('')+'</ul></div>'+
+   '</div>'+
+   (vids?'<div class="vids">'+vids+'</div>':'')+
+  '</article>';
+ }).join('');
+}
+function openInAtlas(exKey){
+ atlasFilter='all';
+ for(const b of $$('#atlas-filters .fpill'))b.classList.toggle('on',b.dataset.af==='all');
+ renderAtlas();
+ setTab('cwiczenia',true);
+ const card=$('#atlas-'+exKey);
+ if(card){
+  for(const c of $$('.atlas-card.hl'))c.classList.remove('hl');
+  card.classList.add('hl');
+  smoothScroll(card);
+  setTimeout(()=>card.classList.remove('hl'),3200);
+ }
+}
+$('#atlas-filters').addEventListener('click',e=>{
+ const b=e.target.closest('.fpill');if(!b)return;
+ atlasFilter=b.dataset.af;
+ for(const x of $$('#atlas-filters .fpill'))x.classList.toggle('on',x.dataset.af===atlasFilter);
+ renderAtlas();
+});
+$('#btn-atlas-back').addEventListener('click',()=>{setTab('plan',true);smoothScroll($('#det'))});
+$('#btn-sync-back').addEventListener('click',()=>setTab('plan'));
+
 // --- Storage i Drafty ---
 const DK=id=>'plan8v2-szkic-'+id;
 const LK='plan8v2-lokalny-log';
@@ -1088,12 +1358,18 @@ function syncQChips(){
 
 function fill(){
  const D=getDraft(cur),S=isDone(logs[cur])?logs[cur]:null,L=D||S||{},ex=L.ex||{},sets=L.sets||{},prep=L.prep||[];
- for(const el of $$('#det [data-ex]')){const o=ex[el.dataset.ex]||{};el.value=String(o[el.dataset.k]??'')}
+ for(const el of $$('#det [data-ex]')){
+  const o=ex[el.dataset.ex]||{};
+  const val=o[el.dataset.k]??'';
+  if(el.tagName==='SELECT')setSelectOrCustom(el,val);
+  else el.value=String(val);
+ }
  for(const b of $$('#det .set-b')){
   const arr=sets[b.dataset.setEx]||[];
   const on=!!arr[Number(b.dataset.setI)];
   b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false');
  }
+ for(const c of $$('#det [data-ex-card]'))updateExerciseCardState(c.dataset.exCard);
  for(const p of $$('#det .prep-item')){
   const on=!!prep[Number(p.dataset.prepI)];
   p.classList.toggle('done',on);p.setAttribute('aria-checked',on?'true':'false');
@@ -1111,7 +1387,7 @@ const numN=(s,max)=>{const el=$(s),v=el?el.value.trim():'';if(v==='')return null
 const num=s=>numN(s,10);
 function collect(){
  const ex={},sets={},prep=[];
- for(const el of $$('#det [data-ex]')){(ex[el.dataset.ex]??={})[el.dataset.k]=el.value.trim()}
+ for(const el of $$('#det [data-ex]')){(ex[el.dataset.ex]??={})[el.dataset.k]=getFieldValue(el)}
  for(const b of $$('#det .set-b')){const k=b.dataset.setEx,i=Number(b.dataset.setI);(sets[k]??=[])[i]=b.classList.contains('on')?1:0}
  for(const p of $$('#det .prep-item'))prep[Number(p.dataset.prepI)]=p.classList.contains('done')?1:0;
  return{data:$('#f-data').value,bol:num('#f-bol'),bolJutro:num('#f-jutro'),zad:$('#f-zad').value.trim(),lyd:$('#f-lyd').value.trim(),khr:$('#f-khr').value.trim(),uwagi:$('#f-uw').value,ex,sets,prep};
@@ -1251,7 +1527,7 @@ async function save(){
  const g=loadGh();
  if(g.token&&g.id){
   const ok=await ghPush(true);
-  if(st)st.textContent=ok?'Zapisano i zsynchronizowano: '+doc.zapisano:(ghAuthErr?'Zapisano lokalnie (token Gist wygasł — zakładka Sync).':'Zapisano lokalnie (offline): '+doc.zapisano);
+  if(st)st.textContent=ok?'Zapisano i zsynchronizowano: '+doc.zapisano:(ghAuthErr?'Zapisano lokalnie (token Gist wygasł — kliknij Sync u góry).':'Zapisano lokalnie (offline): '+doc.zapisano);
  }else{
   if(st)st.textContent='Zapisano lokalnie: '+doc.zapisano;
  }
@@ -1278,7 +1554,7 @@ async function goToSession(id,scrollToDet){
  if(id!==cur&&dirty&&!(await save()))return;
  cur=id;
  history.replaceState(null,'','#'+id.toLowerCase());
- if(activeTab!=='plan')setTab('plan');
+ if(activeTab!=='plan')setTab('plan',true);
  drawGrid();renderDetail();
  if(scrollToDet)smoothScroll($('#det'));
 }
@@ -1322,118 +1598,173 @@ function applyScheduleChange(){
  ghPush(true);
 }
 
-// --- SILNIK AUDIO: GŁOŚNY BUZZER / GONG (WebAudio + Compressor) + OPCJONALNY GŁOS EN RUNDY ---
-let audioCtx=null,audioOut=null,enVoice=null,wakeLock=null;
-let soundMode='buzzer'; // 'buzzer' | 'gong' | 'mute'
-let roundVoiceEN=true;
+// --- SILNIK AUDIO: GŁOŚNY KLAKSON PUSZKOWY (STADIUM AIR HORN) + CZYSTY GŁOS EN (BEZ POLSKIEGO!) ---
+const VOL_K='plan8v2-vol';
+let audioCtx=null,hornIn=null,cleanIn=null,masterGain=null,enVoice=null,lastUtt=null,wakeLock=null;
+let hornOn=true,roundVoiceEN=true;
+let hornVol=(()=>{try{const v=Number(localStorage.getItem(VOL_K));return Number.isFinite(v)&&v>=10&&v<=100?v:85}catch(e){return 85}})();
+const EN_WORDS=['zero','one','two','three','four','five','six','seven','eight'];
+const volGain=pct=>Math.pow(Math.min(100,Math.max(10,pct))/100,1.35);
+function applyVol(){
+ if(masterGain&&audioCtx)masterGain.gain.setTargetAtTime(volGain(hornVol),audioCtx.currentTime,0.015);
+ const s=$('#tm-vol'),l=$('#tm-vol-val');
+ if(s)s.value=String(hornVol);
+ if(l)l.textContent=hornVol+'%';
+}
 
-function initVoices(){
- if(!('speechSynthesis' in window))return;
+function getEnVoice(){
+ if(!('speechSynthesis' in window))return null;
  const vs=speechSynthesis.getVoices()||[];
- const pref=['Samantha','Daniel','Karen','Aaron','Nicky','Martha','Alex'];
+ if(!vs.length)return enVoice;
+ const pref=['Samantha','Daniel','Karen','Aaron','Nicky','Martha','Alex','Moira','Tessa'];
  for(const nm of pref){
   const hit=vs.find(v=>/^en/i.test(v.lang)&&v.name.includes(nm));
-  if(hit){enVoice=hit;return}
+  if(hit){enVoice=hit;updateVoiceBadge();return enVoice}
  }
  enVoice=vs.find(v=>/^en[-_]US/i.test(v.lang))||vs.find(v=>/^en[-_]GB/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang))||null;
+ updateVoiceBadge();
+ return enVoice;
 }
-if('speechSynthesis' in window){initVoices();speechSynthesis.onvoiceschanged=initVoices}
+function updateVoiceBadge(){
+ const el=$('#tm-voice-name');
+ if(el&&enVoice)el.textContent='Głos EN: '+enVoice.name;
+}
+if('speechSynthesis' in window){getEnVoice();speechSynthesis.onvoiceschanged=getEnVoice}
 
+function makeHornCurve(){
+ const n=1024,c=new Float32Array(n);
+ for(let i=0;i<n;i++){
+  const x=(i*2)/n-1;
+  c[i]=Math.tanh(x*3.8);
+ }
+ return c;
+}
 function ensureAudio(){
  try{
   const AC=window.AudioContext||window.webkitAudioContext;
   if(!AC)return null;
   if(!audioCtx){
    audioCtx=new AC();
-   const peak=audioCtx.createBiquadFilter();
-   peak.type='peaking';peak.frequency.value=1650;peak.Q.value=0.9;peak.gain.value=5;
+   masterGain=audioCtx.createGain();
+   masterGain.gain.value=volGain(hornVol);
+   masterGain.connect(audioCtx.destination);
+
    const comp=audioCtx.createDynamicsCompressor();
-   comp.threshold.value=-14;comp.knee.value=10;comp.ratio.value=10;comp.attack.value=0.003;comp.release.value=0.14;
-   peak.connect(comp);comp.connect(audioCtx.destination);
-   audioOut=peak;
+   comp.threshold.value=-18;comp.knee.value=8;comp.ratio.value=14;comp.attack.value=0.002;comp.release.value=0.10;
+   comp.connect(masterGain);
+   cleanIn=comp;
+
+   // Tor klaksonu puszkowego: WaveShaper (brzmienie trąbki/stroika) + rezonans tuby ~1.3 kHz + kompresor
+   const shaper=audioCtx.createWaveShaper();
+   shaper.curve=makeHornCurve();shaper.oversample='2x';
+   const body=audioCtx.createBiquadFilter();
+   body.type='peaking';body.frequency.value=1300;body.Q.value=1.1;body.gain.value=8;
+   const lp=audioCtx.createBiquadFilter();
+   lp.type='lowpass';lp.frequency.value=3600;lp.Q.value=0.7;
+   shaper.connect(body);body.connect(lp);lp.connect(comp);
+   hornIn=shaper;
   }
   if(audioCtx.state==='suspended')audioCtx.resume();
   return audioCtx;
  }catch(e){return null}
 }
 
-function oscBurst(type,freq,startOffset,dur,gainVal,freqEnd){
- const ctx=ensureAudio();if(!ctx||!audioOut)return;
- const t=ctx.currentTime+(startOffset||0);
+// Jednostajny, długi, głośny klakson puszkowy (Air Horn)
+function playHornBlast(startOff,dur,pitchMult,vol){
+ const ctx=ensureAudio();if(!ctx||!hornIn)return;
+ const t=ctx.currentTime+(startOff||0);
+ const pm=pitchMult||1.0;
+ const freqs=[392*pm,397.8*pm,494*pm,588*pm];
+ const weights=[0.52,0.46,0.40,0.34];
+ const master=ctx.createGain();
+ // Płaska, jednostajna głośność przez cały czas trwania klaksonu
+ master.gain.setValueAtTime(0.001,t);
+ master.gain.linearRampToValueAtTime(vol||0.92,t+0.022);
+ master.gain.setValueAtTime(vol||0.92,t+Math.max(0.05,dur-0.045));
+ master.gain.exponentialRampToValueAtTime(0.001,t+dur);
+ master.connect(hornIn);
+ for(let i=0;i<freqs.length;i++){
+  const o=ctx.createOscillator(),g=ctx.createGain();
+  o.type='sawtooth';
+  // Minimalny podjazd ciśnienia na ataku jak w klaksonie ze sprężonym powietrzem
+  o.frequency.setValueAtTime(freqs[i]*0.96,t);
+  o.frequency.exponentialRampToValueAtTime(freqs[i],t+0.032);
+  g.gain.value=weights[i];
+  o.connect(g);g.connect(master);
+  o.start(t);o.stop(t+dur+0.02);
+ }
+}
+
+function cleanBurst(type,freq,startOff,dur,vol){
+ const ctx=ensureAudio();if(!ctx||!cleanIn)return;
+ const t=ctx.currentTime+(startOff||0);
  const o=ctx.createOscillator(),g=ctx.createGain();
  o.type=type;o.frequency.setValueAtTime(freq,t);
- if(freqEnd)o.frequency.exponentialRampToValueAtTime(freqEnd,t+dur);
- g.gain.setValueAtTime(0.0001,t);
- g.gain.linearRampToValueAtTime(gainVal,t+0.012);
- g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
- o.connect(g);g.connect(audioOut);
+ g.gain.setValueAtTime(0.001,t);
+ g.gain.linearRampToValueAtTime(vol,t+0.01);
+ g.gain.exponentialRampToValueAtTime(0.001,t+dur);
+ o.connect(g);g.connect(cleanIn);
  o.start(t);o.stop(t+dur+0.02);
 }
 
-function playSound(kind){
- if(soundMode==='mute')return;
+function playSound(kind,force){
+ if(!hornOn&&!force)return;
  const ctx=ensureAudio();if(!ctx)return;
  try{
-  if(kind==='breath_in'){oscBurst('sine',396,0,0.38,0.22);return}
-  if(kind==='breath_out'){oscBurst('sine',285,0,0.45,0.20);return}
-
+  if(kind==='breath_in'){cleanBurst('sine',396,0,0.42,0.22);return}
+  if(kind==='breath_out'){cleanBurst('sine',285,0,0.48,0.20);return}
   if(kind==='tick'){
-   // Ostry, przebijający się przez muzykę tik 3-2-1
-   oscBurst('square',1240,0,0.085,0.52);
-   oscBurst('triangle',1860,0,0.085,0.42);
+   cleanBurst('square',1240,0,0.085,0.52);
+   cleanBurst('triangle',1860,0,0.085,0.40);
    return;
   }
-
-  if(soundMode==='gong'){
-   // Metaliczny gong bokserski (inharmoniczne składowe dzwonu)
-   const strike=(off,dur,vol)=>{
-    oscBurst('triangle',820,off,dur,vol*0.75);
-    oscBurst('sine',1295,off,dur*0.9,vol*0.65);
-    oscBurst('square',2140,off,dur*0.45,vol*0.32);
-    oscBurst('sine',3210,off,dur*0.35,vol*0.25);
-   };
-   if(kind==='work'){strike(0,0.58,0.85)}
-   else if(kind==='rest'){strike(0,0.26,0.68);strike(0.26,0.30,0.62)}
-   else if(kind==='finish'){strike(0,0.28,0.88);strike(0.24,0.28,0.88);strike(0.48,0.68,0.95)}
+  if(kind==='preview'){
+   playHornBlast(0,0.32,1.0,0.92);
    return;
   }
-
-  // Domyślny: Głośny siłowniany BUZZER (sawtooth + square, wyraźne rozróżnienie Praca vs Marsz vs Koniec)
   if(kind==='work'){
-   // Wysoki, energetyczny pojedynczy horn START!
-   oscBurst('sawtooth',740,0,0.42,0.72);
-   oscBurst('square',746,0,0.42,0.48);
-   oscBurst('sawtooth',1110,0,0.40,0.46);
+   // 1 długi, jednostajny, głośny klakson puszkowy (~0.90 s)
+   playHornBlast(0,0.90,1.0,0.95);
   }else if(kind==='rest'){
-   // Niższy, wyraźnie inny podwójny buzz: BZZ–BZZ (odłóż / marsz)
-   oscBurst('sawtooth',340,0,0.17,0.68);
-   oscBurst('square',510,0,0.17,0.42);
-   oscBurst('sawtooth',290,0.23,0.20,0.68);
-   oscBurst('square',435,0.23,0.20,0.42);
+   // 2 średnie, niższe klaksony (wyraźnie inne od Startu pracy!)
+   playHornBlast(0,0.42,0.86,0.88);
+   playHornBlast(0.55,0.42,0.86,0.88);
   }else if(kind==='finish'){
-   // Potrójny głośny sygnał końca (nie do przeoczenia nawet ze Spotify!)
-   for(const off of [0,0.24,0.48]){
-    const last=off>0.4;
-    oscBurst('sawtooth',880,off,last?0.45:0.18,0.76);
-    oscBurst('square',886,off,last?0.45:0.18,0.50);
-    oscBurst('sawtooth',1320,off,last?0.45:0.18,0.48);
-   }
+   // 2 długie klaksony finałowe (koniec obwodu)
+   playHornBlast(0,0.68,1.02,0.95);
+   playHornBlast(0.82,1.05,1.04,0.98);
   }
  }catch(e){}
 }
 
-function speakRoundEN(txt,delayMs){
+// Głos WYŁĄCZNIE angielski — poprawka na bug Safari (cancel() + speak() w tym samym ticku)
+let speakTm=null;
+function speakEN(txt,delayMs){
  if(!roundVoiceEN||!txt||!('speechSynthesis' in window))return;
+ clearTimeout(speakTm);
  const run=()=>{
   try{
-   speechSynthesis.cancel();
-   const u=new SpeechSynthesisUtterance(txt);
-   u.lang='en-US';if(enVoice)u.voice=enVoice;
-   u.rate=1.0;u.pitch=1.0;u.volume=1;
-   speechSynthesis.speak(u);
+   const v=getEnVoice();
+   const vs=speechSynthesis.getVoices()||[];
+   // Jeśli system zwrócił listę głosów i nie ma ani jednego angielskiego, nie mów po polsku!
+   if(vs.length>0&&!v)return;
+   const fire=()=>{
+    const u=new SpeechSynthesisUtterance(txt);
+    u.lang=v?v.lang:'en-US';
+    if(v)u.voice=v;
+    u.rate=0.98;u.pitch=1.0;u.volume=1.0;
+    lastUtt=u;
+    speechSynthesis.speak(u);
+   };
+   if(speechSynthesis.speaking||speechSynthesis.pending){
+    speechSynthesis.cancel();
+    setTimeout(fire,75);
+   }else{
+    fire();
+   }
   }catch(e){}
  };
- if(delayMs)setTimeout(run,delayMs);else run();
+ if(delayMs)speakTm=setTimeout(run,delayMs);else run();
 }
 
 async function reqWakeLock(){
@@ -1458,7 +1789,7 @@ function buildCircuitPhases(key){
   const sk=key==='w12'?20:30,ms=key==='w12'?40:30,ru=key==='w12'?40:45,mr=key==='w12'?20:15;
   ph.push({name:'Przygotuj się',sub:'Złap skakankę · start za chwilę',sec:5,kind:'prep',r:1,tr:5});
   for(let r=1;r<=5;r++){
-   const rs=r===5?'Final round':'Round '+r;
+   const rs=r===5?'Final round':'Round '+(EN_WORDS[r]||r);
    ph.push({name:'Skakanka',sub:'Lekki rytm · test mowy',sec:sk,kind:'work',roundSay:rs,r,tr:5});
    ph.push({name:'Marsz',sub:'Spokojny oddech',sec:ms,kind:'rest',r,tr:5});
    ph.push({name:'Ruch bez udaru',sub:'Wysokie kolana / stepowanie / shadowboxing',sec:ru,kind:'work',r,tr:5});
@@ -1473,7 +1804,7 @@ function buildCircuitPhases(key){
   const tr=key==='w58_6'?6:5;
   ph.push({name:'Przygotuj się',sub:'Złap skakankę · start za chwilę',sec:5,kind:'prep',r:1,tr});
   for(let r=1;r<=tr;r++){
-   const rs=r===tr?'Final round':'Round '+r;
+   const rs=r===tr?'Final round':'Round '+(EN_WORDS[r]||r);
    ph.push({name:'Skakanka',sub:'Równe tempo · test mowy',sec:35,kind:'work',roundSay:rs,r,tr});
    ph.push({name:'Marsz',sub:'Przygotuj kettlebell do swingu',sec:25,kind:'rest',r,tr});
    ph.push({name:'Swing KB (6–8 powt.)',sub:'Krótki dynamiczny zryw · czysta technika',sec:15,kind:'work',r,tr});
@@ -1507,7 +1838,7 @@ function buildCircuitPhases(key){
 }
 
 const TM={
- mode:'rest',title:'Przerwa 90 s',
+ mode:'rest',title:'Przerwa 90 s',ctxExId:null,metaOverride:null,miniOverride:null,endSayEN:'',
  phases:[{name:'Przerwa 90 s',sub:'Swing KB · para B1–B2',sec:90,kind:'rest'}],
  idx:0,remainMs:90000,endAt:0,running:false,iv:null,lastSec:null
 };
@@ -1522,18 +1853,35 @@ function totalRemainMs(){
  for(let i=TM.idx+1;i<TM.phases.length;i++)sum+=TM.phases[i].sec*1000;
  return sum;
 }
-function loadRest(sec,lbl,sub,autoStart){
+function loadRest(sec,lbl,sub,autoStart,ctx){
  stopTimer(true);
  TM.mode='rest';TM.title=lbl||('Przerwa '+sec+' s');
+ TM.ctxExId=ctx&&ctx.exId?ctx.exId:null;
+ TM.metaOverride=ctx&&ctx.meta?ctx.meta:null;
+ TM.miniOverride=ctx&&ctx.mini?ctx.mini:null;
+ TM.endSayEN=ctx&&ctx.endSayEN?ctx.endSayEN:'';
  TM.phases=[{name:TM.title,sub:sub||'Przerwa między seriami',sec,kind:'rest'}];
  TM.idx=0;TM.remainMs=sec*1000;TM.lastSec=sec;
  renderTimer();
  if(autoStart)startTimer();
 }
+function startExerciseRest(exId,exName,sec,doneSets,totalSets){
+ const shortNm=exName.split(' (')[0];
+ const hasRound=doneSets>0&&doneSets<totalSets;
+ const nextSet=doneSets+1;
+ const isFinal=nextSet===totalSets;
+ const endSayEN=hasRound?(isFinal?'Final set':'Set '+(EN_WORDS[nextSet]||nextSet)):'';
+ const lbl=hasRound?(isFinal?'Przerwa przed ostatnią serią ('+nextSet+'/'+totalSets+')':'Przerwa przed serią '+nextSet+' / '+totalSets):('Przerwa '+(sec>=120?(sec/60)+' min':sec+' s'));
+ const sub=hasRound?(shortNm+' · Po serii '+doneSets+' z '+totalSets):shortNm;
+ const meta=hasRound?(shortNm+' · PO SERII '+doneSets+'/'+totalSets+' → SERIA '+nextSet+'/'+totalSets):null;
+ const mini=hasRound?(shortNm+' · S'+doneSets+'/'+totalSets+' → S'+nextSet):shortNm;
+ loadRest(sec,lbl,sub,true,{exId,meta,mini,endSayEN});
+}
 function loadCircuit(key,autoStart){
  const cfgC=buildCircuitPhases(key);if(!cfgC)return;
  stopTimer(true);
  TM.mode=cfgC.mode;TM.title=cfgC.title;
+ TM.ctxExId=null;TM.metaOverride=null;TM.miniOverride=null;TM.endSayEN='';
  TM.phases=cfgC.phases;TM.idx=0;TM.remainMs=TM.phases[0].sec*1000;TM.lastSec=TM.phases[0].sec;
  renderTimer();
  if(autoStart)startTimer();
@@ -1546,7 +1894,7 @@ function announcePhase(ph){
  if(ph.kind==='work')playSound('work');
  else if(ph.kind==='rest'&&TM.mode!=='rest')playSound('rest');
  else if(ph.kind==='prep')playSound('tick');
- if(ph.roundSay)speakRoundEN(ph.roundSay,360);
+ if(ph.roundSay)speakEN(ph.roundSay,950);
 }
 function startTimer(){
  ensureAudio();
@@ -1577,7 +1925,8 @@ function stopTimer(silent){
  TM.running=false;
  clearInterval(TM.iv);TM.iv=null;
  relWakeLock();
- if(!silent&&'speechSynthesis' in window)try{speechSynthesis.cancel()}catch(e){}
+ clearTimeout(speakTm);
+ if(!silent&&'speechSynthesis' in window&&(speechSynthesis.speaking||speechSynthesis.pending))try{speechSynthesis.cancel()}catch(e){}
  TM.idx=0;TM.remainMs=TM.phases[0].sec*1000;TM.lastSec=TM.phases[0].sec;
  renderTimer();
 }
@@ -1592,7 +1941,15 @@ function nextPhase(manual){
   return;
  }
  TM.running=false;clearInterval(TM.iv);TM.iv=null;TM.remainMs=0;relWakeLock();
- playSound('finish');
+ // Koniec przerwy = 1 długi klakson + głos EN ("Set two" / "Final set"); Koniec obwodu = 2 długie klaksony
+ if(TM.mode==='rest'){
+  playSound('work');
+  if(TM.endSayEN)speakEN(TM.endSayEN,950);
+ }else if(TM.mode==='breath'){
+  playSound('breath_in');
+ }else{
+  playSound('finish');
+ }
  renderTimer();
 }
 function tickTimer(){
@@ -1612,15 +1969,15 @@ function renderTimer(){
  const whole=Math.ceil(TM.remainMs/1000);
  const isWarn=TM.running&&TM.mode!=='breath'&&whole<=3&&whole>=1;
  st.className='tm-stage'+(isWarn?' st-warn':TM.running||TM.remainMs<ph.sec*1000?(' st-'+(ph.kind||'rest')):'');
- const meta=TM.phases.length>1?(TM.title+' · '+(TM.mode==='breath'?'CYKL ':'RUNDA ')+(ph.r||1)+' / '+(ph.tr||1)):(TM.running?'ODLICZANIE PRZERWY':TM.remainMs===0?'KONIEC PRZERWY':'PRZERWA SIŁOWA');
+ const meta=TM.metaOverride||(TM.phases.length>1?(TM.title+' · '+(TM.mode==='breath'?'CYKL ':'RUNDA ')+(ph.r||1)+' / '+(ph.tr||1)):(TM.running?'ODLICZANIE PRZERWY':TM.remainMs===0?'KONIEC PRZERWY':'PRZERWA SIŁOWA'));
  $('#tm-meta').textContent=meta.toUpperCase();
  $('#tm-clock').textContent=fmtMMSS(TM.remainMs);
- $('#tm-phase').textContent=TM.remainMs===0&&TM.idx===TM.phases.length-1?'Gotowe!':ph.name;
+ $('#tm-phase').textContent=TM.remainMs===0&&TM.idx===TM.phases.length-1?(TM.endSayEN?'Czas na kolejną serię!':'Gotowe!'):ph.name;
  $('#tm-sub').textContent=ph.sub||'';
  const pct=ph.sec?Math.min(100,Math.max(0,(1-TM.remainMs/(ph.sec*1000))*100)):100;
  $('#tm-bar').style.width=pct+'%';
  const nxt=TM.phases[TM.idx+1];
- $('#tm-next').textContent=nxt?('Za chwilę: '+nxt.name+' ('+nxt.sec+' s) · Łącznie pozostało: '+fmtMMSS(totalRemainMs())):(TM.phases.length>1?'Ostatnia faza · Łącznie pozostało: '+fmtMMSS(totalRemainMs()):'3–2–1 tik + głośny potrójny buzzer na koniec przerwy');
+ $('#tm-next').textContent=nxt?('Za chwilę: '+nxt.name+' ('+nxt.sec+' s) · Łącznie pozostało: '+fmtMMSS(totalRemainMs())):(TM.phases.length>1?'Ostatnia faza · Łącznie pozostało: '+fmtMMSS(totalRemainMs()):(TM.endSayEN?'Koniec przerwy: długi klakson + „'+TM.endSayEN+'”':'Koniec przerwy: 3–2–1 + długi klakson puszkowy'));
  $('#tm-go').textContent=TM.running?'⏸ Pauza':(TM.remainMs<ph.sec*1000&&TM.remainMs>0?'▶ Wznów':'▶ Start');
  $('#tm-skip').style.display=TM.phases.length>1?'inline-flex':'none';
  $('#tm-minus').style.display=TM.mode==='rest'?'inline-flex':'none';
@@ -1638,7 +1995,7 @@ function updateMiniBar(){
  document.body.classList.toggle('has-mini',showMini);
  if(showMini){
   $('#mini-tm-time').textContent=fmtMMSS(TM.remainMs);
-  $('#mini-tm-lbl').textContent=ph.name+(TM.phases.length>1?' · R'+(ph.r||1)+'/'+(ph.tr||1):'');
+  $('#mini-tm-lbl').textContent=TM.miniOverride||(ph.name+(TM.phases.length>1?' · R'+(ph.r||1)+'/'+(ph.tr||1):''));
   $('#mini-tm-toggle').textContent=TM.running?'Pauza':'Wznów';
  }
 }
@@ -1660,28 +2017,36 @@ $('#tm-plus').addEventListener('click',()=>{
  else{TM.remainMs+=d;TM.phases[0].sec=Math.round(TM.remainMs/1000)}
  renderTimer();
 });
-const SOUND_MODES=[['buzzer','🔊 Buzzer (głośny)'],['gong','🔔 Gong bokserski'],['mute','🔇 Wyciszony']];
-$('#tm-sound').addEventListener('click',e=>{
- const i=(SOUND_MODES.findIndex(x=>x[0]===soundMode)+1)%SOUND_MODES.length;
- soundMode=SOUND_MODES[i][0];
- e.currentTarget.textContent=SOUND_MODES[i][1];
- e.currentTarget.classList.toggle('on',soundMode!=='mute');
- e.currentTarget.setAttribute('aria-pressed',soundMode!=='mute'?'true':'false');
- if(soundMode!=='mute')playSound('work');
+$('#tm-horn').addEventListener('click',e=>{
+ hornOn=!hornOn;
+ e.currentTarget.textContent=hornOn?'📣 Klakson + 3–2–1':'🔇 Wyciszony';
+ e.currentTarget.classList.toggle('on',hornOn);
+ e.currentTarget.setAttribute('aria-pressed',hornOn?'true':'false');
+ if(hornOn)playSound('work');
 });
 $('#tm-round-en').addEventListener('click',e=>{
  roundVoiceEN=!roundVoiceEN;
  e.currentTarget.classList.toggle('on',roundVoiceEN);
  e.currentTarget.setAttribute('aria-pressed',roundVoiceEN?'true':'false');
 });
-$('#tm-test-buzz').addEventListener('click',()=>{
+$('#tm-test-horn').addEventListener('click',()=>{
  ensureAudio();
- playSound('work');
- setTimeout(()=>playSound('rest'),700);
+ playSound('work',true);
+ setTimeout(()=>playSound('rest',true),1250);
 });
+$('#tm-vol').addEventListener('input',e=>{
+ hornVol=Number(e.target.value)||85;
+ applyVol();
+ try{localStorage.setItem(VOL_K,String(hornVol))}catch(err){}
+});
+$('#tm-vol').addEventListener('change',()=>{
+ ensureAudio();
+ playSound('preview',true);
+});
+applyVol();
 $('#tm-test-en').addEventListener('click',()=>{
  const prev=roundVoiceEN;roundVoiceEN=true;
- speakRoundEN('Round two',0);
+ speakEN('Round two',0);
  roundVoiceEN=prev;
 });
 for(const b of $$('[data-rest]'))b.addEventListener('click',()=>loadRest(Number(b.dataset.rest),b.dataset.lbl,b.dataset.sub,true));
@@ -1691,7 +2056,7 @@ $('#mini-tm-toggle').addEventListener('click',()=>TM.running?pauseTimer():startT
 $('#mini-tm-stop').addEventListener('click',()=>stopTimer(false));
 
 // --- Eventy główne ---
-$('#btn-top-sync').addEventListener('click',()=>setTab('sync'));
+$('#btn-top-sync').addEventListener('click',()=>setTab(activeTab==='sync'?'plan':'sync'));
 $('#btn-top-today').addEventListener('click',async()=>{
  const td=todayYMD();
  const hit=dateToId[td];
@@ -1727,6 +2092,18 @@ $('#grid').addEventListener('click',e=>{
  goToSession(b.dataset.id,true);
 });
 
+$('#det').addEventListener('change',e=>{
+ const sel=e.target.closest('select[data-has-custom]');
+ if(sel){
+  const cust=$('#'+sel.id+'-custom');
+  if(cust){
+   const show=sel.value==='__other__';
+   cust.style.display=show?'block':'none';
+   if(show)cust.focus();
+  }
+ }
+ dirty=true;syncQChips();putDraft();
+});
 $('#det').addEventListener('input',()=>{dirty=true;syncQChips();putDraft()});
 $('#det').addEventListener('click',e=>{
  const go=e.target.closest('[data-go]');if(go){goToSession(go.dataset.go,true);return}
@@ -1735,25 +2112,57 @@ $('#det').addEventListener('click',e=>{
  if(e.target.id==='clear-sess'){clearSession();return}
  if(e.target.id==='btn-ics-one'){downloadText('Trening_'+cur+'.ics',buildICS([cur]),'text/calendar;charset=utf-8');return}
 
+ // Skok do konkretnego ćwiczenia w Atlasie
+ const al=e.target.closest('[data-atlas-key]');
+ if(al){openInAtlas(al.dataset.atlasKey);return}
+
+ // Kopiuj obciążenie / gumę z poprzedniej sesji
  const cp=e.target.closest('[data-copy-ex]');
  if(cp){
-  const inp=$('#f-'+cp.dataset.copyEx+'-kg');
-  if(inp){inp.value=cp.dataset.copyKg;dirty=true;putDraft();showToast('Wpisano ciężar: '+cp.dataset.copyKg)}
+  const el=$('#f-'+cp.dataset.copyEx+'-kg');
+  if(el){
+   if(el.tagName==='SELECT')setSelectOrCustom(el,cp.dataset.copyKg);
+   else el.value=cp.dataset.copyKg;
+   dirty=true;putDraft();showToast('Ustawiono: '+cp.dataset.copyKg);
+  }
   return;
  }
+
+ // Kliknięcie kółka serii S1..Sn → odhaczenie + rozpoznanie rundy + auto-start timera przerwy!
  const sb=e.target.closest('.set-b');
  if(sb){
   const on=!sb.classList.contains('on');
   sb.classList.toggle('on',on);sb.setAttribute('aria-pressed',on?'true':'false');
-  dirty=true;putDraft();return;
- }
- const rb=e.target.closest('[data-start-rest]');
- if(rb){
-  const sec=Number(rb.dataset.startRest)||90;
-  loadRest(sec,'Przerwa '+(sec>=120?(sec/60)+' min':sec+' s'),rb.dataset.restLbl,true);
-  showToast('Start przerwy: '+(sec>=120?(sec/60)+' min':sec+' s')+' (pasek na dole)');
+  const exId=sb.dataset.setEx,tot=Number(sb.dataset.setTot)||3,sec=Number(sb.dataset.setRest)||90,nm=sb.dataset.setNm||'Ćwiczenie';
+  updateExerciseCardState(exId);
+  dirty=true;putDraft();
+  if(on){
+   const card=document.querySelector('[data-ex-card="'+exId+'"]');
+   const doneCnt=card?card.querySelectorAll('.set-b.on').length:1;
+   if(doneCnt<tot){
+    startExerciseRest(exId,nm,sec,doneCnt,tot);
+   }else{
+    if(TM.running&&TM.ctxExId===exId)stopTimer(false);
+    const rlbl=sec>=120?(sec/60)+' min':sec+' s';
+    showToast('✓ '+nm.split(' (')[0]+' ('+tot+'/'+tot+') ukończone!',{
+     label:'Przerwa '+rlbl+' przed kolejnym',
+     fn:()=>loadRest(sec,'Przerwa przed kolejnym ćwiczeniem','Po: '+nm.split(' (')[0],true)
+    });
+   }
+  }
   return;
  }
+
+ // Ręczny przycisk przerwy przy ćwiczeniu (również rozpoznaje bieżącą serię!)
+ const rb=e.target.closest('[data-start-rest]');
+ if(rb){
+  const exId=rb.dataset.restEx,tot=Number(rb.dataset.restTot)||3,sec=Number(rb.dataset.startRest)||90,nm=rb.dataset.restLbl||'Ćwiczenie';
+  const card=document.querySelector('[data-ex-card="'+exId+'"]');
+  const doneCnt=card?card.querySelectorAll('.set-b.on').length:0;
+  startExerciseRest(exId,nm,sec,doneCnt,tot);
+  return;
+ }
+
  const lc=e.target.closest('[data-launch-circ]');
  if(lc){
   loadCircuit(lc.dataset.launchCirc,false);
@@ -1843,7 +2252,7 @@ $('#gh-connect').addEventListener('click',async()=>{
 $('#gh-pull').addEventListener('click',async()=>{if(await ghPull(false))await ghPush(true)});
 $('#gh-disconnect').addEventListener('click',()=>{
  saveGh({token:'',id:''});$('#gh-token').value='';$('#gh-id').value='';
- ghAuthErr=false;setSyncVisual('','Lokalnie');
+ ghAuthErr=false;setSyncVisual('','Sync');
  $('#gh-st').textContent='Rozłączono sync Gist (lokalne dane zostały zachowane).';
 });
 
@@ -1860,7 +2269,7 @@ if(h0){cur=h0;picked=true}
 else if(dateToId[td0]){cur=dateToId[td0]}
 else{const nx=IDS.find(i=>!isDone(logs[i]));if(nx)cur=nx}
 try{const m0=localStorage.getItem(MDTK);if(m0)$('#mdt').value=m0}catch(e){}
-drawGrid();renderDetail();renderTimer();
+drawGrid();renderDetail();renderAtlas();renderTimer();
 
 (async()=>{
  try{db=await (window.claude&&window.claude.use?window.claude.use('db'):null)}catch(e){db=null}
@@ -1876,7 +2285,7 @@ drawGrid();renderDetail();renderTimer();
  }
  const g=loadGh();
  if(g.token&&g.id){setSyncVisual('off','Sync…');const ok=await ghPull(true);if(ok)await ghPush(true)}
- else setSyncVisual('','Lokalnie');
+ else setSyncVisual('','Sync');
 })();
 addEventListener('online',()=>{const g=loadGh();if(g.token&&g.id)ghPush(true)});
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){
