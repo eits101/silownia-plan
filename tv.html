@@ -105,53 +105,36 @@ html,body{
 .tv.st-done .phase-pill{background:rgba(16,185,129,0.2);color:#6ee7b7;border-color:rgba(52,211,153,0.4)}
 .pdot{width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 8px currentColor}
 
-/* MODE A: PURE EXERCISE VIEW (NO CLOCK — scaled up & dead-center symmetric!) */
-.ex-view{display:flex;flex-direction:column;align-items:center;gap:2.6vh;width:100%}
-.ex-hero-block{
- display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;
- column-gap:clamp(18px,2.4vw,36px);width:100%;
-}
-.ex-hero-block .ex-tag{
- justify-self:end;align-self:center;transform:translateY(0.48em);
- font-size:clamp(16px,1.8vw,26px);font-weight:700;letter-spacing:0.06em;text-transform:uppercase;
- padding:10px 20px;border-radius:14px;
- background:rgba(255,255,255,0.12);color:#fff;flex-shrink:0;
-}
-.ex-hero-stack{display:flex;flex-direction:column;align-items:center;text-align:center;gap:1.1vh}
+/* MODE A: PURE EXERCISE VIEW (NO CLOCK — 100% pure Apple vertical symmetry!) */
+.ex-view{display:flex;flex-direction:column;align-items:center;text-align:center;gap:1.1vh;width:100%}
 .ex-hero{
- font-size:clamp(44px,6.4vw,104px);font-weight:700;letter-spacing:-0.036em;line-height:0.90;
- color:#ffffff;max-width:72vw;text-wrap:balance;
+ font-size:clamp(46px,6.8vw,108px);font-weight:700;letter-spacing:-0.036em;line-height:0.96;
+ color:#ffffff;max-width:84vw;text-wrap:balance;
 }
 .ex-sub-title{
- font-size:clamp(22px,2.6vw,38px);font-weight:500;letter-spacing:-0.015em;
- color:rgba(255,255,255,0.56);line-height:1.12;
+ font-size:clamp(22px,2.5vw,36px);font-weight:500;letter-spacing:-0.015em;
+ color:rgba(255,255,255,0.54);line-height:1.15;
 }
 .ex-dose-big{
- margin-top:0.25vh;
- font-size:clamp(23px,2.65vw,39px);font-weight:600;letter-spacing:-0.015em;
- color:rgba(255,255,255,0.86);line-height:1.1;
- display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;
+ margin-top:0.8vh;
+ font-size:clamp(23px,2.6vw,38px);font-weight:600;letter-spacing:-0.015em;
+ color:rgba(255,255,255,0.88);line-height:1.15;
 }
-.ex-dose-big b{color:#93c5fd;font-weight:650}
+.ex-load{
+ font-size:clamp(16px,1.65vw,24px);font-weight:500;
+ color:rgba(147,197,253,0.88);line-height:1.25;
+}
+.ex-load.hint-load{color:rgba(255,255,255,0.46)}
+.ex-load b{color:#bfdbfe;font-weight:650}
 
 /* MODE B: TIMED / ACTIVE REST VIEW (Monumental Apple StandBy Clock) */
-.clock-view{display:flex;flex-direction:column;align-items:center;width:100%}
-.ex-head-block{
- display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;
- column-gap:clamp(14px,1.8vw,26px);width:100%;
-}
-.ex-head-block .ex-tag{
- justify-self:end;
- font-size:clamp(13px,1.35vw,20px);font-weight:700;letter-spacing:0.06em;text-transform:uppercase;
- padding:7px 14px;border-radius:10px;background:rgba(255,255,255,0.12);color:#fff;flex-shrink:0;
-}
-.ex-head-stack{display:flex;flex-direction:column;align-items:center;text-align:center;gap:3px}
+.clock-view{display:flex;flex-direction:column;align-items:center;text-align:center;width:100%}
 .ex-head{
  font-size:clamp(26px,3.2vw,48px);font-weight:650;letter-spacing:-0.025em;line-height:1.06;
- color:rgba(255,255,255,0.95);
+ color:rgba(255,255,255,0.95);max-width:84vw;text-wrap:balance;
 }
 .clk-sub-title{
- font-size:clamp(15px,1.5vw,22px);font-weight:500;
+ margin-top:4px;font-size:clamp(15px,1.5vw,22px);font-weight:500;
  color:rgba(255,255,255,0.52);line-height:1.2;
 }
 .clock{
@@ -408,8 +391,6 @@ html,body{
 
 @media(max-width:860px){
  .edge-lbl{display:none}
- .ex-hero-block,.ex-head-block{grid-template-columns:1fr;justify-items:center;text-align:center;row-gap:10px}
- .ex-hero-block .ex-tag,.ex-head-block .ex-tag{justify-self:center;transform:none}
  .mgrid.days{grid-template-columns:repeat(3,minmax(0,1fr))}
  .mgrid.presets{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
@@ -436,30 +417,19 @@ html,body{
  <main class="center" id="center-stage">
   <div class="phase-pill" id="phase-pill"><span class="pdot"></span><span id="phase-pill-txt">SERIA 1 Z 3</span></div>
 
-  <!-- A: Czysty widok ćwiczenia (BEZ zegara dla siły/mocy, gdy przerwa nie biegnie!) -->
+  <!-- A: Czysty widok ćwiczenia (BEZ zegara, 100% czysta symetria pionowa!) -->
   <div class="ex-view" id="ex-view" style="display:none">
-   <div class="ex-hero-block">
-    <span class="ex-tag" id="exv-tag">A1</span>
-    <div class="ex-hero-stack">
-     <div class="ex-hero" id="exv-title">RDL ze sztangą</div>
-     <div class="ex-sub-title" id="exv-sub" style="display:none"></div>
-     <div class="ex-dose-big" id="exv-dose"></div>
-    </div>
-    <span aria-hidden="true"></span>
-   </div>
+   <div class="ex-hero" id="exv-title">RDL ze sztangą</div>
+   <div class="ex-sub-title" id="exv-sub" style="display:none"></div>
+   <div class="ex-dose-big" id="exv-dose"></div>
+   <div class="ex-load" id="exv-load" style="display:none"></div>
    <div class="cue-pill" id="exv-cue"></div>
   </div>
 
   <!-- B: Widok zegarowy (TYLKO podczas przerwy, Suitcase carry, Obwodu, Oddechu i Szybkich timerów) -->
   <div class="clock-view" id="clock-view" style="display:none">
-   <div class="ex-head-block">
-    <span class="ex-tag" id="clk-tag">A1</span>
-    <div class="ex-head-stack">
-     <div class="ex-head" id="clk-title">RDL ze sztangą</div>
-     <div class="clk-sub-title" id="clk-sub" style="display:none"></div>
-    </div>
-    <span aria-hidden="true"></span>
-   </div>
+   <div class="ex-head" id="clk-title">RDL ze sztangą</div>
+   <div class="clk-sub-title" id="clk-sub" style="display:none"></div>
    <div class="clock num" id="clock">02:00</div>
    <div class="bar-bg"><div class="bar" id="bar"></div></div>
    <div class="sub-row" id="sub-row"></div>
@@ -644,6 +614,42 @@ const CUE={
  ssq:'Opuść tylne kolano pionowo w dół w 2 s i wciśnij całą przednią stopę w podłogę.',
  ssq2:'Opuść tylne kolano pionowo w dół, trzymając gryf symetrycznie przy klatce.'
 };
+
+const START_LOAD={
+ dsw:()=>'Kettlebell 12 kg',
+ sw:()=>'Kettlebell 12 → 16 kg',
+ rdl:w=>w===1?'Start T1: 20–30 kg (pusty gryf / +5 kg)':'Gryf ODIN 20 kg + bumpery',
+ dl:()=>'Gryf ODIN + bumpery 10 kg (od 40 kg)',
+ pu:()=>'Mata 30 mm (lub podwyższenie / TRX)',
+ pud:()=>'2 bumpery 10 kg pod dłonie (lub stopy wyżej)',
+ pl:()=>'Drążek ścienny + guma Power Band 4FIZJO',
+ sc:()=>'Kettlebell 16 kg (lub 12 kg) · od słabszej',
+ gs:()=>'Kettlebell 16 kg',
+ lmsq:()=>'Gryf w narożniku · skoki co 5 kg',
+ lmp1:()=>'Gryf w narożniku · pusty gryf / +5 kg',
+ lmp2:()=>'Gryf w narożniku · skoki co 5 kg',
+ trx:()=>'Pasy TRX · stała linia stóp na taśmie',
+ lmrw:()=>'Gryf w narożniku · skoki co 5 kg',
+ ssq:w=>w===1?'Start T1: masa ciała (BW) → KB 12 / 16 kg':'Masa ciała → KB 12 / 16 kg',
+ ssq2:()=>'Gryf w narożniku (+5…+25 kg) lub KB 16 kg'
+};
+function loadInfoFor(curId,ex){
+ if(!ex)return null;
+ // 1. Najpierw sprawdź, czy dzisiejsza sesja ma już wpis w Gist/localStorage
+ const curL=logs[curId];
+ if(isDone(curL)&&curL.ex&&curL.ex[ex.id]){
+  const txt=fmtExEntry(curL.ex[ex.id],!!ex.u);
+  if(txt)return{hist:true,html:'Dziś: <b>'+esc(txt)+'</b>'};
+ }
+ // 2. Jeśli nie, pobierz wynik z ostatniej zapisanej sesji
+ const prev=findPrev(curId,ex);
+ if(prev)return{hist:true,html:'Ostatnio (T'+prev.w+'·'+prev.ab+'): <b>'+esc(prev.txt)+'</b>'};
+ // 3. Brak historii (np. 1. trening) -> sugerowany sprzęt / ciężar startowy
+ const w=Number(curId.slice(1).split('-')[0])||1;
+ const fn=START_LOAD[ex.k];
+ if(fn)return{hist:false,html:esc(fn(w))};
+ return null;
+}
 
 const POW={
  1:{
@@ -1219,18 +1225,16 @@ function renderMain(){
  // 2. Czysty widok ćwiczenia siłowego/mocy (BEZ zegara!)
  if(!showClock&&st){
   tv.className='tv'+(exFinished?' st-done':'');
-  $('#phase-pill-txt').textContent=exFinished?('UKOŃCZONO · '+doneSets+' / '+st.sets+' SERII ✓'):('SERIA '+(doneSets+1)+' Z '+st.sets+' · '+(st.tag==='MOC'?'MOC NA ŚWIEŻO':'SIŁA'));
+  const catLbl=st.tag==='MOC'?'MOC NA ŚWIEŻO':st.tag;
+  $('#phase-pill-txt').textContent=exFinished?(catLbl+' · UKOŃCZONO ✓'):(catLbl+' · SERIA '+(doneSets+1)+' Z '+st.sets);
   const tt=splitTitle(st.name);
-  $('#exv-tag').textContent=st.tag;
   $('#exv-title').textContent=tt.main;
   const subEl=$('#exv-sub');
   if(tt.sub){subEl.style.display='block';subEl.textContent=tt.sub}else{subEl.style.display='none'}
-  const parts=['<span>'+esc(st.dose)+'</span>'];
-  if(st.ex){
-   const prev=findPrev(cur,st.ex);
-   if(prev)parts.push('<span class="sub-sep">·</span><span>Ostatnio (T'+prev.w+'·'+prev.ab+'): <b>'+esc(prev.txt)+'</b></span>');
-  }
-  $('#exv-dose').innerHTML=parts.join('');
+  $('#exv-dose').textContent=st.dose;
+  const ld=loadInfoFor(cur,st.ex),ldEl=$('#exv-load');
+  if(ld){ldEl.style.display='block';ldEl.className='ex-load'+(ld.hist?'':' hint-load');ldEl.innerHTML=ld.html}
+  else{ldEl.style.display='none'}
   const cue=$('#exv-cue');
   if(st.cue){cue.style.display='block';cue.textContent=st.cue}else{cue.style.display='none'}
   return;
@@ -1245,22 +1249,23 @@ function renderMain(){
  else if(TM.running||(TM.remainMs<ph.sec*1000&&TM.remainMs>0))cls+=' st-'+(ph.kind||'rest');
  tv.className=cls;
 
- // Kafelek fazy na Main View
+ // Kafelek fazy na Main View (z wbudowanym tagiem A1/A2/B1/B2/MOC — zero dublowania!)
  let pillTxt='';
  if(standalone){
   if(TM.phases.length>1){
    const u=TM.mode==='breath'?'CYKL ':'RUNDA ';
-   pillTxt=(TM.running?(ph.kind==='work'?'PRACA':ph.kind==='prep'?'PRZYGOTUJ SIĘ':TM.mode==='breath'?'ODDECH':'PRZERWA'):'GOTOWY')+' · '+u+(ph.r||1)+' / '+(ph.tr||1);
+   pillTxt=(TM.running?(ph.kind==='work'?'PRACA':ph.kind==='prep'?'PRZYGOTUJ SIĘ':TM.mode==='breath'?'ODDECH':'PRZERWA'):'TIMER')+' · '+u+(ph.r||1)+' / '+(ph.tr||1);
   }else{
    pillTxt=TM.running?'PRZERWA · ODLICZANIE':TM.remainMs===0?'KONIEC PRZERWY':'PRZERWA';
   }
  }else if(st){
+  const tPfx=st.tag==='MOC'?'MOC':st.tag;
   if(st.type==='ex'){
-   pillTxt=isWarn?'3–2–1 · PRZYGOTUJ SIĘ':(TM.running?'PRZERWA · PRZED S'+(doneSets+1)+' / '+st.sets:'PAUZA · PRZED S'+(doneSets+1)+' / '+st.sets);
+   pillTxt=isWarn?(tPfx+' · 3–2–1 · PRZYGOTUJ SIĘ'):(TM.running?(tPfx+' · PRZERWA PRZED S'+(doneSets+1)+' / '+st.sets):(tPfx+' · PAUZA PRZED S'+(doneSets+1)+' / '+st.sets));
   }else if(st.type==='carry'){
-   if(exFinished)pillTxt='UKOŃCZONO · '+doneSets+' / '+st.sets+' SERII ✓';
-   else if(TM.running)pillTxt=(isWarn?'3–2–1':ph.isBreak?'PRZERWA · PRZED S'+(ph.r||1)+'/'+st.sets:ph.kind==='work'?'MARSZ Z KB · S'+(ph.r||1)+'/'+st.sets:ph.kind==='prep'?'PRZYGOTUJ SIĘ':'ZMIANA RĘKI · S'+(ph.r||1)+'/'+st.sets);
-   else pillTxt='AUTO CARRY L/P · S'+(doneSets+1)+' / '+st.sets;
+   if(exFinished)pillTxt=tPfx+' · UKOŃCZONO ✓';
+   else if(TM.running)pillTxt=tPfx+' · '+(isWarn?'3–2–1':ph.isBreak?'PRZERWA PRZED S'+(ph.r||1)+'/'+st.sets:ph.kind==='work'?'MARSZ Z KB · S'+(ph.r||1)+'/'+st.sets:ph.kind==='prep'?'PRZYGOTUJ SIĘ':'ZMIANA RĘKI · S'+(ph.r||1)+'/'+st.sets);
+   else pillTxt=tPfx+' · AUTO CARRY L/P · S'+(doneSets+1)+' / '+st.sets;
   }else if(st.type==='circuit'){
    pillTxt=TM.running?((isWarn?'3–2–1':ph.kind==='work'?'PRACA':ph.kind==='prep'?'START':'MARSZ')+' · RUNDA '+(ph.r||1)+' / '+(ph.tr||5)):'OBWÓD STREFA 1 · 15 MIN';
   }else{
@@ -1271,7 +1276,6 @@ function renderMain(){
 
  const rawClk=standalone?(TM.phases.length>1?ph.name:TM.title):((TM.phases.length>1&&(TM.running||TM.idx>0))?ph.name:st.name);
  const ct=splitTitle(rawClk);
- $('#clk-tag').textContent=standalone?'TIMER':st.tag;
  $('#clk-title').textContent=ct.main;
  const cSub=$('#clk-sub');
  if(ct.sub){cSub.style.display='block';cSub.textContent=ct.sub}else{cSub.style.display='none'}
@@ -1281,12 +1285,17 @@ function renderMain(){
 
  const nxtPh=TM.phases[TM.idx+1];
  const subParts=[];
- if(TM.phases.length>1&&nxtPh){
+ if(!standalone&&st&&st.type==='carry'&&!TM.running&&TM.idx===0){
+  if(st.dose)subParts.push('<b>'+esc(st.dose)+'</b>');
+  const ld=loadInfoFor(cur,st.ex);
+  if(ld)subParts.push(ld.html);
+ }else if(TM.phases.length>1&&nxtPh){
   subParts.push('<b>Za chwilę:</b> '+esc(nxtPh.name)+' ('+nxtPh.sec+' s)');
   subParts.push('Pozostało: <b>'+fmtMMSS(totalRemainMs())+'</b>');
  }else if(!standalone&&st){
   if(st.dose)subParts.push('<b>'+esc(st.dose)+'</b>');
-  if(st.ex){const prev=findPrev(cur,st.ex);if(prev)subParts.push('Ostatnio: <b>'+esc(prev.txt)+'</b>')}
+  const ld=loadInfoFor(cur,st.ex);
+  if(ld)subParts.push(ld.html);
  }else if(ph.sub){
   subParts.push(esc(ph.sub));
  }
