@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#1c46c9">
+<meta name="theme-color" content="#163594">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Plan 8 tyg.">
@@ -12,114 +12,255 @@
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
 <title>Plan treningowy 8 tygodni</title>
-<meta name="claude:search" content="Ośmiotygodniowy plan treningu siłowego i kondycyjnego w domowej siłowni w układzie A/B (ABA/BAB): siła bazowa bez klatki (RDL, martwy ciąg z podłogi, goblet i landmine squat, landmine press i row, pompki, podciąganie, split squat, suitcase carry), moc na świeżo (snap-down, skok w dal, dead-stop i pełny swing KB) oraz 2×/tydz. obwód tlenowy ze skakanką i KB. Kryteria przejścia zamiast kalendarza, dziennik z L/P, zadaniem porównywalnym L-S i kontrolą łydek/Achillesa.">
+<meta name="claude:search" content="Ośmiotygodniowy plan treningu siłowego i kondycyjnego w domowej siłowni w układzie A/B (ABA/BAB): siła bazowa bez klatki (RDL, martwy ciąg z podłogi, goblet i landmine squat, landmine press i row, pompki, podciąganie, split squat, suitcase carry), moc na świeżo (snap-down, skok w dal, dead-stop i pełny swing KB) oraz 2×/tydz. obwód tlenowy ze skakanką i KB. Kryteria przejścia zamiast kalendarza, dziennik z L/P, zadaniem porównywalnym L-S, głosowym timerem PL i synchronizacją GitHub Gist.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;
---bg:light-dark(#ffffff,#111214);--ink:light-dark(#141414,#f1f1f1);--mut:light-dark(#585d65,#a7acb3);
---line:light-dark(#e2e4e8,#2b2e33);--field:light-dark(#ffffff,#1a1c1f);
---blue:light-dark(#1c46c9,#173a9e);--blueInk:#ffffff;--acc:light-dark(#1c46c9,#7fa4ff);
---red:#e0322b;--yel:#f0b400;--grn:#2f9e44;--zone:light-dark(#f4f5f7,#17191c)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{
+ color-scheme:dark;
+ --bg:#0f1115;--card:#171a21;--zone:#14171d;--field:#11141a;
+ --ink:#f2f4f8;--mut:#9aa2b1;--line:#272c37;
+ --blue:#163594;--blue2:#0e256b;--blueInk:#ffffff;
+ --acc:#7fa4ff;--accInk:#09142e;
+ --red:#e5484d;--yel:#f0b400;--grn:#2fb350;
+}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:16px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0}
-h1{font-size:clamp(34px,6vw,52px)}h2{font-size:clamp(28px,4.4vw,40px);margin-bottom:12px}h3{font-size:22px;margin:22px 0 8px}
+html{scroll-padding-top:16px;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.08;margin:0}
+h1{font-size:clamp(22px,3.2vw,30px)}
+h2{font-size:clamp(26px,4.5vw,36px);margin-bottom:10px}
+h3{font-size:21px;margin:20px 0 8px}
 p{margin:0 0 10px;max-width:74ch}
-.band{padding-block:clamp(26px,4vw,56px);padding-inline:max(5vw,16px)}
-.in{max-width:1240px;margin:0 auto}
-.top{background:var(--blue);color:var(--blueInk);padding-top:calc(clamp(26px,4vw,56px) + env(safe-area-inset-top))}
-.top p{color:#dfe6ff}
-.nav{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 18px}
-.nav a{color:#fff;text-decoration:none;border:1px solid #ffffff66;border-radius:22px;padding:8px 14px;font-weight:600}
-.sched{background:#ffffff14;border:1px solid #ffffff2e;border-radius:14px;padding:14px 16px;margin:0 0 20px;max-width:860px}
-.sched-row{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:flex-end}
-.sched label{color:#dfe6ff;font-size:12px;margin-bottom:5px}
-.sched input{background:#ffffff1c;color:#fff;border:1px solid #ffffff4d;border-radius:8px;padding:7px 10px;min-height:40px;width:auto;max-width:100%;color-scheme:dark}
-.sched input:focus-visible{outline:2px solid var(--yel);outline-offset:0;border-color:var(--yel)}
-.wds{display:flex;gap:6px;flex-wrap:wrap}
-.wd-btn{min-height:38px;padding:5px 11px;border-radius:18px;background:#ffffff14;color:#fff;border:1px solid #ffffff44;font:600 14px Barlow,sans-serif;cursor:pointer}
-.wd-btn.on{background:#fff;color:var(--blue);border-color:#fff}
-.btn-ghost{min-height:38px;padding:7px 14px;border-radius:20px;background:#ffffff1c;color:#fff;border:1px solid #ffffff55;font:600 14px Barlow,sans-serif;cursor:pointer}
-.btn-ghost:hover{background:#ffffff2e}
+a{color:var(--acc)}
+a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid var(--yel);outline-offset:2px}
+input:focus-visible,textarea:focus-visible{outline:2px solid var(--yel);outline-offset:0;border-color:var(--yel)}
+
+/* Top App Bar */
+.topbar{background:linear-gradient(180deg,var(--blue) 0%,var(--blue2) 100%);color:var(--blueInk);border-bottom:1px solid #ffffff22;position:sticky;top:0;z-index:30;padding-top:env(safe-area-inset-top)}
+.topbar-in{max-width:1120px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand-t{display:flex;flex-direction:column;min-width:0}
+.brand-sub{font-size:12px;color:#cdd9ff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prog-pill{font:700 13px Barlow,sans-serif;background:#ffffff1f;border:1px solid #ffffff38;color:#fff;border-radius:16px;padding:3px 10px;white-space:nowrap}
+.top-acts{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.sync-dot{width:10px;height:10px;border-radius:50%;background:#ffffff55;border:2px solid #ffffff44;display:inline-block;flex-shrink:0}
+.sync-dot.ok{background:var(--grn);border-color:#a7f3be}
+.sync-dot.off{background:var(--yel);border-color:#fde68a}
+.sync-dot.err{background:var(--red);border-color:#fecaca}
+.btn-top{min-height:36px;padding:6px 12px;border-radius:18px;background:#ffffff1c;color:#fff;border:1px solid #ffffff48;font:600 13px Barlow,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.btn-top:hover{background:#ffffff2e}
+
+/* Tabs: Desktop inline in header, Mobile fixed bottom bar */
+.tabbar{display:flex;gap:4px;max-width:1120px;margin:0 auto;padding:0 16px 10px}
+.tab-btn{all:unset;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:8px 14px;border-radius:12px;font:600 14px Barlow,sans-serif;color:#d6e0ff;position:relative;transition:background .15s,color .15s}
+.tab-btn svg{width:18px;height:18px;flex-shrink:0;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tab-btn:hover{background:#ffffff18;color:#fff}
+.tab-btn.on{background:#fff;color:var(--blue2)}
+.tab-badge{font:700 11px Barlow,sans-serif;background:var(--grn);color:#061a0b;border-radius:10px;padding:1px 6px;line-height:1.3;display:none}
+.tab-badge.show{display:inline-block}
+.tab-badge.err{background:var(--red);color:#fff}
+
+/* Main View Container */
+.wrap{max-width:1120px;margin:0 auto;padding:18px 16px calc(36px + env(safe-area-inset-bottom))}
+.view{display:none}.view.on{display:block}
+.toast{background:#1c2538;border:1px solid #35508f;color:#e6eeff;border-radius:12px;padding:10px 14px;margin-bottom:14px;font-size:14px;display:none;align-items:center;justify-content:space-between;gap:10px}
+.toast.show{display:flex}
+.toast button{min-height:30px;padding:4px 10px;font-size:13px}
+
+/* Cards & Common Controls */
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:14px}
+.card.blue{background:linear-gradient(180deg,var(--blue) 0%,var(--blue2) 100%);border-color:#ffffff24;color:#fff}
+.card.blue p,.card.blue .hint{color:#d7e1ff}
+.sh{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}
+.sess-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.sess-title{text-align:center;min-width:0;flex:1}
+.sess-title h2{margin:0;font-size:clamp(24px,5.5vw,32px)}
+.sess-title .sub{font-size:13px;color:var(--mut);margin-top:2px}
+.chip{display:inline-flex;align-items:center;gap:5px;background:var(--zone);border:1px solid var(--line);border-radius:20px;padding:4px 11px;font-size:13px;font-weight:600;color:var(--ink)}
+.chip.acc{background:var(--acc);border-color:var(--acc);color:var(--accInk)}
+.chip.ok{background:#153620;border-color:#26633a;color:#9ef0b6}
+.note{border-left:4px solid var(--yel);padding:9px 13px;background:var(--zone);border-radius:0 8px 8px 0;margin:10px 0;font-size:14px;max-width:84ch}
+.note.err{border-left-color:var(--red);background:#281518;color:#ffd7d9}
+.hint{color:var(--mut);font-size:14px;margin:0 0 8px;max-width:84ch}
+
+button{font:600 15px Barlow,sans-serif;min-height:42px;padding:9px 18px;border-radius:22px;border:0;background:var(--acc);color:var(--accInk);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+button:disabled{opacity:.45;cursor:default}
 .btn-sec{background:var(--zone);color:var(--ink);border:1px solid var(--line)}
 .btn-sec:hover{border-color:var(--acc)}
-.day-info{margin-top:10px;padding-top:10px;border-top:1px solid #ffffff24;font-size:14px;color:#fff;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
-.day-info:empty{display:none}
-.plate.today::before{content:"";position:absolute;top:-4px;left:-4px;width:11px;height:11px;border-radius:50%;background:var(--yel);border:2px solid var(--blue);z-index:4}
-.sync-box{background:var(--field);border:1px solid var(--line);border-radius:12px;padding:16px 18px;max-width:860px;margin-top:12px}
-.sync-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin-top:10px}
-.nav a:focus-visible,a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
-input:focus-visible,textarea:focus-visible{outline:2px solid var(--yel);outline-offset:0;border-color:var(--yel)}
-.grid-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:4px 0 0;padding:8px 8px 10px 0}
+.btn-sm{min-height:34px;padding:5px 12px;font-size:13px;border-radius:16px}
+.btn-ghost{min-height:36px;padding:6px 13px;border-radius:18px;background:#ffffff18;color:#fff;border:1px solid #ffffff45;font-size:13px}
+.btn-ghost:hover{background:#ffffff2c}
+.btn-danger{background:transparent;color:var(--red);border:1px solid #59262a}
+.btn-danger:hover{border-color:var(--red);background:#2a1416}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.st{color:var(--mut);font-size:14px}
+
+label{font-size:12px;line-height:1.3;color:var(--mut);display:block;margin-bottom:5px;font-weight:500}
+input,textarea{font:16px Barlow,sans-serif;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:9px;padding:9px 11px;width:100%;max-width:100%;min-height:44px;display:block}
+input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;min-width:0}
+textarea{min-height:92px;resize:vertical}
+
+/* Warmup checklist */
+.prep-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:8px}
+.prep-item{display:flex;align-items:flex-start;gap:10px;background:var(--zone);border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:14px;cursor:pointer;transition:border-color .15s,opacity .15s}
+.prep-item.done{opacity:.6;border-color:#26633a}
+.prep-chk{width:22px;height:22px;border-radius:6px;border:2px solid var(--mut);display:grid;place-items:center;flex-shrink:0;margin-top:1px;font-size:13px;font-weight:700;color:#061a0b}
+.prep-item.done .prep-chk{background:var(--grn);border-color:var(--grn)}
+
+/* Exercise Cards */
+.ex{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:12px 20px}
+.ex .nm{font-weight:700;font-size:17px;line-height:1.25}
+.ex .ds{font-weight:600;color:var(--acc);font-size:14px;margin-top:3px}
+.ex .cu{color:var(--mut);font-size:14px;margin-top:4px}
+.ex .ext{font-size:14px;margin-top:8px;padding:7px 10px;background:var(--zone);border-left:3px solid var(--grn);border-radius:0 6px 6px 0}
+.ex .cr{font-size:13px;color:var(--mut);margin-top:6px}
+.tag{display:inline-block;font:700 14px "Barlow Condensed",sans-serif;background:var(--acc);color:var(--accInk);border-radius:6px;padding:1px 7px;margin-right:7px;vertical-align:1px}
+.vids{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:6px}
+.vids a{display:inline-flex;align-items:center;min-height:32px;font-weight:600;font-size:14px;text-underline-offset:3px}
+.wa{margin-top:4px;font-size:14px}
+.wa summary{cursor:pointer;font-weight:600;padding:5px 0;color:#cfd6e3}
+.wa ul{margin:4px 0 0;padding-left:18px;color:var(--mut)}.wa li{margin-bottom:4px}
+
+/* Previous history + Set bubbles */
+.prev-bar{margin-top:8px;padding:7px 10px;background:#121928;border:1px solid #263963;border-radius:9px;font-size:13px;color:#cfe0ff;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px}
+.prev-bar .prev-older{color:#8fa7d6;font-size:12px;display:block;margin-top:2px}
+.btn-copy{min-height:28px;padding:3px 10px;font-size:12px;border-radius:14px;background:#243a6b;color:#dce8ff;border:1px solid #3c5ca3}
+.btn-copy:hover{background:#2f4c8a}
+
+.sets-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px}
+.set-b{min-height:34px;min-width:44px;padding:4px 10px;border-radius:18px;background:var(--zone);color:var(--ink);border:1px solid var(--line);font:700 13px Barlow,sans-serif;cursor:pointer}
+.set-b.on{background:var(--grn);border-color:var(--grn);color:#061a0b}
+.rest-b{min-height:34px;padding:4px 11px;border-radius:18px;background:#1a243b;color:#b8d0ff;border:1px solid #31497d;font:600 13px Barlow,sans-serif;cursor:pointer;margin-left:auto}
+.rest-b:hover{background:#233252}
+
+.f3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-self:start}
+.f3.f4{grid-template-columns:repeat(4,minmax(0,1fr))}
+
+/* Conditioning box */
+.cond{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 17px}
+.cond ul{margin:8px 0 0;padding-left:18px}.cond li{margin-bottom:6px;font-size:14px}
+
+/* Post-session form + quick chips */
+.sess{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 12px;margin-top:8px;align-items:start}
+.sess>div{display:flex;flex-direction:column;min-width:0}
+.sess .w{grid-column:1/-1}
+.qchips{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.qchip{min-height:30px;padding:3px 9px;border-radius:14px;background:var(--zone);color:#c7cfdd;border:1px solid var(--line);font:600 12px Barlow,sans-serif;cursor:pointer}
+.qchip:hover{border-color:var(--acc);color:#fff}
+.qchip.on{background:var(--acc);color:var(--accInk);border-color:var(--acc)}
+
+/* Plan Tab: Progress + 8-Week Plate Grid + Collapsible Schedule */
+.pbar-wrap{height:9px;background:var(--zone);border-radius:99px;overflow:hidden;border:1px solid var(--line);margin-top:8px}
+.pbar{height:100%;background:linear-gradient(90deg,var(--acc),var(--grn));border-radius:99px;transition:width .25s}
+
+.grid-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:6px 0 0;padding:8px 8px 10px 0}
 .grid{display:grid;grid-template-columns:58px repeat(8,minmax(48px,1fr));gap:12px 12px;align-items:center;max-width:820px}
 .grid .wk{font-size:13px;text-align:center;color:#dfe6ff;line-height:1.2}
 .grid .wk b{display:block;font:700 18px "Barlow Condensed",sans-serif;color:#fff}
-.grid .bl{grid-row:1;font-size:14px;font-weight:600;color:#fff;border-bottom:2px solid #ffffff55;padding-bottom:4px;white-space:nowrap}
-.grid .rl{font:700 17px "Barlow Condensed",sans-serif;color:#fff;text-align:left;line-height:1.1;position:sticky;left:0;z-index:5;background:var(--blue);padding:4px 8px 4px 2px}
+.grid .bl{grid-row:1;font-size:13px;font-weight:600;color:#fff;border-bottom:2px solid #ffffff44;padding-bottom:4px;white-space:nowrap}
+.grid .rl{font:700 17px "Barlow Condensed",sans-serif;color:#fff;text-align:left;line-height:1.1;position:sticky;left:0;z-index:5;background:var(--blue);padding:4px 8px 4px 2px;border-radius:6px}
 .grid .rl small{display:block;font:500 11px Barlow,sans-serif;color:#cfd9ff}
-.plate{all:unset;cursor:pointer;justify-self:center;width:100%;max-width:60px;min-width:46px;aspect-ratio:1;border-radius:50%;border:3px solid #ffffffcc;position:relative;display:grid;place-items:center;font:700 20px "Barlow Condensed",sans-serif;color:#fff;box-sizing:border-box}
+.plate{all:unset;cursor:pointer;justify-self:center;width:100%;max-width:58px;min-width:46px;aspect-ratio:1;border-radius:50%;border:3px solid #ffffffcc;position:relative;display:grid;place-items:center;font:700 20px "Barlow Condensed",sans-serif;color:#fff;box-sizing:border-box}
 .plate .ab{position:relative;z-index:2;text-shadow:0 1px 2px #0006}
-.plate span.pn{position:absolute;bottom:-2px;right:-3px;z-index:3;font:700 12px Barlow,sans-serif;background:#000c;border-radius:8px;padding:0 5px}
-.plate.done{background:#0d1b4d;border-color:#0d1b4d}
-.plate.p0{background:var(--grn);border-color:var(--grn)}.plate.p1{background:var(--yel);border-color:var(--yel);color:#141414}.plate.p1 .ab{text-shadow:none}.plate.p2{background:var(--red);border-color:var(--red)}
+.plate span.pn{position:absolute;bottom:-2px;right:-3px;z-index:3;font:700 12px Barlow,sans-serif;background:#000d;color:#fff;border-radius:8px;padding:0 5px}
+.plate.done{background:#0b1842;border-color:#5f83e6}
+.plate.p0{background:var(--grn);border-color:var(--grn)}
+.plate.p1{background:var(--yel);border-color:var(--yel);color:#141414}.plate.p1 .ab{text-shadow:none}
+.plate.p2{background:var(--red);border-color:var(--red)}
 .plate.sel{outline:3px solid #fff;outline-offset:2px}
-.key{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:20px;font-size:14px;color:#dfe6ff}
-.key i{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:6px;border:2px solid #fff}
-.dbn{margin-top:10px;font-size:14px;color:#fff;min-height:1em}
-.sh{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:baseline;margin-bottom:6px}
-.chip{display:inline-block;background:var(--zone);border:1px solid var(--line);border-radius:20px;padding:4px 12px;font-size:14px;font-weight:600}
-.chip.acc{background:var(--acc);border-color:var(--acc);color:light-dark(#fff,#0b1430)}
-.note{border-left:4px solid var(--yel);padding:8px 12px;background:var(--zone);margin:10px 0;max-width:84ch}
-.prep{columns:2 260px;column-gap:28px;padding-left:18px;margin:0}
-.prep li{margin-bottom:6px;break-inside:avoid}
-.ex{border-top:1px solid var(--line);padding:14px 0;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:8px 22px}
-.ex .nm{font-weight:600;font-size:17px}
-.ex .ds{font-weight:600;color:var(--acc)}
-.ex .cu{color:var(--mut);font-size:15px;margin-top:2px}
-.ex .ext{font-size:15px;margin-top:6px;padding:6px 10px;background:var(--zone);border-left:3px solid var(--grn)}
-.ex .cr{font-size:14px;color:var(--mut);margin-top:5px}
-.vids{display:flex;flex-wrap:wrap;gap:2px 18px;margin-top:6px}
-.vids a{display:inline-flex;align-items:center;min-height:34px;font-weight:600;font-size:15px;text-underline-offset:3px}
-.wa{margin-top:4px;font-size:15px}
-.wa summary{cursor:pointer;font-weight:600;padding:6px 0}
-.wa ul{margin:2px 0 0;padding-left:18px}.wa li{margin-bottom:4px}
-.f3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-self:center}
-.f3.f4{grid-template-columns:repeat(4,minmax(0,1fr))}
-.tag{display:inline-block;font:700 15px "Barlow Condensed",sans-serif;background:var(--acc);color:light-dark(#fff,#0b1430);border-radius:6px;padding:0 7px;margin-right:8px}
-.hint{color:var(--mut);font-size:15px;margin:0 0 6px;max-width:84ch}
-label{font-size:13px;line-height:1.3;color:var(--mut);display:block;margin-bottom:6px}
-input,textarea{font:16px Barlow,sans-serif;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:8px;padding:10px;width:100%;max-width:100%;min-height:44px;display:block}
-input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;min-width:0}
-textarea{min-height:96px;resize:vertical}
-.cond{background:var(--zone);border-radius:10px;padding:14px 16px;max-width:84ch}
-.cond ul{margin:8px 0 0;padding-left:18px}.cond li{margin-bottom:5px}
-.sess{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 12px;margin-top:12px;max-width:840px;align-items:end}
-.sess>div{display:flex;flex-direction:column;justify-content:flex-end;min-width:0}
-.sess .w{grid-column:1/-1}
-.btn-danger{background:transparent;color:var(--red);border:1px solid var(--line)}
-.btn-danger:hover{border-color:var(--red)}
-button{font:600 16px Barlow,sans-serif;min-height:44px;padding:10px 22px;border-radius:24px;border:0;background:var(--acc);color:light-dark(#fff,#0b1430);cursor:pointer}
-button:disabled{opacity:.5;cursor:default}
-.row{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:12px}
-.st{color:var(--mut);font-size:15px}
-.zone{background:var(--zone)}
-.steps{display:grid;gap:10px;max-width:840px}
-.step{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:12px;align-items:center}
-.bar{min-height:36px;border-radius:6px;display:flex;align-items:center;padding:6px 12px;font-weight:600;color:#fff;line-height:1.3}
-.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px 40px}
-ul.t{padding-left:18px;margin:0}ul.t li{margin-bottom:6px}
+.plate.today::before{content:"";position:absolute;top:-4px;left:-4px;width:11px;height:11px;border-radius:50%;background:var(--yel);border:2px solid var(--blue);z-index:4}
+.key{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:16px;font-size:13px;color:#dfe6ff}
+.key i{display:inline-block;width:13px;height:13px;border-radius:50%;vertical-align:-2px;margin-right:5px;border:2px solid #fff}
+
+/* Collapsible Schedule */
+.sched-det{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.sched-det summary{cursor:pointer;list-style:none;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:600;font-size:15px}
+.sched-det summary::-webkit-details-marker{display:none}
+.sched-det summary .chev{color:var(--mut);transition:transform .15s;font-size:14px}
+.sched-det[open] summary .chev{transform:rotate(180deg)}
+.sched-body{padding:0 16px 16px;border-top:1px solid var(--line)}
+.sched-row{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:flex-end;margin-top:14px}
+.wds{display:flex;gap:6px;flex-wrap:wrap}
+.wd-btn{min-height:38px;padding:5px 11px;border-radius:18px;background:var(--zone);color:var(--ink);border:1px solid var(--line);font:600 14px Barlow,sans-serif;cursor:pointer}
+.wd-btn.on{background:var(--acc);color:var(--accInk);border-color:var(--acc)}
+.day-info{margin-top:12px;padding:10px 12px;background:var(--zone);border:1px solid var(--line);border-radius:10px;font-size:14px;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.day-info:empty{display:none}
+
+/* Timer Tab */
+.tm-stage{border-radius:18px;padding:22px 18px;text-align:center;border:1px solid var(--line);background:var(--card);margin-bottom:14px;transition:background .25s,border-color .25s}
+.tm-stage.st-work{background:linear-gradient(180deg,#123523 0%,#10231a 100%);border-color:#266d43}
+.tm-stage.st-rest{background:linear-gradient(180deg,#152342 0%,#121a2d 100%);border-color:#2e4c8f}
+.tm-stage.st-prep{background:linear-gradient(180deg,#3a2c0c 0%,#231b0a 100%);border-color:#876618}
+.tm-stage.st-warn{background:linear-gradient(180deg,#4a2a0a 0%,#2c1908 100%);border-color:var(--yel)}
+.tm-stage.st-breath{background:linear-gradient(180deg,#142c38 0%,#101d26 100%);border-color:#2b637c}
+.tm-meta{font:700 13px Barlow,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#b7c6e4}
+.tm-clock{font:700 clamp(68px,20vw,112px)/1 "Barlow Condensed",Barlow,sans-serif;font-variant-numeric:tabular-nums;margin:8px 0 4px;letter-spacing:.02em;color:#fff}
+.tm-phase{font:700 clamp(22px,5.5vw,30px) "Barlow Condensed",sans-serif;color:#fff}
+.tm-sub{font-size:15px;color:#cfd9ee;margin-top:4px;min-height:1.4em}
+.tm-next{font-size:13px;color:var(--mut);margin-top:8px;padding-top:8px;border-top:1px solid #ffffff1a}
+.tm-bar-bg{height:8px;background:#ffffff1a;border-radius:99px;overflow:hidden;margin:14px auto 8px;max-width:460px}
+.tm-bar{height:100%;background:var(--acc);width:0%;transition:width .18s linear}
+.tm-stage.st-work .tm-bar{background:var(--grn)}
+.tm-stage.st-warn .tm-bar{background:var(--yel)}
+.tm-ctrls{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:16px}
+.tm-ctrls .btn-go{min-width:140px;min-height:48px;font-size:17px}
+.tm-opts{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid #ffffff16}
+.tog-btn{min-height:36px;padding:5px 12px;border-radius:18px;background:#ffffff10;color:#cfd6e3;border:1px solid #ffffff26;font:600 13px Barlow,sans-serif;cursor:pointer}
+.tog-btn.on{background:#1b3825;color:#a5f3be;border-color:#2e7d47}
+.preset-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:8px;margin-top:8px}
+.preset-btn{text-align:left;justify-content:flex-start;flex-direction:column;align-items:flex-start;gap:2px;padding:11px 14px;border-radius:12px;background:var(--zone);color:var(--ink);border:1px solid var(--line);min-height:56px}
+.preset-btn:hover{border-color:var(--acc)}
+.preset-btn.rec{border-color:var(--acc);background:#15203a}
+.preset-btn small{font-weight:400;color:var(--mut);font-size:12px}
+
+/* Floating Mini-Timer Bar */
+.mini-tm{position:fixed;right:18px;bottom:20px;z-index:45;background:#12203f;border:1px solid #4167bd;border-radius:16px;padding:8px 12px;box-shadow:0 10px 28px #0009;display:none;align-items:center;gap:10px;max-width:calc(100vw - 24px)}
+.mini-tm.show{display:flex}
+.mini-tm-info{cursor:pointer;min-width:0}
+.mini-tm-time{font:700 24px/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums;color:#fff}
+.mini-tm-lbl{font-size:12px;color:#c7d9ff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:170px}
+.mini-tm button{min-height:34px;padding:5px 11px;font-size:13px}
+
+/* Zasady Sub-tabs */
+.subtabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.subtab{min-height:38px;padding:6px 14px;border-radius:20px;background:var(--card);color:var(--mut);border:1px solid var(--line);font:600 14px Barlow,sans-serif;cursor:pointer}
+.subtab.on{background:var(--acc);color:var(--accInk);border-color:var(--acc)}
+.subview{display:none}.subview.on{display:block}
+.steps{display:grid;gap:10px;max-width:860px}
+.step{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr);gap:10px;align-items:center}
+.bar{min-height:36px;border-radius:8px;display:flex;align-items:center;padding:6px 12px;font-weight:600;color:#fff;line-height:1.3;font-size:14px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.cols>div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 17px}
+.cols>div h3{margin-top:0}
+ul.t{padding-left:18px;margin:0;font-size:14px}ul.t li{margin-bottom:6px}
 .scroll{overflow-x:auto}
-table{border-collapse:collapse;width:100%;max-width:960px}
-th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-family:"Barlow Condensed",sans-serif;font-size:19px}
-a{color:var(--acc)}
-@media(max-width:640px){
- .ex{grid-template-columns:minmax(0,1fr);gap:12px}
- .f3{gap:10px}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top;font-size:14px}
+th{font-family:"Barlow Condensed",sans-serif;font-size:18px;color:var(--acc)}
+
+/* Sync Grid */
+.sync-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin-top:10px}
+
+@media(max-width:760px){
+ .topbar-in{padding:9px 14px}
+ .tabbar{
+  position:fixed;bottom:0;left:0;right:0;z-index:40;max-width:none;margin:0;
+  background:rgba(15,17,21,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-top:1px solid var(--line);
+  padding:6px 6px calc(6px + env(safe-area-inset-bottom));
+  display:grid;grid-template-columns:repeat(5,1fr);gap:2px
+ }
+ .tab-btn{flex-direction:column;gap:3px;padding:6px 2px;font-size:11px;border-radius:10px;color:var(--mut)}
+ .tab-btn svg{width:20px;height:20px}
+ .tab-btn.on{background:#1b2848;color:var(--acc)}
+ .tab-badge{position:absolute;top:2px;right:6px;padding:0 5px;font-size:10px}
+ .wrap{padding:14px 12px calc(92px + env(safe-area-inset-bottom))}
+ body.has-mini .wrap{padding-bottom:calc(154px + env(safe-area-inset-bottom))}
+ .mini-tm{left:10px;right:10px;bottom:calc(66px + env(safe-area-inset-bottom));justify-content:space-between;max-width:none}
+ .ex{grid-template-columns:minmax(0,1fr);gap:12px;padding:13px 13px}
+ .f3{gap:8px}
  .f3.f4{grid-template-columns:repeat(2,minmax(0,1fr))}
  .sess{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px}
  .sess .m1{grid-column:1/-1}
@@ -129,110 +270,284 @@ a{color:var(--acc)}
  .sched-row{gap:10px 12px}
  .sched-row>div{flex:1 1 140px}
  .sched-row>.wds-wrap{flex:1 1 100%}
- .sched input{width:100%;min-height:42px}
+ .sched-body input{width:100%;min-height:42px}
+ .sess-nav .btn-sm{padding:6px 10px}
 }
 @media(prefers-reduced-motion:no-preference){.plate{transition:transform .15s}.plate:hover{transform:scale(1.06)}}
 </style>
 </head>
 <body>
-<header class="band top">
-<div class="in">
-<h1>Plan treningowy 8 tygodni</h1>
-<p id="subhead">Układ A / B naprzemiennie (ABA · BAB) · 3 sesje w tygodniu (ok. 50–75 min, bez pośpiechu) · gryf 50 mm, bumpery 60 kg, KB 12 i 16 kg, drążek, TRX, gumy, skakanka.</p>
-<nav class="nav" aria-label="Sekcje"><a href="#sesja">Sesja</a><a href="#zasady">Zasady</a><a href="#tydzien-0">Tydzień 0</a><a href="#po-klatce">Po klatce</a><a href="#sync">Sync i Kalendarz</a></nav>
-<div class="sched" aria-label="Harmonogram i kalendarz">
- <div class="sched-row">
-  <div><label for="cfg-start">Data startu</label><input type="date" id="cfg-start"></div>
-  <div class="wds-wrap"><label>3 dni treningowe</label><div class="wds" id="cfg-wds" role="group" aria-label="Wybierz 3 dni tygodnia"></div></div>
-  <div><label for="cfg-time">Godzina (Kalendarz)</label><input type="time" id="cfg-time" value="18:00"></div>
-  <div><label for="cfg-pick">Sprawdź datę</label><input type="date" id="cfg-pick"></div>
-  <button type="button" class="btn-ghost" id="btn-today">Dziś</button>
-  <button type="button" class="btn-ghost" id="btn-ics-all">Dodaj 8 tyg. do Kalendarza (.ics)</button>
+
+<header class="topbar">
+ <div class="topbar-in">
+  <div class="brand">
+   <div class="brand-t">
+    <h1>Plan 8 tygodni</h1>
+    <div class="brand-sub" id="brand-sub">ABA · BAB · 3×/tydz.</div>
+   </div>
+   <span class="prog-pill" id="prog-pill" title="Ukończone sesje">0 / 24</span>
+  </div>
+  <div class="top-acts">
+   <button type="button" class="btn-top" id="btn-top-today">Dziś</button>
+   <button type="button" class="btn-top" id="btn-top-sync" title="Status synchronizacji"><span class="sync-dot" id="sync-dot"></span><span id="sync-lbl">Lokalnie</span></button>
+  </div>
  </div>
- <div class="day-info" id="day-info" role="status"></div>
-</div>
-<div class="grid-wrap"><div class="grid" id="grid" aria-label="Siatka sesji: tygodnie 1–8, 3 wybrane dni tygodnia, układ ABA i BAB"></div></div>
-<div class="key"><span><i style="background:transparent"></i>do zrobienia</span><span><i style="background:#0d1b4d"></i>zrobione</span><span><i style="background:var(--grn)"></i>zielony (tolerowany)</span><span><i style="background:var(--yel)"></i>żółty (modyfikuj)</span><span><i style="background:var(--red)"></i>czerwony (regres/ocena)</span><span>A / B = wariant sesji · liczba = najwyższy ból L–S · żółta kropka = dziś</span></div>
-<div class="dbn" id="dbn" role="status"></div>
-</div>
+ <nav class="tabbar" aria-label="Nawigacja główna">
+  <button type="button" class="tab-btn on" data-tab="sesja" aria-current="page">
+   <svg viewBox="0 0 24 24"><path d="M6.5 6.5v11M17.5 6.5v11M3 9v6M21 9v6M6.5 12h11"/></svg>
+   <span>Sesja</span>
+  </button>
+  <button type="button" class="tab-btn" data-tab="plan">
+   <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+   <span>Plan</span>
+  </button>
+  <button type="button" class="tab-btn" data-tab="timer">
+   <svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5M9 2h6"/></svg>
+   <span>Timer</span>
+   <span class="tab-badge" id="tab-tm-badge"></span>
+  </button>
+  <button type="button" class="tab-btn" data-tab="zasady">
+   <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+   <span>Zasady</span>
+  </button>
+  <button type="button" class="tab-btn" data-tab="sync">
+   <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+   <span>Sync</span>
+   <span class="tab-badge err" id="tab-sync-badge">!</span>
+  </button>
+ </nav>
 </header>
 
-<main>
-<section class="band" id="sesja"><div class="in" id="det"></div></section>
+<main class="wrap">
+ <div class="toast" id="toast" role="status"><span id="toast-txt"></span><button type="button" class="btn-sec btn-sm" id="toast-x">OK</button></div>
 
-<section class="band zone" id="zasady"><div class="in">
-<h2>Kryteria i odpowiedź prowadzą progresję, nie kalendarz</h2>
-<p>Nie ma jednego magicznego progu bólu dla wszystkich sytuacji. Oceniasz <b>charakter objawu</b> (znajomy miejscowy vs nowy/promieniujący), reakcję w trakcie i <b>zadanie porównywalne następnego ranka</b> (np. czas spokojnego siedzenia lub stania) oraz poranną sztywność łydek/Achillesa po skakance.</p>
-<div class="steps">
-<div class="step"><b>Zielony (0–3, bez pogorszenia rano)</b><div class="bar" style="background:var(--grn);width:55%">Kontynuuj lub progresuj 1 zmienną po spełnieniu kryterium</div></div>
-<div class="step"><b>Żółty (4–5 albo gorsze zadanie rano / sztywne łydki)</b><div class="bar" style="background:var(--yel);width:80%;color:#141414">Utrzymaj albo utnij 1 zmienną (objętość, zakres, kontakty skakanki)</div></div>
-<div class="step"><b>Czerwony (&gt; 5, promieniowanie, nowy objaw neuro)</b><div class="bar" style="background:var(--red);width:100%">Przerwij ćwiczenie, wróć do oceny i bezpiecznego wariantu</div></div>
-</div>
-<div class="cols" style="margin-top:26px">
-<div><h3>Hierarchia celów (te 8 tygodni)</h3><ul class="t"><li><b>Cel główny:</b> siła i tolerancja wzorców bazowych (każda duża grupa 3×/tydz., każde ćwiczenie 6× w 4 tyg.).</li><li><b>Cel towarzyszący:</b> baza tlenowa (Strefa 1, &lt;VT1) 2×/tydz. w obwodzie skakanka + KB (na 1. i 3. sesji tygodnia) + codzienne ~8 tys. kroków jako tło.</li><li><b>Uzupełnienie na świeżo:</b> hamowanie lądowania (Etap 1) i moc biodra (swing KB).</li><li><b>Świadomie odłożone:</b> nauka zarzutu (Hang Power Clean), intensywna plyometria wielokierunkowa, HIIT/EMOM z burpees. Wrócisz do nich osobno, gdy będziesz chciał.</li></ul></div>
-<div><h3>Progresja i zasada jednej zmiany</h3><ul class="t"><li>Etap 1 (tyg. 1–4) i Etap 2 (tyg. 5–8) to orientacyjna mapa, nie sztywny kalendarz. <b>Każdy wzorzec awansujesz osobno</b>, gdy przez 2 kolejne sesje domkniesz górę zakresu powtórzeń w docelowym RPE, czysto technicznie i bez pogorszenia następnego dnia.</li><li>Nie zmieniaj 6 ćwiczeń w jeden poniedziałek — wtedy przy reakcji L–S nie wiesz, co ją wywołało.</li><li>Do czasu drobnicy (1,25 i 2,5 kg) skok na sztandze oburącz to 10 kg, ale na <b>landmine (squat, press, row) skok to tylko 5 kg</b>, bo zakładasz pojedynczy talerz.</li><li><b>Tydzień lżejszy (ok. T4 i T8):</b> ucinasz objętość (o 1–2 serie), ale <b>zachowujesz ciężar</b> — to podtrzymuje siłę i zdejmuje zmęczenie.</li></ul></div>
-<div><h3>RPE, przerwy i czas sesji</h3><ul class="t"><li>RPE 6 = 4 powtórzenia w zapasie (RIR 4), RPE 7 = 3, RPE 8 = 2. W tym planie nie schodzisz poniżej RIR 2.</li><li>Piwnica jest w domu, więc <b>nie ścinaj przerw kosztem techniki</b>. Główne ćwiczenie (A1) możesz robić w parze A1↔A2 z przerwą 2 min po parze albo osobno z przerwą 2–3 min. W parze B1↔B2 odpoczywaj 90–120 s.</li><li>Realny czas: <b>50–55 min</b> w środkową sesję tygodnia (bez obwodu) oraz <b>65–75 min</b> w sesje z obwodem i wyciszeniem.</li><li><b>Strona słabsza prowadzi objętość:</b> w ćwiczeniach jednonóż/jednorącz zawsze zaczynaj od słabszej strony i nie rób więcej powtórzeń mocniejszą.</li></ul></div>
-<div><h3>Kondycja (Strefa 1, &lt;VT1) i skakanka</h3><ul class="t"><li><b>Nie steruj zegarkowym „60–70% HRmax”</b> — domyślne progi z opaski często mylą domeny metaboliczne. Podstawą jest <b>test mowy</b> (mówisz pełnymi zdaniami) i <b>RPE 11–12 w skali 6–20</b> (ew. ~40–55% rezerwy tętna Karvonena jako pomoc).</li><li>Skakanka to ekstensywna plyometria — o ryzyku decyduje <b>łączna liczba kontaktów</b>, nie pojedynczy skok. Dlatego wchodzi tylko <b>2×/tydz.</b> (1. i 3. sesja tygodnia, odstęp ≥72 h) i rośnie stopniowo od 20 s w rundzie (~150–200 kontaktów).</li><li>Gdy kolejnego ranka łydki lub Achilles są wyraźnie sztywne — cofnij czas skakanki o 20–30% albo zamień minutę skakanki na ruch bez udaru.</li></ul></div>
-<div><h3>Kulszowo-goleniowe, przywodziciele i DOMS</h3><ul class="t"><li>Pełny zakres (palce–podłoga 0 cm) przy mocnym ciągnięciu oznacza zwykle niską <b>tolerancję rozciągania / siłę w wydłużeniu</b> (albo komponent nerwowy — sprawdź Slump w Tyg. 0).</li><li>Głównym bodźcem jest <b>trening oporowy w pełnym kontrolowanym zakresie</b> (RDL, głęboki przysiad, płytki Cossack). Rozciąganie statyczne <b>nie chroni przed DOMS</b> — po sesji (2 × 30 s, opcjonalnie) służy wyłącznie komfortowi i tolerancji rozciągania.</li><li><b>Ochrona przed DOMS na starcie (efekt powtórzonego bodźca, RBE):</b> na pierwszej sesji A i B wejdź celowo zbyt lekko (RDL pustym gryfem 20–30 kg bez 3-sekundowej ekscentryki; Split squat samą masą ciała). Przy łagodnym DOMS pomagają sen, lekki ruch, ciepło i 1–2 min łagodnego rolowania (omijaj zimne kąpiele i profilaktyczne NLPZ po sile).</li></ul></div>
-<div><h3>Sprzęt, dłonie i bezpieczeństwo</h3><ul class="t"><li><b>Landmine bez uchwytu:</b> nacięta piłka tenisowa na końcu tulei, koniec gryfu stabilnie w narożniku przy macie (z dala od odnowionej ściany przy świetliku).</li><li><b>Standaryzacja dawki:</b> naklej kawałek taśmy na macie pod stopy w TRX row i pod długość kroku w split squacie — bez stałego ustawienia nie porównasz sesji.</li><li><b>Bumpery II gatunku bez gwarancji:</b> nie zrzucaj sztangi z samymi 5-tkami na gryfie; odkładaj kontrolowanie. Zaciski zawsze, pies za bramką.</li><li><b>Dłonie fizjoterapeuty:</b> paski w RDL/MC od RPE 7 i w Landmine row; <b>nigdy</b> w swingu. Chwyt u nasady palców, nie w środku dłoni.</li></ul></div>
-</div>
-</div></section>
+ <!-- TAB 1: SESJA -->
+ <section class="view on" id="tab-sesja" aria-label="Aktywna sesja">
+  <div id="det"></div>
+ </section>
 
-<section class="band" id="tydzien-0"><div class="in">
-<h2 id="w0-head">Tydzień 0: przed startem, bez sprzętu</h2>
-<div class="cols">
-<div><h3>1. Badanie ruchami powtarzanymi (MDT) i testy statyczne</h3>
-<p>Zapisz najpierw wyjściową mapę bólu oraz <b>zadanie porównywalne</b> (np. czas siedzenia/stania do pojawienia się dyskomfortu). W każdym kierunku wykonaj najpierw <b>1 powtórzenie</b>, oceń reakcję, dopiero potem <b>serię 10 powtórzeń</b> — bez zewnętrznego docisku (overpressure) na start. Zapisuj efekt <b>w trakcie i PO powrocie do pionu</b>.</p>
-<ul class="t"><li><b>Płaszczyzna strzałkowa (kolejno):</b> zgięcie w staniu (FIS) → wyprost w staniu (EIS) → zgięcie w leżeniu tyłem (FIL) → wyprost w leżeniu przodem (EIL).</li><li><b>Ruch boczny (jeśli strzałkowa bez wyraźnej odpowiedzi):</b> ślizg boczny w staniu L i P (ważne przy skłonności do prawego zgięcia bocznego).</li><li><b>Testy statyczne (kluczowe przy Twoim wywiadzie):</b> 1–2 min siadu zgarbionego vs wyprostnego oraz stania swobodnego — sprawdź, co realnie prowokuje i co daje ulgę.</li><li><b>Reguła bezpieczeństwa i porzucenia:</b> utrwalona peryferalizacja natychmiast kończy dany kierunek. Ruch preferowany zostaw w rozgrzewce tylko wtedy, gdy daje powtarzalną ulgę — porzuć go po 3–4 sesjach bez korzyści.</li></ul></div>
-<div><h3>2. Przesiew kulszowo-goleniowych i punkt startowy (10 min)</h3>
-<ul class="t"><li><b>Test Slump (30 s):</b> sprawdź w siadzie ze zgięciem tułowia, czy dodanie zgięcia szyi lub grzbietowego stopy wyraźnie zmienia ciągnięcie z tyłu uda. Jeśli tak — szanuj komponent nerwowy i nie rozciągaj na siłę w bólu.</li><li><b>Test próbny bez obciążenia:</b> wykonaj po 5 powtórzeń płytkiego <b>Cossack squata</b> i statycznego <b>Split squata</b> (oznacz długość kroku) — zanotuj, która strona jest słabsza lub sztywniejsza.</li><li><b>Prosta higiena w pracy (bez przymusu rytuałów core):</b> koci grzbiet 1×8 dla komfortu oraz krótka zmiana pozycji / wstanie na 1–2 min co 30–45 min siedzenia.</li></ul>
-<div class="vids"><a href="https://www.youtube.com/watch?v=HFGfP84uwEo" target="_blank" rel="noopener">▶ Test Slump · Physiotutors</a><a href="https://www.youtube.com/watch?v=uNMTbxi0e4Y" target="_blank" rel="noopener">▶ Koci grzbiet · Movement As Medicine</a><a href="https://www.youtube.com/watch?v=PTwV9G4M84I" target="_blank" rel="noopener">▶ Cossack squat (przywodziciele) · The Sustainable Training Method</a></div></div>
-</div>
-<h3>Wynik Tygodnia 0 (MDT, testy statyczne, Slump, słabsza strona)</h3>
-<label for="mdt">Zadanie porównywalne L–S, ruch preferowany (lub brak), wynik Slump, asymetria L/P</label>
-<textarea id="mdt" style="max-width:860px"></textarea>
-<div class="row"><button id="mdtSave" type="button">Zapisz wynik</button><span class="st" id="mdtSt"></span></div>
-</div></section>
+ <!-- TAB 2: PLAN (Siatka 8 tyg. + Zwijany Harmonogram) -->
+ <section class="view" id="tab-plan" aria-label="Plan 8 tygodni">
+  <div class="card">
+   <div class="sh" style="justify-content:space-between">
+    <div>
+     <strong id="plan-prog-txt">Ukończono 0 z 24 sesji (0%)</strong>
+     <div class="hint" id="plan-next-txt" style="margin:2px 0 0"></div>
+    </div>
+    <button type="button" class="btn-sm" id="btn-plan-go">Otwórz wybraną</button>
+   </div>
+   <div class="pbar-wrap"><div class="pbar" id="pbar" style="width:0%"></div></div>
+  </div>
 
-<section class="band zone" id="po-klatce"><div class="in">
-<h2>Po klatce K-Sport (i przyszłym rowerku): zamienniki</h2>
-<div class="scroll"><table>
-<thead><tr><th>Teraz (bez klatki)</th><th>Po zakupie klatki KSG037 / rowerka</th></tr></thead>
-<tbody>
-<tr><td>Goblet squat → Landmine squat</td><td>Przysiad ze stojaków (tylny lub przedni) z asekuratorami — Landmine zostaje jako opcja objętościowa</td></tr>
-<tr><td>Pompki → Pompki w deficycie / z gumą</td><td>Wyciskanie sztangi na ławce KSG003 (z asekuracją) + dipy na poręczach KSG027</td></tr>
-<tr><td>Landmine press jednorącz</td><td>Wyciskanie żołnierskie ze stojaków (OHP) — szczególnie po dokupieniu drobnicy 1,25/2,5 kg</td></tr>
-<tr><td>Podciąganie na starym drążku</td><td>Drążek w klatce lub wyciąg górny KSG034 jako uzupełnienie objętości</td></tr>
-<tr><td>Wiosłowanie TRX → Landmine row 1R</td><td>Wiosłowanie z klatką opartą o ławkę KSG003, wyciąg dolny / face pull na KSG034</td></tr>
-<tr><td>RDL → Martwy ciąg z podłogi</td><td>Bez zmian — pełny standard olimpijski na macie 30 mm (RDL może wrócić jako uzupełnienie)</td></tr>
-<tr><td>Wykrok statyczny (Split squat)</td><td>Przysiad bułgarski na ławce KSG003 lub ciężki split squat ze sztangą ze stojaków</td></tr>
-<tr><td>Obwód 2×/tydz. (skakanka + KB)</td><td>Rowerek spinningowy magnetyczny / docelowo Concept2 RowErg (Strefa 1 i czysty krótki HIIT)</td></tr>
-</tbody></table></div>
-</div></section>
+  <div class="card blue">
+   <div class="sh" style="justify-content:space-between;margin-bottom:4px">
+    <h2 style="margin:0;font-size:26px">Siatka 8 tygodni</h2>
+    <span style="font-size:13px;color:#d6e0ff">Kliknij talerz, aby otworzyć sesję</span>
+   </div>
+   <div class="grid-wrap"><div class="grid" id="grid" aria-label="Siatka sesji: tygodnie 1–8, 3 wybrane dni tygodnia, układ ABA i BAB"></div></div>
+   <div class="key">
+    <span><i style="background:transparent"></i>do zrobienia</span>
+    <span><i style="background:#0b1842;border-color:#5f83e6"></i>zrobione</span>
+    <span><i style="background:var(--grn);border-color:var(--grn)"></i>zielony (0–3)</span>
+    <span><i style="background:var(--yel);border-color:var(--yel)"></i>żółty (4–5)</span>
+    <span><i style="background:var(--red);border-color:var(--red)"></i>czerwony (&gt;5)</span>
+    <span>A / B = wariant · liczba = maks. ból L–S · żółta kropka = dziś</span>
+   </div>
+  </div>
 
-<section class="band" id="sync"><div class="in">
-<h2>Synchronizacja (Mac ↔ iPhone) i Kalendarz Apple</h2>
-<p>Wszystkie wpisy zapisują się natychmiast lokalnie w przeglądarce (działa offline w piwnicy). Aby mieć <b>wspólny progres na Macu i iPhone’ie</b>, otwieraj stronę z hostingu (np. darmowe GitHub Pages dodane do Ekranu głównego iPhone’a) i podepnij poniżej swój prywatny <b>GitHub Gist</b> — albo używaj ręcznej kopii JSON.</p>
-<div class="sync-box">
- <h3 style="margin-top:0">1. Kalendarz macOS / iOS (iCloud)</h3>
- <p class="hint">Ustaw datę startu, 3 dni tygodnia i godzinę na górze strony, a potem kliknij poniżej. Plik <code>.ics</code> po otwarciu dodaje wszystkie 24 treningi z pełną listą ćwiczeń i przypomnieniem 30 min przed do Kalendarza Apple (synchronizuje się przez iCloud). Stałe UID sprawiają, że ponowny import aktualizuje przesunięte terminy zamiast tworzyć duplikaty.</p>
- <div class="row"><button type="button" id="btn-ics-all2">Pobierz 8 tygodni (.ics)</button><button type="button" class="btn-sec" id="btn-exp">Eksportuj kopię (.json)</button><button type="button" class="btn-sec" id="btn-imp">Wczytaj kopię (.json)</button><input type="file" id="imp-file" accept=".json,application/json" style="display:none"><span class="st" id="backup-st" role="status"></span></div>
-</div>
-<div class="sync-box">
- <h3 style="margin-top:0">2. Auto-sync dziennika przez prywatny GitHub Gist (0 serwerów)</h3>
- <p class="hint">Token (Personal Access Token z uprawnieniem wyłącznie <code>gist</code>) zapisuje się tylko w tej przeglądarce. Na 1. urządzeniu wpisz sam token i kliknij „Połącz / Utwórz Gist” — skopiuj wygenerowane Gist ID i wpisz oba pola na telefonie.</p>
- <div class="sync-grid">
-  <div><label for="gh-token">GitHub Token (scope: gist)</label><input type="password" id="gh-token" autocomplete="off" placeholder="ghp_... lub github_pat_..."></div>
-  <div><label for="gh-id">Gist ID (zostaw puste przy 1. urządzeniu)</label><input id="gh-id" autocomplete="off" placeholder="wygeneruje się automatycznie"></div>
- </div>
- <div class="row"><button type="button" id="gh-connect">Połącz / Utwórz Gist</button><button type="button" class="btn-sec" id="gh-pull">Synchronizuj teraz</button><button type="button" class="btn-sec" id="gh-disconnect">Rozłącz</button><span class="st" id="gh-st" role="status"></span></div>
-</div>
-</div></section>
+  <details class="sched-det" id="sched-det">
+   <summary>
+    <span id="sched-sum">Harmonogram i Kalendarz · Pn / Śr / Pt od 28.12.2026</span>
+    <span class="chev">▾ Zmień</span>
+   </summary>
+   <div class="sched-body">
+    <div class="sched-row">
+     <div><label for="cfg-start">Data startu</label><input type="date" id="cfg-start"></div>
+     <div class="wds-wrap"><label>3 dni treningowe</label><div class="wds" id="cfg-wds" role="group" aria-label="Wybierz 3 dni tygodnia"></div></div>
+     <div><label for="cfg-time">Godzina (Kalendarz)</label><input type="time" id="cfg-time" value="18:00"></div>
+     <div><label for="cfg-pick">Sprawdź datę</label><input type="date" id="cfg-pick"></div>
+     <button type="button" class="btn-sec btn-sm" id="btn-today">Sprawdź dziś</button>
+     <button type="button" class="btn-sm" id="btn-ics-all">Dodaj 8 tyg. do Kalendarza (.ics)</button>
+    </div>
+    <div class="day-info" id="day-info" role="status"></div>
+   </div>
+  </details>
+ </section>
+
+ <!-- TAB 3: TIMER (Głos PL + Głośnik Bluetooth) -->
+ <section class="view" id="tab-timer" aria-label="Timer przerw i obwodów">
+  <div class="tm-stage" id="tm-stage">
+   <div class="tm-meta" id="tm-meta">GOTOWY · WYBIERZ PRZERWĘ LUB OBWÓD</div>
+   <div class="tm-clock" id="tm-clock">01:30</div>
+   <div class="tm-phase" id="tm-phase">Przerwa 90 s</div>
+   <div class="tm-sub" id="tm-sub">Swing KB / para B1–B2</div>
+   <div class="tm-bar-bg"><div class="tm-bar" id="tm-bar"></div></div>
+   <div class="tm-next" id="tm-next">Wybierz preset poniżej i naciśnij Start</div>
+
+   <div class="tm-ctrls">
+    <button type="button" class="btn-go" id="tm-go">▶ Start</button>
+    <button type="button" class="btn-sec" id="tm-skip" style="display:none">Pomiń fazę ⏭</button>
+    <button type="button" class="btn-sec" id="tm-minus" style="display:none">-15 s</button>
+    <button type="button" class="btn-sec" id="tm-plus" style="display:none">+15 s</button>
+    <button type="button" class="btn-sec" id="tm-reset">Reset</button>
+   </div>
+
+   <div class="tm-opts">
+    <button type="button" class="tog-btn on" id="tm-voice" aria-pressed="true">🔊 Głos PL</button>
+    <button type="button" class="tog-btn on" id="tm-beep" aria-pressed="true">🔔 Pikanie 3–2–1</button>
+    <button type="button" class="tog-btn" id="tm-test">Testuj głośnik BT</button>
+    <span class="st" id="tm-wake" style="font-size:12px"></span>
+   </div>
+  </div>
+
+  <div class="card">
+   <h3 style="margin-top:0">Przerwy siłowe (1 klik → start)</h3>
+   <div class="preset-grid">
+    <button type="button" class="preset-btn" data-rest="60" data-lbl="Przerwa 60 s" data-sub="Snap-down (praca na świeżo)"><strong>60 s</strong><small>Snap-down</small></button>
+    <button type="button" class="preset-btn" data-rest="90" data-lbl="Przerwa 90 s" data-sub="Swing KB · para B1–B2"><strong>90 s</strong><small>Swing KB / B1–B2</small></button>
+    <button type="button" class="preset-btn" data-rest="120" data-lbl="Przerwa 2 min" data-sub="Para A1–A2 · skok w dal"><strong>2 min</strong><small>Para A1–A2 / Skok w dal</small></button>
+    <button type="button" class="preset-btn" data-rest="180" data-lbl="Przerwa 3 min" data-sub="Ciężkie A1 solo (MC / RDL / Squat)"><strong>3 min</strong><small>Ciężkie A1 solo</small></button>
+   </div>
+
+   <h3>Obwód tlenowy Strefa 1 (głosowe komunikaty PL)</h3>
+   <p class="hint">Zaczyna się 5-sekundowym odliczaniem, żebyś zdążył odłożyć telefon przy głośniku.</p>
+   <div class="preset-grid" id="circuit-presets">
+    <button type="button" class="preset-btn" data-circ="w12"><strong>Obwód Tyg. 1–2 (15 min)</strong><small>5 rund × 3 min · 20 s skakanka / 40 s marsz · ruch · KB L/P</small></button>
+    <button type="button" class="preset-btn" data-circ="w34"><strong>Obwód Tyg. 3–4 (15 min)</strong><small>5 rund × 3 min · 30 s skakanka / 30 s marsz · ruch · KB L/P</small></button>
+    <button type="button" class="preset-btn" data-circ="w58_5"><strong>Obwód Tyg. 5–8 · 5 rund (15 min)</strong><small>35 s skakanka · 15 s swing KB / 45 s marsz · 45 s ruch</small></button>
+    <button type="button" class="preset-btn" data-circ="w58_6"><strong>Obwód Tyg. 5–8 · 6 rund (18 min)</strong><small>35 s skakanka · 15 s swing KB / 45 s marsz · 45 s ruch</small></button>
+   </div>
+
+   <h3>Dodatki treningowe</h3>
+   <div class="preset-grid">
+    <button type="button" class="preset-btn" data-circ="carry30"><strong>Suitcase carry 30 s L/P</strong><small>30 s lewa · 15 s zmiana · 30 s prawa</small></button>
+    <button type="button" class="preset-btn" data-circ="carry40"><strong>Suitcase carry 40 s L/P</strong><small>40 s lewa · 15 s zmiana · 40 s prawa</small></button>
+    <button type="button" class="preset-btn" data-circ="carry50"><strong>Suitcase carry 50 s L/P</strong><small>50 s lewa · 15 s zmiana · 50 s prawa</small></button>
+    <button type="button" class="preset-btn" data-circ="breath"><strong>Wyciszenie oddechowe (3 min)</strong><small>16 cykli · 4 s wdech nosem · 7 s luźny wydech</small></button>
+   </div>
+   <p class="hint" style="margin-top:12px"><b>Wskazówka iPhone + Dockin D-Fine:</b> aplikacja blokuje wygaszanie ekranu (Wake Lock) podczas pracy timera, dzięki czemu głosowe komendy PL i pikanie idą bezpośrednio na głośnik Bluetooth. Nie blokuj ekranu przyciskiem bocznym w trakcie obwodu — iOS usypia dźwięk z PWA przy zablokowanym ekranie.</p>
+  </div>
+ </section>
+
+ <!-- TAB 4: ZASADY (Podzakładki: Zasady / Tydzień 0 / Po klatce) -->
+ <section class="view" id="tab-zasady" aria-label="Zasady, Tydzień 0 i Po klatce">
+  <div class="subtabs" role="tablist">
+   <button type="button" class="subtab on" data-sub="reguly">Zasady planu</button>
+   <button type="button" class="subtab" data-sub="tydzien0">Tydzień 0 (MDT)</button>
+   <button type="button" class="subtab" data-sub="klatka">Po klatce KSG037</button>
+  </div>
+
+  <div class="subview on" id="sub-reguly">
+   <div class="card">
+    <h2>Kryteria i odpowiedź prowadzą progresję, nie kalendarz</h2>
+    <p>Nie ma jednego magicznego progu bólu dla wszystkich sytuacji. Oceniasz <b>charakter objawu</b> (znajomy miejscowy vs nowy/promieniujący), reakcję w trakcie i <b>zadanie porównywalne następnego ranka</b> (np. czas spokojnego siedzenia lub stania) oraz poranną sztywność łydek/Achillesa po skakance.</p>
+    <div class="steps" style="margin-top:12px">
+     <div class="step"><b>Zielony (0–3, bez pogorszenia rano)</b><div class="bar" style="background:var(--grn);width:65%">Kontynuuj lub progresuj 1 zmienną po spełnieniu kryterium</div></div>
+     <div class="step"><b>Żółty (4–5 albo gorsze zadanie / sztywne łydki)</b><div class="bar" style="background:var(--yel);width:85%;color:#141414">Utrzymaj albo utnij 1 zmienną (objętość, zakres, kontakty skakanki)</div></div>
+     <div class="step"><b>Czerwony (&gt; 5, promieniowanie, objaw neuro)</b><div class="bar" style="background:var(--red);width:100%">Przerwij ćwiczenie, wróć do oceny i bezpiecznego wariantu</div></div>
+    </div>
+   </div>
+   <div class="cols">
+    <div><h3>Hierarchia celów (te 8 tygodni)</h3><ul class="t"><li><b>Cel główny:</b> siła i tolerancja wzorców bazowych (każda duża grupa 3×/tydz., każde ćwiczenie 6× w 4 tyg.).</li><li><b>Cel towarzyszący:</b> baza tlenowa (Strefa 1, &lt;VT1) 2×/tydz. w obwodzie skakanka + KB (na 1. i 3. sesji tygodnia) + codzienne ~8 tys. kroków jako tło.</li><li><b>Uzupełnienie na świeżo:</b> hamowanie lądowania (Etap 1) i moc biodra (swing KB).</li><li><b>Świadomie odłożone:</b> nauka zarzutu (Hang Power Clean), intensywna plyometria wielokierunkowa, HIIT/EMOM z burpees. Wrócisz do nich osobno, gdy będziesz chciał.</li></ul></div>
+    <div><h3>Progresja i zasada jednej zmiany</h3><ul class="t"><li>Etap 1 (tyg. 1–4) i Etap 2 (tyg. 5–8) to orientacyjna mapa, nie sztywny kalendarz. <b>Każdy wzorzec awansujesz osobno</b>, gdy przez 2 kolejne sesje domkniesz górę zakresu powtórzeń w docelowym RPE, czysto technicznie i bez pogorszenia następnego dnia.</li><li>Nie zmieniaj 6 ćwiczeń w jeden poniedziałek — wtedy przy reakcji L–S nie wiesz, co ją wywołało.</li><li>Do czasu drobnicy (1,25 i 2,5 kg) skok na sztandze oburącz to 10 kg, ale na <b>landmine (squat, press, row) skok to tylko 5 kg</b>, bo zakładasz pojedynczy talerz.</li><li><b>Tydzień lżejszy (ok. T4 i T8):</b> ucinasz objętość (o 1–2 serie), ale <b>zachowujesz ciężar</b> — to podtrzymuje siłę i zdejmuje zmęczenie.</li></ul></div>
+    <div><h3>RPE, przerwy i czas sesji</h3><ul class="t"><li>RPE 6 = 4 powtórzenia w zapasie (RIR 4), RPE 7 = 3, RPE 8 = 2. W tym planie nie schodzisz poniżej RIR 2.</li><li>Piwnica jest w domu, więc <b>nie ścinaj przerw kosztem techniki</b>. Główne ćwiczenie (A1) możesz robić w parze A1↔A2 z przerwą 2 min po parze albo osobno z przerwą 2–3 min. W parze B1↔B2 odpoczywaj 90–120 s.</li><li>Realny czas: <b>50–55 min</b> w środkową sesję tygodnia (bez obwodu) oraz <b>65–75 min</b> w sesje z obwodem i wyciszeniem.</li><li><b>Strona słabsza prowadzi objętość:</b> w ćwiczeniach jednonóż/jednorącz zawsze zaczynaj od słabszej strony i nie rób więcej powtórzeń mocniejszą.</li></ul></div>
+    <div><h3>Kondycja (Strefa 1, &lt;VT1) i skakanka</h3><ul class="t"><li><b>Nie steruj zegarkowym „60–70% HRmax”</b> — domyślne progi z opaski często mylą domeny metaboliczne. Podstawą jest <b>test mowy</b> (mówisz pełnymi zdaniami) i <b>RPE 11–12 w skali 6–20</b> (ew. ~40–55% rezerwy tętna Karvonena jako pomoc).</li><li>Skakanka to ekstensywna plyometria — o ryzyku decyduje <b>łączna liczba kontaktów</b>, nie pojedynczy skok. Dlatego wchodzi tylko <b>2×/tydz.</b> (1. i 3. sesja tygodnia, odstęp ≥72 h) i rośnie stopniowo od 20 s w rundzie (~150–200 kontaktów).</li><li>Gdy kolejnego ranka łydki lub Achilles są wyraźnie sztywne — cofnij czas skakanki o 20–30% albo zamień minutę skakanki na ruch bez udaru.</li></ul></div>
+    <div><h3>Kulszowo-goleniowe, przywodziciele i DOMS</h3><ul class="t"><li>Pełny zakres (palce–podłoga 0 cm) przy mocnym ciągnięciu oznacza zwykle niską <b>tolerancję rozciągania / siłę w wydłużeniu</b> (albo komponent nerwowy — sprawdź Slump w Tyg. 0).</li><li>Głównym bodźcem jest <b>trening oporowy w pełnym kontrolowanym zakresie</b> (RDL, głęboki przysiad, płytki Cossack). Rozciąganie statyczne <b>nie chroni przed DOMS</b> — po sesji (2 × 30 s, opcjonalnie) służy wyłącznie komfortowi i tolerancji rozciągania.</li><li><b>Ochrona przed DOMS na starcie (efekt powtórzonego bodźca, RBE):</b> na pierwszej sesji A i B wejdź celowo zbyt lekko (RDL pustym gryfem 20–30 kg bez 3-sekundowej ekscentryki; Split squat samą masą ciała). Przy łagodnym DOMS pomagają sen, lekki ruch, ciepło i 1–2 min łagodnego rolowania (omijaj zimne kąpiele i profilaktyczne NLPZ po sile).</li></ul></div>
+    <div><h3>Sprzęt, dłonie i bezpieczeństwo</h3><ul class="t"><li><b>Landmine bez uchwytu:</b> nacięta piłka tenisowa na końcu tulei, koniec gryfu stabilnie w narożniku przy macie (z dala od odnowionej ściany przy świetliku).</li><li><b>Standaryzacja dawki:</b> naklej kawałek taśmy na macie pod stopy w TRX row i pod długość kroku w split squacie — bez stałego ustawienia nie porównasz sesji.</li><li><b>Bumpery II gatunku bez gwarancji:</b> nie zrzucaj sztangi z samymi 5-tkami na gryfie; odkładaj kontrolowanie. Zaciski zawsze, pies za bramką.</li><li><b>Dłonie fizjoterapeuty:</b> paski w RDL/MC od RPE 7 i w Landmine row; <b>nigdy</b> w swingu. Chwyt u nasady palców, nie w środku dłoni.</li></ul></div>
+   </div>
+  </div>
+
+  <div class="subview" id="sub-tydzien0">
+   <h2 id="w0-head">Tydzień 0: przed startem, bez sprzętu</h2>
+   <div class="cols">
+    <div><h3>1. Badanie ruchami powtarzanymi (MDT) i testy statyczne</h3>
+     <p>Zapisz najpierw wyjściową mapę bólu oraz <b>zadanie porównywalne</b> (np. czas siedzenia/stania do pojawienia się dyskomfortu). W każdym kierunku wykonaj najpierw <b>1 powtórzenie</b>, oceń reakcję, dopiero potem <b>serię 10 powtórzeń</b> — bez zewnętrznego docisku (overpressure) na start. Zapisuj efekt <b>w trakcie i PO powrocie do pionu</b>.</p>
+     <ul class="t"><li><b>Płaszczyzna strzałkowa (kolejno):</b> zgięcie w staniu (FIS) → wyprost w staniu (EIS) → zgięcie w leżeniu tyłem (FIL) → wyprost w leżeniu przodem (EIL).</li><li><b>Ruch boczny (jeśli strzałkowa bez wyraźnej odpowiedzi):</b> ślizg boczny w staniu L i P (ważne przy skłonności do prawego zgięcia bocznego).</li><li><b>Testy statyczne (kluczowe przy Twoim wywiadzie):</b> 1–2 min siadu zgarbionego vs wyprostnego oraz stania swobodnego — sprawdź, co realnie prowokuje i co daje ulgę.</li><li><b>Reguła bezpieczeństwa i porzucenia:</b> utrwalona peryferalizacja natychmiast kończy dany kierunek. Ruch preferowany zostaw w rozgrzewce tylko wtedy, gdy daje powtarzalną ulgę — porzuć go po 3–4 sesjach bez korzyści.</li></ul>
+    </div>
+    <div><h3>2. Przesiew kulszowo-goleniowych i punkt startowy (10 min)</h3>
+     <ul class="t"><li><b>Test Slump (30 s):</b> sprawdź w siadzie ze zgięciem tułowia, czy dodanie zgięcia szyi lub grzbietowego stopy wyraźnie zmienia ciągnięcie z tyłu uda. Jeśli tak — szanuj komponent nerwowy i nie rozciągaj na siłę w bólu.</li><li><b>Test próbny bez obciążenia:</b> wykonaj po 5 powtórzeń płytkiego <b>Cossack squata</b> i statycznego <b>Split squata</b> (oznacz długość kroku) — zanotuj, która strona jest słabsza lub sztywniejsza.</li><li><b>Prosta higiena w pracy (bez przymusu rytuałów core):</b> koci grzbiet 1×8 dla komfortu oraz krótka zmiana pozycji / wstanie na 1–2 min co 30–45 min siedzenia.</li></ul>
+     <div class="vids"><a href="https://www.youtube.com/watch?v=HFGfP84uwEo" target="_blank" rel="noopener">▶ Test Slump · Physiotutors</a><a href="https://www.youtube.com/watch?v=uNMTbxi0e4Y" target="_blank" rel="noopener">▶ Koci grzbiet · Movement As Medicine</a><a href="https://www.youtube.com/watch?v=PTwV9G4M84I" target="_blank" rel="noopener">▶ Cossack squat (przywodziciele) · The Sustainable Training Method</a></div>
+    </div>
+   </div>
+   <div class="card" style="margin-top:14px">
+    <h3 style="margin-top:0">Wynik Tygodnia 0 (MDT, testy statyczne, Slump, słabsza strona)</h3>
+    <label for="mdt">Zadanie porównywalne L–S, ruch preferowany (lub brak), wynik Slump, asymetria L/P</label>
+    <textarea id="mdt"></textarea>
+    <div class="row"><button id="mdtSave" type="button">Zapisz wynik</button><span class="st" id="mdtSt"></span></div>
+   </div>
+  </div>
+
+  <div class="subview" id="sub-klatka">
+   <div class="card">
+    <h2>Po klatce K-Sport (i przyszłym rowerku): zamienniki</h2>
+    <div class="scroll"><table>
+     <thead><tr><th>Teraz (bez klatki)</th><th>Po zakupie klatki KSG037 / rowerka</th></tr></thead>
+     <tbody>
+      <tr><td>Goblet squat → Landmine squat</td><td>Przysiad ze stojaków (tylny lub przedni) z asekuratorami — Landmine zostaje jako opcja objętościowa</td></tr>
+      <tr><td>Pompki → Pompki w deficycie / z gumą</td><td>Wyciskanie sztangi na ławce KSG003 (z asekuracją) + dipy na poręczach KSG027</td></tr>
+      <tr><td>Landmine press jednorącz</td><td>Wyciskanie żołnierskie ze stojaków (OHP) — szczególnie po dokupieniu drobnicy 1,25/2,5 kg</td></tr>
+      <tr><td>Podciąganie na starym drążku</td><td>Drążek w klatce lub wyciąg górny KSG034 jako uzupełnienie objętości</td></tr>
+      <tr><td>Wiosłowanie TRX → Landmine row 1R</td><td>Wiosłowanie z klatką opartą o ławkę KSG003, wyciąg dolny / face pull na KSG034</td></tr>
+      <tr><td>RDL → Martwy ciąg z podłogi</td><td>Bez zmian — pełny standard olimpijski na macie 30 mm (RDL może wrócić jako uzupełnienie)</td></tr>
+      <tr><td>Wykrok statyczny (Split squat)</td><td>Przysiad bułgarski na ławce KSG003 lub ciężki split squat ze sztangą ze stojaków</td></tr>
+      <tr><td>Obwód 2×/tydz. (skakanka + KB)</td><td>Rowerek spinningowy magnetyczny / docelowo Concept2 RowErg (Strefa 1 i czysty krótki HIIT)</td></tr>
+     </tbody>
+    </table></div>
+   </div>
+  </div>
+ </section>
+
+ <!-- TAB 5: SYNC & BACKUP -->
+ <section class="view" id="tab-sync" aria-label="Synchronizacja i Kalendarz">
+  <div class="note err" id="gh-401-alert" style="display:none">
+   <b>Token GitHub wygasł lub jest nieprawidłowy (HTTP 401).</b> Dane lokalne na tym urządzeniu są bezpieczne, ale synchronizacja nie działa. Wygeneruj nowy Personal Access Token (classic) z zakresem <code>gist</code> (najlepiej na 90 dni lub rok), wklej go poniżej i kliknij „Połącz / Utwórz Gist” z dotychczasowym Gist ID.
+  </div>
+
+  <div class="card">
+   <h2 style="margin-bottom:6px">Auto-sync dziennika (Mac ↔ iPhone)</h2>
+   <p class="hint">Wszystkie wpisy zapisują się natychmiast lokalnie (działa offline w piwnicy). Prywatny <b>GitHub Gist</b> synchronizuje sesje, notatkę Tyg. 0 i harmonogram między urządzeniami bez żadnego serwera.</p>
+   <div class="sync-grid">
+    <div><label for="gh-token">GitHub Token (scope: gist)</label><input type="password" id="gh-token" autocomplete="off" placeholder="ghp_... lub github_pat_..."></div>
+    <div><label for="gh-id">Gist ID (zostaw puste przy 1. urządzeniu)</label><input id="gh-id" autocomplete="off" placeholder="wygeneruje się automatycznie"></div>
+   </div>
+   <div class="row">
+    <button type="button" id="gh-connect">Połącz / Utwórz Gist</button>
+    <button type="button" class="btn-sec" id="gh-pull">Synchronizuj teraz</button>
+    <button type="button" class="btn-sec" id="gh-disconnect">Rozłącz</button>
+   </div>
+   <div class="st" id="gh-st" role="status" style="margin-top:10px"></div>
+  </div>
+
+  <div class="card">
+   <h3 style="margin-top:0">Kalendarz Apple (.ics) i Kopia zapasowa (.json)</h3>
+   <p class="hint">Plik <code>.ics</code> dodaje wszystkie 24 treningi z pełną listą ćwiczeń i przypomnieniem 30 min przed do Kalendarza Apple (iCloud). Stałe UID sprawiają, że ponowny import aktualizuje przesunięte terminy bez duplikatów.</p>
+   <div class="row">
+    <button type="button" id="btn-ics-all2">Pobierz 8 tygodni (.ics)</button>
+    <button type="button" class="btn-sec" id="btn-exp">Eksportuj kopię (.json)</button>
+    <button type="button" class="btn-sec" id="btn-imp">Wczytaj kopię (.json)</button>
+    <input type="file" id="imp-file" accept=".json,application/json" style="display:none">
+   </div>
+   <div class="st" id="backup-st" role="status" style="margin-top:10px"></div>
+  </div>
+ </section>
 </main>
+
+<!-- Floating Mini-Timer Bar (widoczny na innych zakładkach, gdy timer działa) -->
+<div class="mini-tm" id="mini-tm" role="region" aria-label="Aktywny timer">
+ <div class="mini-tm-info" id="mini-tm-open">
+  <div class="mini-tm-time" id="mini-tm-time">01:30</div>
+  <div class="mini-tm-lbl" id="mini-tm-lbl">Przerwa 90 s</div>
+ </div>
+ <div style="display:flex;gap:6px">
+  <button type="button" id="mini-tm-toggle">Pauza</button>
+  <button type="button" class="btn-sec" id="mini-tm-stop">Stop</button>
+ </div>
+</div>
 
 <script>
 {
 const $=s=>document.querySelector(s);
+const $$=s=>[...document.querySelectorAll(s)];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const WD_S=['Pn','Wt','Śr','Cz','Pt','So','Nd'];
 const WD_F=['Poniedziałek','Wtorek','Środa','Czwartek','Piątek','Sobota','Niedziela'];
@@ -243,6 +558,36 @@ const dmy=d=>dm(d)+'.'+d.getFullYear();
 const wdPL=d=>(d.getDay()+6)%7;
 const todayYMD=()=>fmtYMD(new Date());
 
+// --- Nawigacja zakładek ---
+let activeTab='sesja';
+function setTab(tab){
+ if(!['sesja','plan','timer','zasady','sync'].includes(tab))return;
+ activeTab=tab;
+ for(const v of $$('.view'))v.classList.toggle('on',v.id==='tab-'+tab);
+ for(const b of $$('.tab-btn')){
+  const on=b.dataset.tab===tab;
+  b.classList.toggle('on',on);
+  if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
+ }
+ updateMiniBar();
+ if(tab==='plan'){drawGrid()}
+ window.scrollTo({top:0,behavior:'auto'});
+}
+for(const b of $$('.tab-btn'))b.addEventListener('click',()=>setTab(b.dataset.tab));
+for(const b of $$('.subtab'))b.addEventListener('click',()=>{
+ const k=b.dataset.sub;
+ for(const x of $$('.subtab'))x.classList.toggle('on',x.dataset.sub===k);
+ for(const v of $$('.subview'))v.classList.toggle('on',v.id==='sub-'+k);
+});
+
+let toastTm=null;
+function showToast(msg){
+ const t=$('#toast');$('#toast-txt').textContent=msg;t.classList.add('show');
+ clearTimeout(toastTm);toastTm=setTimeout(()=>t.classList.remove('show'),5500);
+}
+$('#toast-x').addEventListener('click',()=>$('#toast').classList.remove('show'));
+
+// --- Konfiguracja i harmonogram ---
 const CFG_K='plan8v2-cfg';
 const DEF_CFG={start:'2026-12-28',days:[0,2,4],time:'18:00',seq:1};
 let cfg={...DEF_CFG};
@@ -267,11 +612,13 @@ function buildSchedule(){
  }
  const s0=parseYMD(cfg.start),w0end=new Date(s0.getTime());w0end.setDate(w0end.getDate()-1);
  const w0h=$('#w0-head');if(w0h)w0h.textContent='Tydzień 0: do '+dmy(w0end)+', bez sprzętu';
- const sub=$('#subhead');
- if(sub)sub.textContent='Układ A / B naprzemiennie (ABA · BAB) · '+cfg.days.map(i=>WD_S[i]).join(' / ')+' od '+dmy(s0)+' (ok. 50–75 min, bez pośpiechu) · gryf 50 mm, bumpery 60 kg, KB 12 i 16 kg, drążek, TRX, gumy, skakanka.';
+ const dStr=cfg.days.map(i=>WD_S[i]).join(' / ');
+ const bsub=$('#brand-sub');if(bsub)bsub.textContent=dStr+' · od '+dm(s0)+' · ABA / BAB';
+ const ssum=$('#sched-sum');if(ssum)ssum.textContent='Harmonogram i Kalendarz · '+dStr+' od '+dmy(s0)+' · '+(cfg.time||'18:00');
 }
 const sdate=id=>schedDates[id]||parseYMD(cfg.start);
 
+// --- Dane planu ---
 const abOf=(w,day)=>{const odd=w%2===1;return day===2?(odd?'B':'A'):(odd?'A':'B')};
 const TN={A:'Trening A',B:'Trening B'};
 const TD={A:'zawias · pchanie poziome · ciągnięcie pionowe · tułów L/P',B:'przysiad · pchanie pionowe · ciągnięcie poziome · jednonóż L/P'};
@@ -393,12 +740,12 @@ const INFO={
 
 const POW={
  1:{
-  A:[{id:'pA',k:'snap',n:'Snap-down (zejście do lądowania)',d:'3 × 5 (15 hamowań) · przerwa 60 s',c:'Etap 1 kontinuum plyometrii: nauka cichego hamowania na 3 stawach przed jakimikolwiek skokami.'}],
-  B:[{id:'pB',k:'dsw',n:'Dead-stop swing KB 12 kg',d:'3 × 6 (pojedyncze z resetem) · przerwa 90 s',c:'Każde powtórzenie z pełnym odłożeniem KB na matę — czysta moc biodra bez kumulacji zmęczenia L–S.'}]
+  A:[{id:'pA',k:'snap',s:3,rest:60,n:'Snap-down (zejście do lądowania)',d:'3 × 5 (15 hamowań) · przerwa 60 s',c:'Etap 1 kontinuum plyometrii: nauka cichego hamowania na 3 stawach przed jakimikolwiek skokami.'}],
+  B:[{id:'pB',k:'dsw',s:3,rest:90,n:'Dead-stop swing KB 12 kg',d:'3 × 6 (pojedyncze z resetem) · przerwa 90 s',c:'Każde powtórzenie z pełnym odłożeniem KB na matę — czysta moc biodra bez kumulacji zmęczenia L–S.'}]
  },
  2:{
-  A:[{id:'pA2',k:'bj',n:'Skok w dal obunóż z zatrzymaniem',d:'3 × 3 (9 kontaktów) · przerwa 2 min',c:'Tylko po spełnieniu kryterium Snap-down. Skok po przekątnej maty, pełny reset między próbami.'}],
-  B:[{id:'pB2',k:'sw',n:'Swing KB oburącz (12 → 16 kg)',d:'4 × 8 · przerwa 90 s',c:'Tylko po spełnieniu kryterium Dead-stop swing. Najpierw 12 kg (do 4 × 10), potem 16 kg.'}]
+  A:[{id:'pA2',k:'bj',s:3,rest:120,n:'Skok w dal obunóż z zatrzymaniem',d:'3 × 3 (9 kontaktów) · przerwa 2 min',c:'Tylko po spełnieniu kryterium Snap-down. Skok po przekątnej maty, pełny reset między próbami.'}],
+  B:[{id:'pB2',k:'sw',s:4,rest:90,n:'Swing KB oburącz (12 → 16 kg)',d:'4 × 8 · przerwa 90 s',c:'Tylko po spełnieniu kryterium Dead-stop swing. Najpierw 12 kg (do 4 × 10), potem 16 kg.'}]
  }
 };
 
@@ -436,6 +783,7 @@ const STR={
 const COOL='<b>Opcjonalne wyciszenie (2–3 min):</b> leżenie tyłem na macie z ugiętymi kolanami (stopy na macie lub łydki na podwyższeniu) — spokojny wdech nosem (~4 s), luźny wydłużony wydech (~6–8 s). Łagodne zejście z obrotów i komfort L–S, szczególnie przy treningu wieczorem.';
 const COND=(w,day)=>{
  if(day===2)return{
+  circ:null,
   n:'Bez obwodu udarowego (regeneracja łydek i Achillesa)',
   items:[
    'Środkowa sesja tygodnia to <b>sama siła + moc</b> (ok. 50–55 min) — dzięki temu skakanka wchodzi tylko 2×/tydz. z odstępem ≥72–96 h.',
@@ -444,6 +792,7 @@ const COND=(w,day)=>{
   ]
  };
  if(w<=2)return{
+  circ:'w12',
   n:'Obwód tlenowy · Strefa 1 (<VT1) · 15 min (5 rund × 3 min)',
   items:[
    '<b>Zasada intensywności:</b> test mowy (mówisz pełnymi zdaniami) i <b>RPE 11–12 w skali 6–20</b>. Złap 2–3 min oddechu po sile i ruszaj płynnie bez przerw między rundami.',
@@ -454,6 +803,7 @@ const COND=(w,day)=>{
   ]
  };
  if(w<=4)return{
+  circ:'w34',
   n:'Obwód tlenowy · Strefa 1 (<VT1) · 15 min (5 rund × 3 min)',
   items:[
    '<b>Warunek wydłużenia skakanki:</b> brak narastającej porannej sztywności łydek/Achillesa po Tyg. 1–2 (jeśli jest sztywność — zostań na 20 s!). Test mowy + RPE 11–12.',
@@ -464,6 +814,7 @@ const COND=(w,day)=>{
   ]
  };
  return{
+  circ:'w58_5',
   n:'Obwód tlenowy A+A · Strefa 1 (<VT1) · 15–18 min (5–6 rund × 3 min)',
   items:[
    '<b>Zasada:</b> równe tętno w teście mowy (RPE 11–13 w skali 6–20), bez „pompy” i bez psucia techniki swingu. Jeśli łydki są zmęczone — zostaw 30 s skakanki.',
@@ -482,11 +833,75 @@ const plan=(w,day)=>{
 
 const IDS=[];for(let w=1;w<=8;w++)for(const d of [1,2,3])IDS.push('w'+w+'-'+d);
 
-let db=null,logs={},cur='w1-1',dirty=false,picked=false,mdtDirty=false,first=true;
+let db=null,logs={},cur='w1-1',dirty=false,picked=false,mdtDirty=false,first=true,ghAuthErr=false;
 
 const isDone=L=>!!(L&&!L.deleted);
 const painOf=L=>{if(!isDone(L))return null;const v=[L.bol,L.bolJutro].filter(x=>typeof x==='number');return v.length?Math.max(...v):null};
+
+function updateProgressUI(){
+ const doneCnt=IDS.filter(id=>isDone(logs[id])).length;
+ const pct=Math.round(doneCnt/IDS.length*100);
+ const pp=$('#prog-pill');if(pp)pp.textContent=doneCnt+' / '+IDS.length;
+ const pt=$('#plan-prog-txt');if(pt)pt.textContent='Ukończono '+doneCnt+' z '+IDS.length+' sesji ('+pct+'%)';
+ const pb=$('#pbar');if(pb)pb.style.width=pct+'%';
+ const nx=IDS.find(i=>!isDone(logs[i]));
+ const nt=$('#plan-next-txt');
+ if(nt){
+  if(nx){const [ws,ds]=nx.slice(1).split('-'),sd=sdate(nx);nt.textContent='Następna nieukończona: T'+ws+' · '+TN[abOf(Number(ws),Number(ds))]+' ('+WD_S[wdPL(sd)]+', '+dm(sd)+')'}
+  else nt.textContent='Wszystkie 24 sesje ukończone! Czas na kolejny blok lub przejście na klatkę KSG037.';
+ }
+}
+
+function setSyncVisual(state,label){
+ const dot=$('#sync-dot'),lbl=$('#sync-lbl'),b=$('#tab-sync-badge'),al=$('#gh-401-alert');
+ if(dot){dot.className='sync-dot'+(state==='ok'?' ok':state==='off'?' off':state==='err'?' err':'')}
+ if(lbl&&label)lbl.textContent=label;
+ if(b)b.classList.toggle('show',state==='err');
+ if(al)al.style.display=state==='err'?'block':'none';
+}
+
+// --- Historia poprzednich sesji dla każdego ćwiczenia ---
+function fmtExEntry(o,u){
+ const parts=[];
+ if(o.kg)parts.push(o.kg);
+ if(u){
+  if(o.p||o.pP)parts.push('L: '+(o.p||'—')+' / P: '+(o.pP||'—'));
+ }else if(o.p){parts.push(o.p)}
+ if(o.rpe)parts.push('RPE '+o.rpe);
+ return parts.join(' · ');
+}
+function findPrevHistory(curId,ex){
+ const idx=IDS.indexOf(curId);
+ if(idx<=0)return[];
+ const [cws,cds]=curId.slice(1).split('-');
+ const curAb=abOf(Number(cws),Number(cds));
+ const exact=[],fallback=[];
+ for(let i=idx-1;i>=0;i--){
+  const pid=IDS[i],L=logs[pid];
+  if(!isDone(L)||!L.ex)continue;
+  const [pws,pds]=pid.slice(1).split('-'),pw=Number(pws),pday=Number(pds),pP=plan(pw,pday);
+  const all=[...pP.pow,...pP.str];
+  const mExact=all.find(pe=>pe.k===ex.k);
+  if(mExact&&L.ex[mExact.id]){
+   const o=L.ex[mExact.id];
+   if(o.kg||o.p||o.pP||o.rpe){
+    exact.push({pid,w:pw,ab:pP.ab,name:mExact.n,u:!!mExact.u,o,same:true});
+    if(exact.length>=2)break;
+   }
+  }else if(!fallback.length&&pP.ab===curAb){
+   const mSlot=all.find(pe=>pe.id===ex.id);
+   if(mSlot&&L.ex[mSlot.id]){
+    const o=L.ex[mSlot.id];
+    if(o.kg||o.p||o.pP||o.rpe)fallback.push({pid,w:pw,ab:pP.ab,name:mSlot.n,u:!!mSlot.u,o,same:false});
+   }
+  }
+ }
+ return exact.length?exact:fallback;
+}
+
+// --- Siatka 8 tygodni ---
 function drawGrid(){
+ updateProgressUI();
  const td=todayYMD();
  let h='<div></div><div class="bl" style="grid-column:2/6">Etap 1 · baza (orient. tyg. 1–4)</div><div class="bl" style="grid-column:6/10">Etap 2 · progresja po kryterium (tyg. 5–8)</div><div></div>';
  for(let w=1;w<=8;w++)h+='<div class="wk"><b>T'+w+'</b>'+dm(sdate('w'+w+'-1'))+'</div>';
@@ -508,44 +923,124 @@ function drawGrid(){
  if(selEl&&selEl.scrollIntoView)selEl.scrollIntoView({inline:'nearest',block:'nearest'});
 }
 
+// --- Widok sesji ---
 const TAGS=['A1','A2','B1','B2'];
-function exRow(e,dose,tag){
+function exRow(e,dose,setCount,restSec,tag){
  const I=INFO[e.k||e.id]||{};
  const vids=(I.v||[]).map(k=>V[k]).filter(Boolean).map(([u,l])=>'<a href="'+u+'" target="_blank" rel="noopener">▶ '+esc(l)+'</a>').join('');
  const ext=I.ext?'<div class="ext"><b>Wskazówka:</b> '+I.ext+'</div>':'';
  const cr=I.cr?'<div class="cr"><b>Kryterium:</b> '+I.cr+'</div>':'';
  const wa=I.w?'<details class="wa"><summary>Na co uważać</summary><ul>'+I.w.map(x=>'<li>'+x+'</li>').join('')+'</ul></details>':'';
+
+ // Historia poprzednich sesji
+ const hist=findPrevHistory(cur,e);
+ let prevHtml='';
+ if(hist.length){
+  const h1=hist[0],s1=fmtExEntry(h1.o,h1.u);
+  const label=h1.same?('Ostatnio (T'+h1.w+' · '+h1.ab+'): '):('Poprz. szczebel ('+esc(h1.name)+', T'+h1.w+' · '+h1.ab+'): ');
+  const older=hist[1]?('<span class="prev-older">Wcześniej (T'+hist[1].w+' · '+hist[1].ab+'): '+esc(fmtExEntry(hist[1].o,hist[1].u))+'</span>'):'';
+  const copyBtn=(h1.same&&h1.o.kg)?'<button type="button" class="btn-copy" data-copy-ex="'+e.id+'" data-copy-kg="'+esc(h1.o.kg)+'">Użyj '+esc(h1.o.kg)+'</button>':'';
+  prevHtml='<div class="prev-bar"><div><span><b>'+label+'</b>'+esc(s1)+'</span>'+older+'</div>'+copyBtn+'</div>';
+ }
+
+ // Kółka serii S1..Sn + przycisk timera przerwy (+ szybki timer Carry L/P dla suitcase carry)
+ let setBtns='';
+ for(let i=1;i<=setCount;i++)setBtns+='<button type="button" class="set-b" data-set-ex="'+e.id+'" data-set-i="'+(i-1)+'" aria-pressed="false">S'+i+'</button>';
+ const restLbl=restSec>=120?(restSec/60)+' min':restSec+' s';
+ const curW=Number(cur.slice(1).split('-')[0])||1;
+ const carryKey=curW<=2?'carry30':curW<=4?'carry40':'carry50';
+ const carryBtn=e.k==='sc'?'<button type="button" class="rest-b" style="margin-left:0" data-launch-circ="'+carryKey+'">⏱ Carry '+carryKey.slice(5)+' s</button>':'';
+ const setsBar='<div class="sets-row">'+setBtns+'<button type="button" class="rest-b" data-start-rest="'+restSec+'" data-rest-lbl="'+esc(e.n)+'">⏱ '+restLbl+'</button>'+carryBtn+'</div>';
+
  const f=(k,l,m)=>'<div><label for="f-'+e.id+'-'+k+'">'+l+'</label><input id="f-'+e.id+'-'+k+'"'+(m?' inputmode="'+m+'"':'')+' data-ex="'+e.id+'" data-k="'+k+'"></div>';
  const ins=e.u?f('kg','Ciężar')+f('p','Lewa')+f('pP','Prawa')+f('rpe','RPE','decimal'):f('kg','Ciężar')+f('p','Powt. lub czas')+f('rpe','RPE','decimal');
- return '<div class="ex"><div><div class="nm">'+(tag?'<span class="tag">'+tag+'</span>':'')+e.n+'</div><div class="ds">'+dose+'</div><div class="cu">'+e.c+'</div>'+ext+cr+(vids?'<div class="vids">'+vids+'</div>':'')+wa+'</div><div class="f3'+(e.u?' f4':'')+'">'+ins+'</div></div>';
+ return '<div class="ex"><div><div class="nm">'+(tag?'<span class="tag">'+tag+'</span>':'')+e.n+'</div><div class="ds">'+dose+'</div><div class="cu">'+e.c+'</div>'+prevHtml+setsBar+ext+cr+(vids?'<div class="vids">'+vids+'</div>':'')+wa+'</div><div class="f3'+(e.u?' f4':'')+'">'+ins+'</div></div>';
+}
+
+function qchips(targetId,items){
+ return '<div class="qchips" data-qfor="'+targetId+'">'+items.map(([v,lbl])=>'<button type="button" class="qchip" data-qval="'+esc(v)+'">'+esc(lbl||v)+'</button>').join('')+'</div>';
 }
 
 function renderDetail(){
  const [ws,ds]=cur.slice(1).split('-'),w=Number(ws),day=Number(ds),P=plan(w,day),sd=sdate(cur);
+ const idx=IDS.indexOf(cur),prevId=idx>0?IDS[idx-1]:null,nextId=idx<IDS.length-1?IDS[idx+1]:null;
+ const done=isDone(logs[cur]);
  const notes=[];
- let h='<div class="sh"><h2>Tydzień '+w+' · '+TN[P.ab]+'</h2><span class="chip">'+WD_F[wdPL(sd)]+', '+dmy(sd)+'</span><span class="chip">'+(day===2?'sama siła · 50–55 min':'z obwodem · 65–75 min')+'</span><span class="chip acc">siła: '+P.s+' serie · RPE '+P.rpe+'</span><button type="button" class="btn-sec" id="btn-ics-one" style="min-height:34px;padding:4px 12px;font-size:14px">Ta sesja (.ics)</button></div><p class="hint" style="margin-bottom:8px"><b>Wzór sesji:</b> '+TD[P.ab]+'</p>';
  if(w===1)notes.push('Tydzień 1 to dawka próbna i ochrona przed DOMS (efekt RBE): 2 serie @ RPE 6. Na 1. sesji A zrób RDL pustym gryfem 20–30 kg płynnie (6–8 powt., bez 3-sekundowej ekscentryki), a na 1. sesji B Split squat samą masą ciała. Oznacz też taśmą linię stóp do TRX i długość kroku do split squata.');
  if(w===4)notes.push('Tydzień lżejszy (deload objętości): ucinasz 1 serię, ale zachowujesz ciężar z Tygodnia 3 (RPE 7). Jeśli zmęczenie dopadło wcześniej lub wcale go nie czujesz — przesuń ten tydzień wg odpowiedzi, nie kalendarza.');
  if(w===5)notes.push('Etap 2 wchodzi tylko dla tych ćwiczeń, w których spełniłeś kryterium (2 kolejne sesje w górze zakresu przy docelowym RPE). Nie zmieniaj wszystkich wzorców jednego dnia — wprowadzaj po 1–2 zmiany na tydzień.');
  if(w===8)notes.push(P.ab==='A'?'Tydzień kontrolny (A): w głównym zawiasie (Martwy ciąg lub RDL) zrób 1 serię kontrolną 5 powtórzeń na RPE 8 i zapisz ciężar. Pozostałe ćwiczenia: 2 serie, RPE 7.':'Tydzień kontrolny (B): w Landmine squat (lub Goblet) i Landmine press zrób po 1 serii kontrolnej 5–6 powtórzeń na RPE 8 i zapisz ciężar. Reszta: 2 serie, RPE 7.');
- h+=notes.map(x=>'<p class="note">'+x+'</p>').join('');
- h+='<h3>Przygotowanie · 6–8 min</h3><ol class="prep">'+PREP(P.ab).map(x=>'<li>'+x+'</li>').join('')+'</ol>';
- h+='<h3>Moc na świeżo · 8–10 min</h3><p class="hint">Zawsze przed siłą, z pełną przerwą. Kończ serię przy spadku jakości lub głośnym lądowaniu.</p>'+P.pow.map(e=>exRow(e,e.d)).join('');
- h+='<h3>Siła · 35–40 min</h3><p class="hint">A1 i A2 w parze (przerwa 2 min po parze) albo A1 osobno (2–3 min przerwy). B1 i B2 w parze (90–120 s po parze). B2 maksymalnie 3 serie. Jednonóż/jednorącz zawsze od słabszej strony.</p>'+P.str.map((e,i)=>exRow(e,(e.a?Math.min(P.s,3):P.s)+' × '+e.r+' · RPE '+P.rpe,TAGS[i])).join('');
- h+='<h3>Kondycja i wyciszenie</h3><div class="cond"><b>'+P.cond.n+'</b><ul>'+P.cond.items.map(x=>'<li>'+x+'</li>').join('')+'</ul></div>';
- h+='<h3>Po sesji (dziennik odpowiedzi)</h3><div class="sess">'+
+
+ let h='<div class="card">'+
+  '<div class="sess-nav">'+
+   '<button type="button" class="btn-sec btn-sm" id="btn-prev"'+(prevId?' data-go="'+prevId+'"':' disabled')+'>← Poprz.</button>'+
+   '<div class="sess-title"><h2>Tydzień '+w+' · '+TN[P.ab]+'</h2><div class="sub">'+WD_F[wdPL(sd)]+', '+dmy(sd)+'</div></div>'+
+   '<button type="button" class="btn-sec btn-sm" id="btn-next"'+(nextId?' data-go="'+nextId+'"':' disabled')+'>Nast. →</button>'+
+  '</div>'+
+  '<div class="sh">'+
+   '<span class="chip ok" id="saved-chip"'+(done?'':' style="display:none"')+'>✓ Zapisano</span>'+
+   '<span class="chip">'+(day===2?'sama siła · 50–55 min':'z obwodem · 65–75 min')+'</span>'+
+   '<span class="chip acc">siła: '+P.s+' serie · RPE '+P.rpe+'</span>'+
+   '<button type="button" class="btn-sec btn-sm" id="btn-open-grid">Siatka 8 tyg.</button>'+
+   '<button type="button" class="btn-sec btn-sm" id="btn-ics-one">Ta sesja (.ics)</button>'+
+  '</div>'+
+  '<p class="hint" style="margin:10px 0 0"><b>Wzór sesji:</b> '+TD[P.ab]+'</p>'+
+  notes.map(x=>'<p class="note">'+x+'</p>').join('')+
+ '</div>';
+
+ // Przygotowanie z odhaczaniem
+ h+='<h3>Przygotowanie · 6–8 min</h3><div class="prep-list">'+
+  PREP(P.ab).map((x,i)=>'<div class="prep-item" data-prep-i="'+i+'" role="checkbox" aria-checked="false" tabindex="0"><span class="prep-chk"></span><span>'+x+'</span></div>').join('')+
+ '</div>';
+
+ // Moc na świeżo
+ h+='<h3>Moc na świeżo · 8–10 min</h3><p class="hint">Zawsze przed siłą, z pełną przerwą. Kończ serię przy spadku jakości lub głośnym lądowaniu.</p>'+
+  P.pow.map(e=>exRow(e,e.d,e.s||3,e.rest||90)).join('');
+
+ // Siła
+ h+='<h3>Siła · 35–40 min</h3><p class="hint">A1 i A2 w parze (przerwa 2 min po parze) albo A1 osobno (2–3 min przerwy). B1 i B2 w parze (90–120 s po parze). B2 maksymalnie 3 serie. Jednonóż/jednorącz zawsze od słabszej strony.</p>'+
+  P.str.map((e,i)=>{
+   const sc=e.a?Math.min(P.s,3):P.s;
+   const rsec=i<2?120:90;
+   return exRow(e,sc+' × '+e.r+' · RPE '+P.rpe,sc,rsec,TAGS[i]);
+  }).join('');
+
+ // Kondycja + 1-tap launch timera
+ h+='<h3>Kondycja i wyciszenie</h3><div class="cond"><b>'+P.cond.n+'</b><ul>'+P.cond.items.map(x=>'<li>'+x+'</li>').join('')+'</ul>'+
+  '<div class="row">'+
+   (P.cond.circ?'<button type="button" data-launch-circ="'+P.cond.circ+'">▶ Uruchom timer obwodu (głos PL)</button>':'')+
+   '<button type="button" class="btn-sec" data-launch-circ="breath">▶ Wyciszenie 3 min (oddech)</button>'+
+  '</div></div>';
+
+ // Po sesji z pigułkami
+ const khrChips=day===2
+  ?[['Dzień bez obwodu','Bez obwodu']]
+  :[['15 min · pełne zdania · RPE 11','15 min · RPE 11'],['15 min · pełne zdania · RPE 12','15 min · RPE 12'],['18 min · pełne zdania · RPE 12','18 min · RPE 12']];
+
+ h+='<div class="card" style="margin-top:16px"><h3 style="margin-top:0">Po sesji (dziennik odpowiedzi)</h3><div class="sess">'+
   '<div class="m1"><label for="f-data">Data wykonania</label><input type="date" id="f-data"></div>'+
-  '<div><label for="f-bol">Ból L–S w trakcie (0–10)</label><input type="number" inputmode="numeric" min="0" max="10" id="f-bol"></div>'+
-  '<div><label for="f-jutro">Ból L–S następnego dnia</label><input type="number" inputmode="numeric" min="0" max="10" id="f-jutro"></div>'+
-  '<div class="m1"><label for="f-zad">Zadanie porównywalne L–S</label><input id="f-zad" placeholder="siedzenie / stanie: bez zmian / lepiej"></div>'+
-  '<div class="m1"><label for="f-lyd">Łydki / Achilles po 24 h</label><input id="f-lyd" placeholder="ok / lekka sztywność"></div>'+
-  '<div class="m1"><label for="f-khr">Obwód (czas · mowa · RPE 6–20)</label><input id="f-khr" placeholder="15 min · pełne zdania · RPE 12"></div>'+
+  '<div><label for="f-bol">Ból L–S w trakcie</label><input type="number" inputmode="numeric" min="0" max="10" id="f-bol" placeholder="0–10">'+qchips('f-bol',[['0'],['1'],['2'],['3'],['4'],['5']])+'</div>'+
+  '<div><label for="f-jutro">Ból L–S nazajutrz</label><input type="number" inputmode="numeric" min="0" max="10" id="f-jutro" placeholder="0–10">'+qchips('f-jutro',[['0'],['1'],['2'],['3'],['4'],['5']])+'</div>'+
+  '<div class="m1"><label for="f-zad">Zadanie porównywalne L–S</label><input id="f-zad" placeholder="siedzenie / stanie: bez zmian / lepiej">'+qchips('f-zad',[['Lepiej'],['Bez zmian'],['Gorzej (siedzenie)'],['Gorzej (stanie)']])+'</div>'+
+  '<div class="m1"><label for="f-lyd">Łydki / Achilles po 24 h</label><input id="f-lyd" placeholder="ok / lekka sztywność">'+qchips('f-lyd',[['OK'],['Lekka sztywność'],['Wyraźna sztywność']])+'</div>'+
+  '<div class="m1"><label for="f-khr">Obwód (czas · mowa · RPE 6–20)</label><input id="f-khr" placeholder="15 min · pełne zdania · RPE 12">'+qchips('f-khr',khrChips)+'</div>'+
   '<div class="w"><label for="f-uw">Uwagi: L vs P, guma, linia TRX, długość kroku, technika</label><textarea id="f-uw"></textarea></div></div>'+
-  '<div class="row"><button type="button" id="save">Zapisz sesję</button><button type="button" class="btn-danger" id="clear-sess">Wyczyść sesję</button><span class="st" id="st" role="status"></span></div>';
+  '<div class="row"><button type="button" id="save">Zapisz sesję</button><button type="button" class="btn-danger" id="clear-sess">Wyczyść sesję</button><span class="st" id="st" role="status"></span></div>'+
+  '<div class="sess-nav" style="margin:16px 0 0;padding-top:12px;border-top:1px solid var(--line)">'+
+   '<button type="button" class="btn-sec btn-sm"'+(prevId?' data-go="'+prevId+'"':' disabled')+'>← Poprzednia sesja</button>'+
+   '<button type="button" class="btn-sec btn-sm"'+(nextId?' data-go="'+nextId+'"':' disabled')+'>Następna sesja →</button>'+
+  '</div></div>';
+
  $('#det').innerHTML=h;
+ highlightRecommendedCircuit(P.cond.circ);
  dirty=false;fill();
 }
 
+function highlightRecommendedCircuit(circKey){
+ for(const b of $$('#circuit-presets [data-circ]'))b.classList.toggle('rec',!!circKey&&b.dataset.circ===circKey);
+}
+
+// --- Storage i Drafty ---
 const DK=id=>'plan8v2-szkic-'+id;
 const LK='plan8v2-lokalny-log';
 const MDTK='plan8v2-mdt';
@@ -557,28 +1052,50 @@ const dropDraft=id=>{try{localStorage.removeItem(DK(id))}catch(e){}};
 const loadGh=()=>{try{return JSON.parse(localStorage.getItem(GHK)||'null')||{token:'',id:''}}catch(e){return{token:'',id:''}}};
 const saveGh=g=>{try{localStorage.setItem(GHK,JSON.stringify(g))}catch(e){}};
 
+function syncQChips(){
+ for(const grp of $$('#det .qchips')){
+  const inp=$('#'+grp.dataset.qfor);
+  const val=inp?inp.value.trim():'';
+  for(const b of grp.querySelectorAll('.qchip'))b.classList.toggle('on',val!==''&&val===b.dataset.qval);
+ }
+}
+
 function fill(){
- const D=getDraft(cur),S=isDone(logs[cur])?logs[cur]:null,L=D||S||{},ex=L.ex||{};
- for(const el of document.querySelectorAll('#det [data-ex]')){const o=ex[el.dataset.ex]||{};el.value=String(o[el.dataset.k]??'')}
+ const D=getDraft(cur),S=isDone(logs[cur])?logs[cur]:null,L=D||S||{},ex=L.ex||{},sets=L.sets||{},prep=L.prep||[];
+ for(const el of $$('#det [data-ex]')){const o=ex[el.dataset.ex]||{};el.value=String(o[el.dataset.k]??'')}
+ for(const b of $$('#det .set-b')){
+  const arr=sets[b.dataset.setEx]||[];
+  const on=!!arr[Number(b.dataset.setI)];
+  b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false');
+ }
+ for(const p of $$('#det .prep-item')){
+  const on=!!prep[Number(p.dataset.prepI)];
+  p.classList.toggle('done',on);p.setAttribute('aria-checked',on?'true':'false');
+  p.querySelector('.prep-chk').textContent=on?'✓':'';
+ }
  const set=(s,v)=>{const el=$(s);if(el)el.value=v==null?'':String(v)};
  set('#f-data',L.data||fmtYMD(sdate(cur)));set('#f-bol',L.bol);set('#f-jutro',L.bolJutro);set('#f-zad',L.zad);set('#f-lyd',L.lyd);set('#f-khr',L.khr);set('#f-uw',L.uwagi);
+ syncQChips();
  const st=$('#st');
  if(D){dirty=true;if(st)st.textContent='Niezapisany szkic z tego urządzenia. Zapisz sesję.'}
  else if(st)st.textContent=S&&S.zapisano?'Zapisano: '+S.zapisano:'';
 }
+
 const numN=(s,max)=>{const el=$(s),v=el?el.value.trim():'';if(v==='')return null;const n=Math.round(Number(v));return Number.isFinite(n)?Math.min(max,Math.max(0,n)):null};
 const num=s=>numN(s,10);
 function collect(){
- const ex={};
- for(const el of document.querySelectorAll('#det [data-ex]')){(ex[el.dataset.ex]??={})[el.dataset.k]=el.value.trim()}
- return{data:$('#f-data').value,bol:num('#f-bol'),bolJutro:num('#f-jutro'),zad:$('#f-zad').value.trim(),lyd:$('#f-lyd').value.trim(),khr:$('#f-khr').value.trim(),uwagi:$('#f-uw').value,ex};
+ const ex={},sets={},prep=[];
+ for(const el of $$('#det [data-ex]')){(ex[el.dataset.ex]??={})[el.dataset.k]=el.value.trim()}
+ for(const b of $$('#det .set-b')){const k=b.dataset.setEx,i=Number(b.dataset.setI);(sets[k]??=[])[i]=b.classList.contains('on')?1:0}
+ for(const p of $$('#det .prep-item'))prep[Number(p.dataset.prepI)]=p.classList.contains('done')?1:0;
+ return{data:$('#f-data').value,bol:num('#f-bol'),bolJutro:num('#f-jutro'),zad:$('#f-zad').value.trim(),lyd:$('#f-lyd').value.trim(),khr:$('#f-khr').value.trim(),uwagi:$('#f-uw').value,ex,sets,prep};
 }
 const putDraft=()=>{try{localStorage.setItem(DK(cur),JSON.stringify(collect()))}catch(e){}};
 const stamp=()=>{const d=new Date();return dm(d)+'.'+d.getFullYear()+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
 
 // --- Kalendarz Apple (.ics, RFC 5545) ---
 const icsEsc=s=>String(s).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\r?\n/g,'\\n');
-const icsFold=line=>{const out=[];let cur=line;while(cur.length>55){out.push(cur.slice(0,55));cur=' '+cur.slice(55)}out.push(cur);return out.join('\r\n')};
+const icsFold=line=>{const out=[];let c=line;while(c.length>55){out.push(c.slice(0,55));c=' '+c.slice(55)}out.push(c);return out.join('\r\n')};
 const icsDT=(d,hm)=>{const [H,M]=(hm||'18:00').split(':').map(Number);const p=n=>String(n).padStart(2,'0');return ''+d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+'T'+p(H||18)+p(M||0)+'00'};
 const icsAddMin=(d,hm,mins)=>{const [H,M]=(hm||'18:00').split(':').map(Number);const x=new Date(d.getFullYear(),d.getMonth(),d.getDate(),H||18,M||0,0);x.setMinutes(x.getMinutes()+mins);const p=n=>String(n).padStart(2,'0');return ''+x.getFullYear()+p(x.getMonth()+1)+p(x.getDate())+'T'+p(x.getHours())+p(x.getMinutes())+'00'};
 function buildICS(ids){
@@ -619,8 +1136,8 @@ function downloadText(name,txt,mime){
 
 // --- Synchronizacja GitHub Gist + JSON Backup ---
 const GIST_FILE='plan-mateusz-8tyg-sync.json';
-const packAll=()=>({v:2,updatedAt:Date.now(),cfg,mdt:{txt:$('#mdt').value,updatedAt:mdtUpdatedAt},logs});
 let mdtUpdatedAt=0;
+const packAll=()=>({v:2,updatedAt:Date.now(),cfg,mdt:{txt:$('#mdt').value,updatedAt:mdtUpdatedAt},logs});
 function mergeRemote(R){
  if(!R||typeof R!=='object')return;
  if(R.cfg&&typeof R.cfg.start==='string'&&Array.isArray(R.cfg.days)&&R.cfg.days.length===3){
@@ -648,12 +1165,19 @@ async function ghPush(silent){
    headers:{Authorization:'Bearer '+g.token,'Content-Type':'application/json',Accept:'application/vnd.github+json'},
    body:JSON.stringify({files:{[GIST_FILE]:{content:JSON.stringify(packAll(),null,2)}}})
   });
+  if(res.status===401){
+   ghAuthErr=true;setSyncVisual('err','Token 401');
+   if(st)st.textContent='Token GitHub wygasł (HTTP 401) — wklej nowy token (scope: gist). Dane lokalne są bezpieczne.';
+   return false;
+  }
   if(!res.ok)throw new Error('HTTP '+res.status);
+  ghAuthErr=false;
   const s=stamp();
   if(st)st.textContent='Zsynchronizowano (Gist): '+s;
-  note('Sync Gist aktywny · ostatnia synchronizacja: '+s);
+  setSyncVisual('ok','Gist OK');
   return true;
  }catch(e){
+  setSyncVisual('off','Offline');
   if(st)st.textContent='Offline lub błąd syncu ('+e.message+') — dane bezpieczne lokalnie.';
   return false;
  }
@@ -665,15 +1189,22 @@ async function ghPull(silent){
   const res=await fetch('https://api.github.com/gists/'+encodeURIComponent(g.id),{
    headers:{Authorization:'Bearer '+g.token,Accept:'application/vnd.github+json'}
   });
+  if(res.status===401){
+   ghAuthErr=true;setSyncVisual('err','Token 401');
+   if(st)st.textContent='Token GitHub wygasł (HTTP 401) — wygeneruj nowy token w GitHubie i wklej poniżej.';
+   return false;
+  }
   if(!res.ok)throw new Error('HTTP '+res.status);
+  ghAuthErr=false;
   const data=await res.json();
   const f=data.files&&(data.files[GIST_FILE]||Object.values(data.files)[0]);
-  if(f&&f.content){mergeRemote(JSON.parse(f.content));renderSchedUI();buildSchedule();drawGrid();if(!dirty)fill()}
+  if(f&&f.content){mergeRemote(JSON.parse(f.content));renderSchedUI();buildSchedule();drawGrid();if(!dirty)renderDetail()}
   const s=stamp();
   if(st)st.textContent='Pobrano i scalono: '+s;
-  note('Sync Gist aktywny · pobrano: '+s);
+  setSyncVisual('ok','Gist OK');
   return true;
  }catch(e){
+  setSyncVisual('off','Offline');
   if(st)st.textContent='Nie udało się pobrać z Gista ('+e.message+').';
   return false;
  }
@@ -682,26 +1213,30 @@ async function ghPull(silent){
 async function save(){
  const id=cur,[ws,ds]=id.slice(1).split('-'),w=Number(ws),day=Number(ds),F=collect();
  const doc={w,day,ab:abOf(w,day),...F,data:F.data||fmtYMD(sdate(id)),zapisano:stamp(),updatedAt:Date.now()};
- const b=$('#save'),st=$('#st');b.disabled=true;st.textContent='Zapisuję…';
- logs[id]=doc;saveLocal(logs);dropDraft(id);dirty=false;$('#f-data').value=doc.data;drawGrid();
+ const b=$('#save'),st=$('#st');if(b)b.disabled=true;if(st)st.textContent='Zapisuję…';
+ logs[id]=doc;saveLocal(logs);dropDraft(id);dirty=false;
+ const fd=$('#f-data');if(fd)fd.value=doc.data;
+ const sc=$('#saved-chip');if(sc)sc.style.display='';
+ drawGrid();
  if(db){
-  try{await db.doc('sesje/'+id).set(doc);st.textContent='Zapisano (chmura): '+doc.zapisano;b.disabled=false;return true}
-  catch(e){st.textContent='Zapisano lokalnie (błąd chmury).';b.disabled=false;return true}
+  try{await db.doc('sesje/'+id).set(doc);if(st)st.textContent='Zapisano (chmura): '+doc.zapisano;if(b)b.disabled=false;return true}
+  catch(e){if(st)st.textContent='Zapisano lokalnie (błąd chmury).';if(b)b.disabled=false;return true}
  }
  const g=loadGh();
  if(g.token&&g.id){
   const ok=await ghPush(true);
-  st.textContent=ok?'Zapisano i zsynchronizowano: '+doc.zapisano:'Zapisano lokalnie (offline): '+doc.zapisano;
+  if(st)st.textContent=ok?'Zapisano i zsynchronizowano: '+doc.zapisano:(ghAuthErr?'Zapisano lokalnie (token Gist wygasł — zakładka Sync).':'Zapisano lokalnie (offline): '+doc.zapisano);
  }else{
-  st.textContent='Zapisano lokalnie: '+doc.zapisano;
+  if(st)st.textContent='Zapisano lokalnie: '+doc.zapisano;
  }
- b.disabled=false;return true;
+ if(b)b.disabled=false;return true;
 }
+
 async function clearSession(){
  const id=cur;
  if(!confirm('Wyczyścić wszystkie zapisane dane dla tej sesji ('+id.toUpperCase()+')?'))return;
  logs[id]={deleted:true,updatedAt:Date.now()};
- saveLocal(logs);dropDraft(id);dirty=false;drawGrid();fill();
+ saveLocal(logs);dropDraft(id);dirty=false;drawGrid();renderDetail();
  const st=$('#st');
  if(db){try{await db.doc('sesje/'+id).delete()}catch(e){}}
  const g=loadGh();
@@ -711,9 +1246,16 @@ async function clearSession(){
  }else if(st){st.textContent='Wyczyszczono lokalnie.'}
 }
 
-function select(id){if(!IDS.includes(id)||id===cur&&$('#det').innerHTML)return;cur=id;drawGrid();renderDetail()}
+async function goToSession(id,switchToSesja){
+ if(!IDS.includes(id))return;
+ picked=true;
+ if(id!==cur&&dirty&&!(await save()))return;
+ cur=id;
+ history.replaceState(null,'','#'+id.toLowerCase());
+ drawGrid();renderDetail();
+ if(switchToSesja)setTab('sesja');
+}
 function fromHash(){const m=location.hash.slice(1).match(/^w([1-8])-([1-3])$/i);return m?'w'+m[1]+'-'+m[2]:null}
-const note=s=>{$('#dbn').textContent=s};
 
 // --- Pasek harmonogramu i sprawdzanie daty ---
 let tempDays=null;
@@ -729,12 +1271,12 @@ function showDayStatus(ymd){
  const d=parseYMD(ymd),hit=dateToId[ymd];
  if(hit){
   const [ws,ds]=hit.slice(1).split('-'),w=Number(ws),day=Number(ds),ab=abOf(w,day);
-  box.innerHTML='<span><b>'+WD_F[wdPL(d)]+', '+dmy(d)+'</b> → Tydzień '+w+' · <b>'+TN[ab]+'</b> ('+(day===2?'sama siła':'z obwodem')+')</span>'+(hit!==cur?'<button type="button" class="btn-ghost" data-jump="'+hit+'">Otwórz sesję</button>':'<span>(wybrana poniżej)</span>');
+  box.innerHTML='<span><b>'+WD_F[wdPL(d)]+', '+dmy(d)+'</b> → Tydzień '+w+' · <b>'+TN[ab]+'</b> ('+(day===2?'sama siła':'z obwodem')+')</span><button type="button" class="btn-sm" data-jump="'+hit+'">Otwórz sesję</button>';
   return;
  }
  const firstD=sdate('w1-1'),lastD=sdate('w8-3');
  if(d<firstD){
-  box.innerHTML='<span><b>'+WD_F[wdPL(d)]+', '+dmy(d)+'</b> → Tydzień 0 (przed startem). Pierwszy trening: <b>'+WD_F[wdPL(firstD)]+', '+dmy(firstD)+'</b> (T1 · Trening A).</span><button type="button" class="btn-ghost" data-jump="w1-1">Pokaż T1 A</button>';
+  box.innerHTML='<span><b>'+WD_F[wdPL(d)]+', '+dmy(d)+'</b> → Tydzień 0 (przed startem). Pierwszy trening: <b>'+WD_F[wdPL(firstD)]+', '+dmy(firstD)+'</b> (T1 · Trening A).</span><button type="button" class="btn-sm" data-jump="w1-1">Pokaż T1 A</button>';
   return;
  }
  if(d>lastD){
@@ -744,7 +1286,7 @@ function showDayStatus(ymd){
  const nextId=IDS.find(id=>sdate(id)>d);
  const nd=nextId?sdate(nextId):null;
  const [nws,nds]=nextId?nextId.slice(1).split('-'):['1','1'];
- box.innerHTML='<span><b>'+WD_F[wdPL(d)]+', '+dmy(d)+'</b> → dzień wolny (regeneracja · ~8 tys. kroków).'+(nd?' Następny trening: <b>'+WD_F[wdPL(nd)]+', '+dmy(nd)+'</b> (T'+nws+' · '+TN[abOf(Number(nws),Number(nds))]+').':'')+'</span>'+(nextId?'<button type="button" class="btn-ghost" data-jump="'+nextId+'">Pokaż najbliższą</button>':'');
+ box.innerHTML='<span><b>'+WD_F[wdPL(d)]+', '+dmy(d)+'</b> → dzień wolny (regeneracja · ~8 tys. kroków).'+(nd?' Następny trening: <b>'+WD_F[wdPL(nd)]+', '+dmy(nd)+'</b> (T'+nws+' · '+TN[abOf(Number(nws),Number(nds))]+').':'')+'</span>'+(nextId?'<button type="button" class="btn-sm" data-jump="'+nextId+'">Pokaż najbliższą</button>':'');
 }
 function applyScheduleChange(){
  cfg.seq=(cfg.seq||1)+1;cfg.updatedAt=Date.now();saveCfg();
@@ -752,6 +1294,307 @@ function applyScheduleChange(){
  if($('#cfg-pick').value)showDayStatus($('#cfg-pick').value);
  ghPush(true);
 }
+
+// --- GŁOSOWY TIMER PRZERW I OBWODÓW (Web Speech PL + WebAudio + Wake Lock) ---
+let audioCtx=null,plVoice=null,wakeLock=null;
+let tmVoiceOn=true,tmBeepOn=true;
+function initVoices(){
+ if(!('speechSynthesis' in window))return;
+ const vs=speechSynthesis.getVoices()||[];
+ plVoice=vs.find(v=>/^pl[-_]?PL/i.test(v.lang))||vs.find(v=>/^pl/i.test(v.lang))||null;
+}
+if('speechSynthesis' in window){initVoices();speechSynthesis.onvoiceschanged=initVoices}
+
+function ensureAudio(){
+ try{
+  const AC=window.AudioContext||window.webkitAudioContext;
+  if(!AC)return null;
+  if(!audioCtx)audioCtx=new AC();
+  if(audioCtx.state==='suspended')audioCtx.resume();
+  return audioCtx;
+ }catch(e){return null}
+}
+function beep(freq,dur,vol,delay){
+ if(!tmBeepOn)return;
+ const ctx=ensureAudio();if(!ctx)return;
+ try{
+  const t=ctx.currentTime+(delay||0);
+  const o=ctx.createOscillator(),g=ctx.createGain();
+  o.type='sine';o.frequency.setValueAtTime(freq||740,t);
+  g.gain.setValueAtTime(0.001,t);
+  g.gain.exponentialRampToValueAtTime(vol||0.28,t+0.015);
+  g.gain.exponentialRampToValueAtTime(0.001,t+(dur||0.12));
+  o.connect(g);g.connect(ctx.destination);
+  o.start(t);o.stop(t+(dur||0.12)+0.02);
+ }catch(e){}
+}
+function speakPL(txt){
+ if(!tmVoiceOn||!txt||!('speechSynthesis' in window))return;
+ try{
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(txt);
+  u.lang='pl-PL';if(plVoice)u.voice=plVoice;
+  u.rate=1.04;u.volume=1;
+  speechSynthesis.speak(u);
+ }catch(e){}
+}
+async function reqWakeLock(){
+ const el=$('#tm-wake');
+ if(!('wakeLock' in navigator)){if(el)el.textContent='';return}
+ try{
+  if(!wakeLock){
+   wakeLock=await navigator.wakeLock.request('screen');
+   wakeLock.addEventListener('release',()=>{wakeLock=null;if(el)el.textContent=''});
+  }
+  if(el)el.textContent='Ekran wybudzony ✓';
+ }catch(e){if(el)el.textContent=''}
+}
+function relWakeLock(){
+ if(wakeLock){try{wakeLock.release()}catch(e){}wakeLock=null}
+ const el=$('#tm-wake');if(el)el.textContent='';
+}
+
+const ORD=['pierwsza','druga','trzecia','czwarta','piąta','szósta'];
+function buildCircuitPhases(key){
+ const ph=[];
+ if(key==='w12'||key==='w34'){
+  const sk=key==='w12'?20:30,ms=key==='w12'?40:30,ru=key==='w12'?40:45,mr=key==='w12'?20:15;
+  ph.push({name:'Przygotuj się',sub:'Złap skakankę · start za chwilę',sec:5,kind:'prep',say:'Przygotuj się. Runda pierwsza za pięć sekund.',r:1,tr:5});
+  for(let r=1;r<=5;r++){
+   const rw='Runda '+(ORD[r-1]||r)+'. ';
+   ph.push({name:'Skakanka',sub:'Lekki rytm · test mowy',sec:sk,kind:'work',say:rw+'Skakanka, '+sk+' sekund.',r,tr:5});
+   ph.push({name:'Marsz',sub:'Spokojny oddech',sec:ms,kind:'rest',say:'Marsz.',r,tr:5});
+   ph.push({name:'Ruch bez udaru',sub:'Wysokie kolana / stepowanie / shadowboxing',sec:ru,kind:'work',say:'Ruch bez udaru.',r,tr:5});
+   ph.push({name:'Marsz',sub:'Przygotuj kettlebell 12 kg',sec:mr,kind:'rest',say:'Marsz. Przygotuj kettlebell.',r,tr:5});
+   ph.push({name:'KB 12 kg — Lewa',sub:'Spokojny marsz po przekątnej',sec:20,kind:'work',say:'Kettlebell, lewa ręka.',r,tr:5});
+   ph.push({name:'KB 12 kg — Prawa',sub:'Zmiana ręki · marsz',sec:20,kind:'work',say:'Zmiana. Prawa ręka.',r,tr:5});
+   ph.push({name:'Marsz bez ciężaru',sub:r<5?'Odłóż KB · zaraz kolejna runda':'Ostatnie 20 s obwodu',sec:20,kind:'rest',say:'Odłóż kettlebell. Marsz.',r,tr:5});
+  }
+  return{title:key==='w12'?'Obwód Tyg. 1–2 (15 min)':'Obwód Tyg. 3–4 (15 min)',phases:ph,mode:'circuit',endSay:'Koniec obwodu! Świetna robota.'};
+ }
+ if(key==='w58_5'||key==='w58_6'){
+  const tr=key==='w58_6'?6:5;
+  ph.push({name:'Przygotuj się',sub:'Złap skakankę · start za chwilę',sec:5,kind:'prep',say:'Przygotuj się. Runda pierwsza za pięć sekund.',r:1,tr});
+  for(let r=1;r<=tr;r++){
+   const rw='Runda '+(ORD[r-1]||r)+'. ';
+   ph.push({name:'Skakanka',sub:'Równe tempo · test mowy',sec:35,kind:'work',say:rw+'Skakanka.',r,tr});
+   ph.push({name:'Marsz',sub:'Przygotuj kettlebell do swingu',sec:25,kind:'rest',say:'Marsz. Przygotuj kettlebell.',r,tr});
+   ph.push({name:'Swing KB (6–8 powt.)',sub:'Krótki dynamiczny zryw · czysta technika',sec:15,kind:'work',say:'Swing kettlebell, sześć do ośmiu powtórzeń.',r,tr});
+   ph.push({name:'Spokojny marsz',sub:'Zejdź z tętna · pełne zdania',sec:45,kind:'rest',say:'Odłóż kettlebell. Spokojny marsz.',r,tr});
+   ph.push({name:'Ruch bez udaru',sub:'Szybki marsz / shadowboxing / pajacyki krokowe',sec:45,kind:'work',say:'Ruch bez udaru.',r,tr});
+   ph.push({name:'Luz',sub:r<tr?'Złap skakankę na kolejną rundę':'Ostatnie 15 s',sec:15,kind:'rest',say:'Luz.',r,tr});
+  }
+  return{title:'Obwód Tyg. 5–8 ('+tr+' rund)',phases:ph,mode:'circuit',endSay:'Koniec obwodu! Świetna robota.'};
+ }
+ if(key==='carry30'||key==='carry40'||key==='carry50'){
+  const s=Number(key.slice(5));
+  return{
+   title:'Suitcase carry '+s+' s L/P',mode:'circuit',endSay:'Koniec serii suitcase carry.',
+   phases:[
+    {name:'Przygotuj się',sub:'Zacznij od słabszej strony',sec:5,kind:'prep',say:'Przygotuj się. Słabsza strona za pięć sekund.',r:1,tr:1},
+    {name:'Strona 1 (słabsza)',sub:'Pionowy tułów · szklanka na głowie',sec:s,kind:'work',say:'Start! Pierwsza strona, '+s+' sekund.',r:1,tr:1},
+    {name:'Zmiana ręki',sub:'Odłóż zawiasem i przełóż KB',sec:15,kind:'rest',say:'Odłóż kettlę. Zmiana ręki.',r:1,tr:1},
+    {name:'Strona 2',sub:'Ten sam czas · nie przechylaj się',sec:s,kind:'work',say:'Start! Druga strona.',r:1,tr:1}
+   ]
+  };
+ }
+ if(key==='breath'){
+  const tr=16;
+  for(let r=1;r<=tr;r++){
+   ph.push({name:'Wdech nosem',sub:'Spokojny, miękki wdech (~4 s)',sec:4,kind:'breath',say:r===1?'Połóż się wygodnie. Spokojny wdech nosem.':r%4===1?'Wdech nosem.':'',r,tr});
+   ph.push({name:'Luźny wydech',sub:'Długi, spokojny wydech (~7 s)',sec:7,kind:'breath',say:r===1?'Długi, luźny wydech.':r%4===1?'Długi wydech.':'',r,tr});
+  }
+  return{title:'Wyciszenie oddechowe (3 min)',phases:ph,mode:'breath',endSay:'Wyciszenie zakończone. Dobra sesja.'};
+ }
+ return null;
+}
+
+const TM={
+ mode:'rest',title:'Przerwa 90 s',endSay:'Koniec przerwy, następna seria.',
+ phases:[{name:'Przerwa 90 s',sub:'Swing KB · para B1–B2',sec:90,kind:'rest',say:'Przerwa, dziewięćdziesiąt sekund.'}],
+ idx:0,remainMs:90000,endAt:0,running:false,iv:null,lastSec:null
+};
+
+const fmtMMSS=ms=>{
+ const s=Math.max(0,Math.ceil(ms/1000));
+ const m=Math.floor(s/60),r=s%60;
+ return String(m).padStart(2,'0')+':'+String(r).padStart(2,'0');
+};
+function totalRemainMs(){
+ let sum=TM.remainMs;
+ for(let i=TM.idx+1;i<TM.phases.length;i++)sum+=TM.phases[i].sec*1000;
+ return sum;
+}
+function loadRest(sec,lbl,sub,autoStart){
+ stopTimer(true);
+ TM.mode='rest';TM.title=lbl||('Przerwa '+sec+' s');TM.endSay='Koniec przerwy, następna seria.';
+ TM.phases=[{name:TM.title,sub:sub||'Przerwa między seriami',sec,kind:'rest',say:sec>=120?'Przerwa '+(sec/60)+' minuty.':'Przerwa '+sec+' sekund.'}];
+ TM.idx=0;TM.remainMs=sec*1000;TM.lastSec=sec;
+ renderTimer();
+ if(autoStart)startTimer();
+}
+function loadCircuit(key,autoStart){
+ const cfgC=buildCircuitPhases(key);if(!cfgC)return;
+ stopTimer(true);
+ TM.mode=cfgC.mode;TM.title=cfgC.title;TM.endSay=cfgC.endSay;
+ TM.phases=cfgC.phases;TM.idx=0;TM.remainMs=TM.phases[0].sec*1000;TM.lastSec=TM.phases[0].sec;
+ renderTimer();
+ if(autoStart)startTimer();
+}
+function announcePhase(ph){
+ if(TM.mode==='breath'){
+  beep(ph.name.startsWith('Wdech')?420:320,0.22,0.14);
+  if(ph.say)speakPL(ph.say);
+  return;
+ }
+ if(ph.kind==='work')beep(880,0.18,0.32);
+ else if(ph.kind==='rest')beep(560,0.16,0.25);
+ else beep(660,0.12,0.22);
+ if(ph.say)speakPL(ph.say);
+}
+function startTimer(){
+ ensureAudio();
+ if(TM.running)return;
+ if(TM.remainMs<=0){TM.idx=0;TM.remainMs=TM.phases[0].sec*1000}
+ const isFresh=TM.remainMs===TM.phases[TM.idx].sec*1000;
+ TM.running=true;
+ TM.endAt=Date.now()+TM.remainMs;
+ TM.lastSec=Math.ceil(TM.remainMs/1000);
+ reqWakeLock();
+ if(isFresh)announcePhase(TM.phases[TM.idx]);
+ clearInterval(TM.iv);
+ TM.iv=setInterval(tickTimer,180);
+ renderTimer();
+}
+function pauseTimer(){
+ if(!TM.running)return;
+ TM.remainMs=Math.max(0,TM.endAt-Date.now());
+ TM.running=false;
+ clearInterval(TM.iv);TM.iv=null;
+ relWakeLock();
+ renderTimer();
+}
+function stopTimer(silent){
+ TM.running=false;
+ clearInterval(TM.iv);TM.iv=null;
+ relWakeLock();
+ if(!silent&&'speechSynthesis' in window)try{speechSynthesis.cancel()}catch(e){}
+ TM.idx=0;TM.remainMs=TM.phases[0].sec*1000;TM.lastSec=TM.phases[0].sec;
+ renderTimer();
+}
+function nextPhase(manual){
+ if(TM.idx+1<TM.phases.length){
+  TM.idx++;
+  TM.remainMs=TM.phases[TM.idx].sec*1000;
+  TM.endAt=Date.now()+TM.remainMs;
+  TM.lastSec=TM.phases[TM.idx].sec;
+  if(TM.running||manual)announcePhase(TM.phases[TM.idx]);
+  renderTimer();
+  return;
+ }
+ // Koniec całego timera
+ TM.running=false;clearInterval(TM.iv);TM.iv=null;TM.remainMs=0;relWakeLock();
+ beep(880,0.16,0.34,0);beep(1100,0.24,0.34,0.2);
+ speakPL(TM.endSay);
+ renderTimer();
+}
+function tickTimer(){
+ if(!TM.running)return;
+ TM.remainMs=Math.max(0,TM.endAt-Date.now());
+ const whole=Math.ceil(TM.remainMs/1000);
+ if(whole!==TM.lastSec){
+  TM.lastSec=whole;
+  if(TM.mode!=='breath'){
+   if(whole===10&&TM.mode==='rest'&&TM.phases[0].sec>=30)speakPL('Dziesięć sekund.');
+   if(whole<=3&&whole>=1)beep(680,0.09,0.25);
+  }
+ }
+ if(TM.remainMs<=0){nextPhase(false);return}
+ renderTimer();
+}
+function renderTimer(){
+ const ph=TM.phases[TM.idx]||TM.phases[0];
+ const st=$('#tm-stage');
+ const whole=Math.ceil(TM.remainMs/1000);
+ const isWarn=TM.running&&TM.mode!=='breath'&&whole<=3&&whole>=1;
+ st.className='tm-stage'+(isWarn?' st-warn':TM.running||TM.remainMs<ph.sec*1000?(' st-'+(ph.kind||'rest')):'');
+ const meta=TM.phases.length>1?(TM.title+' · '+(TM.mode==='breath'?'CYKL ':'RUNDA ')+(ph.r||1)+' / '+(ph.tr||1)):(TM.running?'ODLICZANIE PRZERWY':TM.remainMs===0?'KONIEC PRZERWY':'PRZERWA SIŁOWA');
+ $('#tm-meta').textContent=meta.toUpperCase();
+ $('#tm-clock').textContent=fmtMMSS(TM.remainMs);
+ $('#tm-phase').textContent=TM.remainMs===0&&TM.idx===TM.phases.length-1?'Gotowe!':ph.name;
+ $('#tm-sub').textContent=ph.sub||'';
+ const pct=ph.sec?Math.min(100,Math.max(0,(1-TM.remainMs/(ph.sec*1000))*100)):100;
+ $('#tm-bar').style.width=pct+'%';
+ const nxt=TM.phases[TM.idx+1];
+ $('#tm-next').textContent=nxt?('Za chwilę: '+nxt.name+' ('+nxt.sec+' s) · Łącznie pozostało: '+fmtMMSS(totalRemainMs())):(TM.phases.length>1?'Ostatnia faza · Łącznie pozostało: '+fmtMMSS(totalRemainMs()):'Głos PL + pikanie 3–2–1 na koniec przerwy');
+ $('#tm-go').textContent=TM.running?'⏸ Pauza':(TM.remainMs<ph.sec*1000&&TM.remainMs>0?'▶ Wznów':'▶ Start');
+ $('#tm-skip').style.display=TM.phases.length>1?'inline-flex':'none';
+ $('#tm-minus').style.display=TM.mode==='rest'?'inline-flex':'none';
+ $('#tm-plus').style.display=TM.mode==='rest'?'inline-flex':'none';
+ updateMiniBar();
+}
+function updateMiniBar(){
+ const ph=TM.phases[TM.idx]||TM.phases[0];
+ const active=TM.running||(TM.remainMs>0&&TM.remainMs<ph.sec*1000)||(TM.idx>0&&TM.remainMs>0);
+ const badge=$('#tab-tm-badge');
+ if(badge){badge.textContent=fmtMMSS(TM.remainMs);badge.classList.toggle('show',TM.running)}
+ const mini=$('#mini-tm');
+ const showMini=active&&activeTab!=='timer';
+ mini.classList.toggle('show',showMini);
+ document.body.classList.toggle('has-mini',showMini);
+ if(showMini){
+  $('#mini-tm-time').textContent=fmtMMSS(TM.remainMs);
+  $('#mini-tm-lbl').textContent=ph.name+(TM.phases.length>1?' · R'+(ph.r||1)+'/'+(ph.tr||1):'');
+  $('#mini-tm-toggle').textContent=TM.running?'Pauza':'Wznów';
+ }
+}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&TM.running)reqWakeLock()});
+
+// Eventy Timera
+$('#tm-go').addEventListener('click',()=>TM.running?pauseTimer():startTimer());
+$('#tm-reset').addEventListener('click',()=>stopTimer(false));
+$('#tm-skip').addEventListener('click',()=>nextPhase(true));
+$('#tm-minus').addEventListener('click',()=>{
+ const d=-15000;
+ if(TM.running){TM.endAt=Math.max(Date.now()+1000,TM.endAt+d);TM.remainMs=TM.endAt-Date.now()}
+ else{TM.remainMs=Math.max(15000,TM.remainMs+d);TM.phases[0].sec=Math.round(TM.remainMs/1000)}
+ renderTimer();
+});
+$('#tm-plus').addEventListener('click',()=>{
+ const d=15000;
+ if(TM.running){TM.endAt+=d;TM.remainMs=TM.endAt-Date.now();TM.phases[0].sec=Math.max(TM.phases[0].sec,Math.ceil(TM.remainMs/1000))}
+ else{TM.remainMs+=d;TM.phases[0].sec=Math.round(TM.remainMs/1000)}
+ renderTimer();
+});
+$('#tm-voice').addEventListener('click',e=>{
+ tmVoiceOn=!tmVoiceOn;e.currentTarget.classList.toggle('on',tmVoiceOn);e.currentTarget.setAttribute('aria-pressed',tmVoiceOn?'true':'false');
+});
+$('#tm-beep').addEventListener('click',e=>{
+ tmBeepOn=!tmBeepOn;e.currentTarget.classList.toggle('on',tmBeepOn);e.currentTarget.setAttribute('aria-pressed',tmBeepOn?'true':'false');
+});
+$('#tm-test').addEventListener('click',()=>{
+ ensureAudio();
+ beep(680,0.09,0.28,0);beep(880,0.16,0.32,0.16);
+ speakPL('Głośnik gotowy. Trzy, dwa, jeden, start!');
+});
+for(const b of $$('[data-rest]'))b.addEventListener('click',()=>loadRest(Number(b.dataset.rest),b.dataset.lbl,b.dataset.sub,true));
+for(const b of $$('[data-circ]'))b.addEventListener('click',()=>loadCircuit(b.dataset.circ,true));
+$('#mini-tm-open').addEventListener('click',()=>setTab('timer'));
+$('#mini-tm-toggle').addEventListener('click',()=>TM.running?pauseTimer():startTimer());
+$('#mini-tm-stop').addEventListener('click',()=>stopTimer(false));
+
+// --- Eventy aplikacji ---
+$('#btn-top-sync').addEventListener('click',()=>setTab('sync'));
+$('#btn-top-today').addEventListener('click',async()=>{
+ const td=todayYMD();
+ const hit=dateToId[td];
+ if(hit){await goToSession(hit,true);showToast('Dzisiejsza sesja: '+hit.toUpperCase());return}
+ const nx=IDS.find(id=>sdate(id)>parseYMD(td))||IDS.find(id=>!isDone(logs[id]))||'w1-1';
+ const sd=sdate(nx);
+ await goToSession(nx,true);
+ showToast('Dziś dzień wolny — otwarto najbliższą sesję ('+WD_S[wdPL(sd)]+', '+dm(sd)+').');
+});
+$('#btn-plan-go').addEventListener('click',()=>setTab('sesja'));
 
 $('#cfg-start').addEventListener('change',e=>{if(!e.target.value)return;cfg.start=e.target.value;applyScheduleChange()});
 $('#cfg-time').addEventListener('change',e=>{cfg.time=e.target.value||'18:00';applyScheduleChange()});
@@ -766,40 +1609,76 @@ $('#cfg-wds').addEventListener('click',e=>{
  if(arr.length===3){tempDays=null;cfg.days=arr;renderSchedUI();applyScheduleChange()}
  else{tempDays=arr;renderSchedUI();$('#day-info').innerHTML='<span>Wybierz jeszcze '+(3-arr.length)+' '+(3-arr.length===1?'dzień':'dni')+' treningowe, żeby przeliczyć kalendarz.</span>'}
 });
-$('#cfg-pick').addEventListener('change',e=>{
- const ymd=e.target.value;if(!ymd)return;
- const hit=dateToId[ymd];
- if(hit){picked=true;select(hit)}
- showDayStatus(ymd);
-});
-$('#btn-today').addEventListener('click',()=>{
- const td=todayYMD();$('#cfg-pick').value=td;
- const hit=dateToId[td];
- if(hit){picked=true;select(hit)}
- showDayStatus(td);
-});
-$('#day-info').addEventListener('click',e=>{
- const b=e.target.closest('[data-jump]');if(!b)return;
- picked=true;select(b.dataset.jump);
- $('#sesja').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
-});
+$('#cfg-pick').addEventListener('change',e=>{const ymd=e.target.value;if(ymd)showDayStatus(ymd)});
+$('#btn-today').addEventListener('click',()=>{const td=todayYMD();$('#cfg-pick').value=td;showDayStatus(td)});
+$('#day-info').addEventListener('click',e=>{const b=e.target.closest('[data-jump]');if(b)goToSession(b.dataset.jump,true)});
 const exportAllICS=()=>downloadText('Plan_Mateusz_8_tygodni.ics',buildICS(IDS),'text/calendar;charset=utf-8');
 $('#btn-ics-all').addEventListener('click',exportAllICS);
 $('#btn-ics-all2').addEventListener('click',exportAllICS);
 
-$('#grid').addEventListener('click',async e=>{
- const b=e.target.closest('.plate');if(!b)return;picked=true;
- if(dirty&&!(await save()))return;
- const id=b.dataset.id;history.replaceState(null,'','#'+id.toLowerCase());select(id);
- $('#sesja').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
-});
-$('#det').addEventListener('input',()=>{dirty=true;putDraft()});
-$('#det').addEventListener('click',e=>{
- if(e.target.id==='save')save();
- if(e.target.id==='clear-sess')clearSession();
- if(e.target.id==='btn-ics-one')downloadText('Trening_'+cur+'.ics',buildICS([cur]),'text/calendar;charset=utf-8');
+$('#grid').addEventListener('click',e=>{
+ const b=e.target.closest('.plate');if(!b)return;
+ goToSession(b.dataset.id,true);
 });
 
+$('#det').addEventListener('input',()=>{dirty=true;syncQChips();putDraft()});
+$('#det').addEventListener('click',e=>{
+ const go=e.target.closest('[data-go]');if(go){goToSession(go.dataset.go,false);window.scrollTo({top:0,behavior:'auto'});return}
+ if(e.target.id==='btn-open-grid'){setTab('plan');return}
+ if(e.target.id==='save'){save();return}
+ if(e.target.id==='clear-sess'){clearSession();return}
+ if(e.target.id==='btn-ics-one'){downloadText('Trening_'+cur+'.ics',buildICS([cur]),'text/calendar;charset=utf-8');return}
+
+ // Kopiuj ciężar z poprzedniej sesji
+ const cp=e.target.closest('[data-copy-ex]');
+ if(cp){
+  const inp=$('#f-'+cp.dataset.copyEx+'-kg');
+  if(inp){inp.value=cp.dataset.copyKg;dirty=true;putDraft();showToast('Wpisano ciężar: '+cp.dataset.copyKg)}
+  return;
+ }
+ // Kółka serii S1..Sn
+ const sb=e.target.closest('.set-b');
+ if(sb){
+  const on=!sb.classList.contains('on');
+  sb.classList.toggle('on',on);sb.setAttribute('aria-pressed',on?'true':'false');
+  dirty=true;putDraft();return;
+ }
+ // Szybki start przerwy z ćwiczenia
+ const rb=e.target.closest('[data-start-rest]');
+ if(rb){
+  const sec=Number(rb.dataset.startRest)||90;
+  loadRest(sec,'Przerwa '+(sec>=120?(sec/60)+' min':sec+' s'),rb.dataset.restLbl,true);
+  showToast('Start przerwy: '+(sec>=120?(sec/60)+' min':sec+' s')+' (pasek na dole)');
+  return;
+ }
+ // Start obwodu / wyciszenia z karty sesji
+ const lc=e.target.closest('[data-launch-circ]');
+ if(lc){
+  loadCircuit(lc.dataset.launchCirc,false);
+  setTab('timer');return;
+ }
+ // Odhaczanie rozgrzewki
+ const pi=e.target.closest('.prep-item');
+ if(pi&&!e.target.closest('a')){
+  const on=!pi.classList.contains('done');
+  pi.classList.toggle('done',on);pi.setAttribute('aria-checked',on?'true':'false');
+  pi.querySelector('.prep-chk').textContent=on?'✓':'';
+  dirty=true;putDraft();return;
+ }
+ // Szybkie pigułki Po sesji
+ const qc=e.target.closest('.qchip');
+ if(qc){
+  const grp=qc.closest('.qchips'),inp=$('#'+grp.dataset.qfor);
+  if(inp){inp.value=qc.dataset.qval;dirty=true;syncQChips();putDraft()}
+ }
+});
+$('#det').addEventListener('keydown',e=>{
+ if(e.key!=='Enter'&&e.key!==' ')return;
+ const pi=e.target.closest('.prep-item');
+ if(pi&&!e.target.closest('a')){e.preventDefault();pi.click()}
+});
+
+// Tydzień 0 (MDT)
 $('#mdt').addEventListener('input',()=>{mdtDirty=true;mdtUpdatedAt=Date.now();try{localStorage.setItem(MDTK,$('#mdt').value)}catch(e){}});
 $('#mdtSave').addEventListener('click',async()=>{
  const b=$('#mdtSave');b.disabled=true;$('#mdtSt').textContent='Zapisuję…';
@@ -814,9 +1693,7 @@ $('#mdtSave').addEventListener('click',async()=>{
  if(g.token&&g.id){
   const ok=await ghPush(true);mdtDirty=false;
   $('#mdtSt').textContent=ok?'Zapisano i zsynchronizowano: '+s:'Zapisano lokalnie (offline): '+s;
- }else{
-  mdtDirty=false;$('#mdtSt').textContent='Zapisano lokalnie: '+s;
- }
+ }else{mdtDirty=false;$('#mdtSt').textContent='Zapisano lokalnie: '+s}
  b.disabled=false;
 });
 
@@ -855,21 +1732,24 @@ $('#gh-connect').addEventListener('click',async()=>{
    headers:{Authorization:'Bearer '+token,'Content-Type':'application/json',Accept:'application/vnd.github+json'},
    body:JSON.stringify({description:'Plan treningowy 8 tygodni — dziennik sync',public:false,files:{[GIST_FILE]:{content:JSON.stringify(packAll(),null,2)}}})
   });
+  if(res.status===401){ghAuthErr=true;setSyncVisual('err','Token 401');st.textContent='Token nieprawidłowy lub wygasły (HTTP 401).';return}
   if(!res.ok)throw new Error('HTTP '+res.status);
   const data=await res.json();
   $('#gh-id').value=data.id;saveGh({token,id:data.id});
+  ghAuthErr=false;setSyncVisual('ok','Gist OK');
   st.textContent='Utworzono prywatny Gist! ID: '+data.id+' — skopiuj ten sam Token i ID na iPhone’a.';
-  note('Sync Gist aktywny · połączono.');
  }catch(e){st.textContent='Błąd tworzenia Gista ('+e.message+'). Sprawdź, czy token ma uprawnienie gist.'}
 });
 $('#gh-pull').addEventListener('click',async()=>{if(await ghPull(false))await ghPush(true)});
 $('#gh-disconnect').addEventListener('click',()=>{
  saveGh({token:'',id:''});$('#gh-token').value='';$('#gh-id').value='';
- $('#gh-st').textContent='Rozłączono sync Gist (lokalne dane zostały zachowane).';note('Tryb lokalny.');
+ ghAuthErr=false;setSyncVisual('','Lokalnie');
+ $('#gh-st').textContent='Rozłączono sync Gist (lokalne dane zostały zachowane).';
 });
 
-addEventListener('hashchange',async()=>{const id=fromHash();if(!id||id===cur)return;picked=true;if(dirty&&!(await save())){history.replaceState(null,'','#'+cur.toLowerCase());return}select(id)});
+addEventListener('hashchange',()=>{const id=fromHash();if(id&&id!==cur)goToSession(id,true)});
 
+// --- Start aplikacji ---
 cfg=loadCfg();
 logs=loadLocal();
 buildSchedule();
@@ -880,25 +1760,23 @@ if(h0){cur=h0;picked=true}
 else if(dateToId[td0]){cur=dateToId[td0]}
 else{const nx=IDS.find(i=>!isDone(logs[i]));if(nx)cur=nx}
 try{const m0=localStorage.getItem(MDTK);if(m0)$('#mdt').value=m0}catch(e){}
-drawGrid();renderDetail();
+drawGrid();renderDetail();renderTimer();
 
 (async()=>{
  try{db=await (window.claude&&window.claude.use?window.claude.use('db'):null)}catch(e){db=null}
  if(db){
-  note('Wczytuję dziennik z chmury…');
-  const timer=setTimeout(()=>note('Nie mogę jeszcze połączyć się z dziennikiem. Zapisane wyniki mogą się nie pokazać.'),10000);
+  setSyncVisual('ok','Chmura');
   db.collection('sesje').onSnapshot(snap=>{
    const n={};for(const d of snap.docs)n[d.id]=d.data();logs=n;
-   if(!snap.metadata.fromCache){clearTimeout(timer);note('');
-    if(first&&!picked){first=false;const nx=IDS.find(i=>!isDone(logs[i]));if(!dirty&&nx&&nx!==cur){cur=nx;renderDetail()}}}
+   if(!snap.metadata.fromCache&&first&&!picked){first=false;const nx=IDS.find(i=>!isDone(logs[i]));if(!dirty&&nx&&nx!==cur){cur=nx;renderDetail()}}
    drawGrid();if(!dirty)fill();
-  },()=>{clearTimeout(timer);note('Dziennik przestał odpowiadać. Zapisane wyniki mogą być nieaktualne.')});
+  },()=>setSyncVisual('off','Offline'));
   db.doc('notatki/mdt').onSnapshot(s=>{if(s.exists&&!mdtDirty){const v=s.data();$('#mdt').value=String(v.txt??'');$('#mdtSt').textContent=v.zapisano?'Zapisano: '+String(v.zapisano):''}},()=>{});
   return;
  }
  const g=loadGh();
- if(g.token&&g.id){note('Synchronizuję z GitHub Gist…');const ok=await ghPull(true);if(ok)await ghPush(true)}
- else{note('Tryb lokalny (zapis w przeglądarce) · aby zsynchronizować Mac ↔ iPhone, zobacz sekcję „Sync i Kalendarz” na dole.')}
+ if(g.token&&g.id){setSyncVisual('off','Sync…');const ok=await ghPull(true);if(ok)await ghPush(true)}
+ else setSyncVisual('','Lokalnie');
 })();
 addEventListener('online',()=>{const g=loadGh();if(g.token&&g.id)ghPush(true)});
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){
