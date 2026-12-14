@@ -91,12 +91,12 @@ html,body{
 
 /* Centered Phase Pill on Main View */
 .phase-pill{
- display:inline-flex;align-items:center;gap:8px;
- padding:6px 18px;border-radius:999px;
- font-size:clamp(12px,1.15vw,17px);font-weight:650;letter-spacing:0.10em;text-transform:uppercase;
- background:rgba(255,255,255,0.065);color:rgba(255,255,255,0.78);
- border:1px solid rgba(255,255,255,0.13);
- margin-bottom:2.2vh;transition:all .22s;
+ display:inline-flex;align-items:center;gap:9px;
+ padding:8px 22px;border-radius:999px;
+ font-size:clamp(14px,1.35vw,20px);font-weight:650;letter-spacing:0.10em;text-transform:uppercase;
+ background:rgba(255,255,255,0.065);color:rgba(255,255,255,0.82);
+ border:1px solid rgba(255,255,255,0.14);
+ margin-bottom:2.8vh;transition:all .22s;
 }
 .tv.st-rest .phase-pill{background:rgba(59,130,246,0.16);color:#93c5fd;border-color:rgba(96,165,250,0.34)}
 .tv.st-work .phase-pill{background:rgba(16,185,129,0.18);color:#6ee7b7;border-color:rgba(52,211,153,0.38)}
@@ -105,52 +105,54 @@ html,body{
 .tv.st-done .phase-pill{background:rgba(16,185,129,0.2);color:#6ee7b7;border-color:rgba(52,211,153,0.4)}
 .pdot{width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 8px currentColor}
 
-/* MODE A: PURE EXERCISE VIEW (NO CLOCK for strength/power when not resting!) */
-.ex-view{display:flex;flex-direction:column;align-items:center;gap:2.2vh;max-width:86vw}
+/* MODE A: PURE EXERCISE VIEW (NO CLOCK — scaled up & dead-center symmetric!) */
+.ex-view{display:flex;flex-direction:column;align-items:center;gap:2.6vh;width:100%}
 .ex-hero-block{
- display:inline-grid;grid-template-columns:auto minmax(0,auto);align-items:center;
- column-gap:clamp(16px,2vw,28px);text-align:left;
+ display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;
+ column-gap:clamp(18px,2.4vw,36px);width:100%;
 }
 .ex-hero-block .ex-tag{
- font-size:clamp(14px,1.5vw,22px);font-weight:700;letter-spacing:0.06em;text-transform:uppercase;
- padding:9px 16px;border-radius:12px;
+ justify-self:end;
+ font-size:clamp(16px,1.8vw,26px);font-weight:700;letter-spacing:0.06em;text-transform:uppercase;
+ padding:10px 20px;border-radius:14px;
  background:rgba(255,255,255,0.12);color:#fff;flex-shrink:0;
 }
-.ex-hero-stack{display:flex;flex-direction:column;align-items:flex-start;gap:0.55vh}
+.ex-hero-stack{display:flex;flex-direction:column;align-items:center;text-align:center;gap:0.8vh}
 .ex-hero{
- font-size:clamp(38px,5.6vw,84px);font-weight:700;letter-spacing:-0.035em;line-height:1.02;
- color:#ffffff;
+ font-size:clamp(44px,6.4vw,104px);font-weight:700;letter-spacing:-0.036em;line-height:1.02;
+ color:#ffffff;max-width:72vw;text-wrap:balance;
 }
 .ex-sub-title{
- font-size:clamp(18px,2.1vw,30px);font-weight:500;letter-spacing:-0.015em;
- color:rgba(255,255,255,0.54);line-height:1.2;
+ font-size:clamp(22px,2.6vw,38px);font-weight:500;letter-spacing:-0.015em;
+ color:rgba(255,255,255,0.56);line-height:1.18;
 }
 .ex-dose-big{
- margin-top:0.35vh;
- font-size:clamp(19px,2.15vw,31px);font-weight:600;letter-spacing:-0.015em;
- color:rgba(255,255,255,0.84);
- display:flex;align-items:center;justify-content:flex-start;gap:12px;flex-wrap:wrap;
+ margin-top:0.6vh;
+ font-size:clamp(23px,2.65vw,39px);font-weight:600;letter-spacing:-0.015em;
+ color:rgba(255,255,255,0.86);
+ display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;
 }
 .ex-dose-big b{color:#93c5fd;font-weight:650}
 
 /* MODE B: TIMED / ACTIVE REST VIEW (Monumental Apple StandBy Clock) */
 .clock-view{display:flex;flex-direction:column;align-items:center;width:100%}
 .ex-head-block{
- display:inline-grid;grid-template-columns:auto minmax(0,auto);align-items:center;
- column-gap:14px;text-align:left;max-width:84vw;
+ display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;
+ column-gap:clamp(14px,1.8vw,26px);width:100%;
 }
 .ex-head-block .ex-tag{
- font-size:clamp(12px,1.2vw,18px);font-weight:700;letter-spacing:0.06em;text-transform:uppercase;
- padding:6px 12px;border-radius:9px;background:rgba(255,255,255,0.12);color:#fff;flex-shrink:0;
+ justify-self:end;
+ font-size:clamp(13px,1.35vw,20px);font-weight:700;letter-spacing:0.06em;text-transform:uppercase;
+ padding:7px 14px;border-radius:10px;background:rgba(255,255,255,0.12);color:#fff;flex-shrink:0;
 }
-.ex-head-stack{display:flex;flex-direction:column;align-items:flex-start;gap:3px}
+.ex-head-stack{display:flex;flex-direction:column;align-items:center;text-align:center;gap:3px}
 .ex-head{
- font-size:clamp(22px,2.8vw,42px);font-weight:650;letter-spacing:-0.025em;line-height:1.06;
- color:rgba(255,255,255,0.94);
+ font-size:clamp(26px,3.2vw,48px);font-weight:650;letter-spacing:-0.025em;line-height:1.06;
+ color:rgba(255,255,255,0.95);
 }
 .clk-sub-title{
- font-size:clamp(14px,1.35vw,20px);font-weight:500;
- color:rgba(255,255,255,0.50);line-height:1.2;
+ font-size:clamp(15px,1.5vw,22px);font-weight:500;
+ color:rgba(255,255,255,0.52);line-height:1.2;
 }
 .clock{
  font-size:clamp(112px,21vw,286px);font-weight:700;letter-spacing:-0.048em;line-height:0.88;
@@ -178,10 +180,10 @@ html,body{
 
 /* Clean full-width external cue pill (NEVER truncated!) */
 .cue-pill{
- margin-top:2vh;padding:1.2vh 2vw;border-radius:16px;
- background:rgba(255,255,255,0.038);border:1px solid rgba(255,255,255,0.08);
- font-size:clamp(15px,1.45vw,21px);color:rgba(255,255,255,0.72);line-height:1.38;
- max-width:min(780px,78vw);
+ margin-top:1.4vh;padding:1.5vh 2.6vw;border-radius:18px;
+ background:rgba(255,255,255,0.042);border:1px solid rgba(255,255,255,0.09);
+ font-size:clamp(17px,1.75vw,25px);color:rgba(255,255,255,0.76);line-height:1.38;
+ max-width:min(940px,84vw);
 }
 
 /* MODE C: WARM-UP CHECKLIST (zero bottom dock, zero 1–5 circles!) */
@@ -219,11 +221,11 @@ html,body{
 }
 .sets-bar{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
 .spill{
- height:38px;padding:0 16px;border-radius:999px;
- border:1.5px solid rgba(255,255,255,0.13);
- background:rgba(255,255,255,0.055);color:rgba(255,255,255,0.62);
- font:650 clamp(13px,1.15vw,16px) inherit;cursor:pointer;
- display:inline-flex;align-items:center;gap:6px;white-space:nowrap;
+ height:46px;padding:0 20px;border-radius:999px;
+ border:1.5px solid rgba(255,255,255,0.14);
+ background:rgba(255,255,255,0.055);color:rgba(255,255,255,0.66);
+ font:650 clamp(14px,1.3vw,18px) inherit;cursor:pointer;
+ display:inline-flex;align-items:center;gap:7px;white-space:nowrap;
  transition:all .15s;
 }
 .spill:hover:not(:disabled){background:rgba(255,255,255,0.12);border-color:rgba(255,255,255,0.3);color:#fff}
@@ -407,8 +409,8 @@ html,body{
 @media(max-width:860px){
  .edge-lbl{display:none}
  .ex-hero-block,.ex-head-block{grid-template-columns:1fr;justify-items:center;text-align:center;row-gap:10px}
- .ex-hero-stack,.ex-head-stack{align-items:center}
- .ex-dose-big{justify-content:center}
+ .ex-hero-block .ex-tag,.ex-head-block .ex-tag{justify-self:center}
+ .ex-hero{white-space:normal}
  .mgrid.days{grid-template-columns:repeat(3,minmax(0,1fr))}
  .mgrid.presets{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
@@ -444,6 +446,7 @@ html,body{
      <div class="ex-sub-title" id="exv-sub" style="display:none"></div>
      <div class="ex-dose-big" id="exv-dose"></div>
     </div>
+    <span aria-hidden="true"></span>
    </div>
    <div class="cue-pill" id="exv-cue"></div>
   </div>
@@ -456,6 +459,7 @@ html,body{
      <div class="ex-head" id="clk-title">RDL ze sztangą</div>
      <div class="clk-sub-title" id="clk-sub" style="display:none"></div>
     </div>
+    <span aria-hidden="true"></span>
    </div>
    <div class="clock num" id="clock">02:00</div>
    <div class="bar-bg"><div class="bar" id="bar"></div></div>

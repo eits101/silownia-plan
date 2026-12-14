@@ -1,4 +1,4 @@
-const CACHE = 'plan8-pwa-v16';
+const CACHE = 'plan8-pwa-v17';
 const ASSETS = [
   './',
   './index.html',
