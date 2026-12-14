@@ -142,22 +142,34 @@ html,body{
  font-size:0.9em;font-weight:650;
 }
 
-/* Warm-up (Przygotowanie) clean Apple card inside center */
+/* Warm-up (Przygotowanie) interactive checklist card inside center */
 .prep-wrap{
- width:min(860px,84vw);text-align:left;
+ width:min(860px,86vw);text-align:left;
  background:rgba(255,255,255,0.035);border:1px solid rgba(255,255,255,0.09);
- border-radius:26px;padding:3vh 3vw;
+ border-radius:26px;padding:2.6vh 2.6vw;
 }
-.prep-wrap h2{font-size:clamp(26px,2.8vw,40px);font-weight:650;letter-spacing:-0.025em;margin-bottom:2vh;color:#fff}
-.prep-ul{list-style:none;display:grid;gap:1.3vh}
-.prep-ul li{
- font-size:clamp(16px,1.5vw,22px);color:rgba(255,255,255,0.82);line-height:1.35;
- padding-left:22px;position:relative;
+.prep-wrap h2{font-size:clamp(24px,2.6vw,36px);font-weight:650;letter-spacing:-0.025em;margin-bottom:1.6vh;color:#fff}
+.prep-ul{display:grid;gap:0.9vh}
+.pitem{
+ width:100%;text-align:left;background:rgba(255,255,255,0.03);
+ border:1px solid rgba(255,255,255,0.07);border-radius:14px;
+ padding:1.1vh 1.2vw;color:rgba(255,255,255,0.88);cursor:pointer;
+ font:500 clamp(15px,1.4vw,20px)/1.3 inherit;
+ display:flex;align-items:center;gap:14px;
+ transition:background .14s,border-color .14s,color .14s;
 }
-.prep-ul li::before{
- content:"";position:absolute;left:0;top:0.52em;width:7px;height:7px;border-radius:50%;
- background:var(--blue);opacity:0.85;
+.pitem:hover{background:rgba(255,255,255,0.10);border-color:rgba(255,255,255,0.24);color:#fff}
+.pitem.next{background:rgba(96,165,250,0.09);border-color:rgba(96,165,250,0.28);color:#fff}
+.pitem.done{background:rgba(52,211,153,0.07);border-color:rgba(52,211,153,0.22);color:rgba(255,255,255,0.48)}
+.pitem.done .ptxt{text-decoration:line-through;text-decoration-color:rgba(110,231,183,0.45)}
+.pchk{
+ width:26px;height:26px;border-radius:50%;flex-shrink:0;
+ border:1.5px solid rgba(255,255,255,0.28);background:rgba(255,255,255,0.04);
+ display:grid;place-items:center;font-size:13px;font-weight:700;color:transparent;
+ transition:all .14s;
 }
+.pitem.next .pchk{border-color:#93c5fd}
+.pitem.done .pchk{background:var(--grn);border-color:var(--grn);color:#042415}
 
 /* BOTTOM FLOATING tvOS DOCK */
 .dock{
@@ -176,34 +188,39 @@ html,body{
  display:inline-flex;align-items:center;justify-content:center;gap:4px;
  transition:all .15s;
 }
+.sdot:hover{background:rgba(255,255,255,0.14);border-color:rgba(255,255,255,0.34);color:#fff}
 .sdot.done{background:var(--grn);border-color:var(--grn);color:#042415;font-weight:700}
-.sdot.now{background:#fff;border-color:#fff;color:#05070a;font-weight:700}
+.sdot.done:hover{background:#4ade80;border-color:#4ade80;color:#042415}
+.sdot.now{background:rgba(255,255,255,0.2);border-color:rgba(255,255,255,0.65);color:#fff;font-weight:700}
 .dbtn{
  height:38px;padding:0 14px;border-radius:999px;border:1.5px solid rgba(255,255,255,0.14);
- background:transparent;color:rgba(255,255,255,0.72);
+ background:transparent;color:rgba(255,255,255,0.82);
  font:600 clamp(12px,1.1vw,15px) inherit;cursor:pointer;
  display:inline-flex;align-items:center;gap:6px;white-space:nowrap;
  transition:all .14s;
 }
-.dbtn:hover{background:rgba(255,255,255,0.1);color:#fff}
-.dbtn.undo{margin-left:4px;border-color:rgba(255,255,255,0.16);color:rgba(255,255,255,0.78)}
+.dbtn:hover:not(:disabled){background:rgba(255,255,255,0.11);border-color:rgba(255,255,255,0.3);color:#fff}
+.dbtn:disabled{opacity:0.32;cursor:default}
+.dbtn.undo{margin-left:4px;border-color:rgba(255,255,255,0.16);color:rgba(255,255,255,0.82)}
 .dbtn.undo:disabled{opacity:0.28;cursor:default}
 .dock-mid{
  flex:1;text-align:center;font-size:clamp(13px,1.2vw,17px);color:rgba(255,255,255,0.7);
  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 8px;
 }
 .dock-r{display:flex;align-items:center;gap:8px;flex-shrink:0}
-.dock-next-lbl{font-size:clamp(12px,1.1vw,16px);color:rgba(255,255,255,0.52);white-space:nowrap}
+.dock-next-lbl{font-size:clamp(12px,1.1vw,16px);color:rgba(255,255,255,0.62);white-space:nowrap}
 .dock-next-lbl b{color:#fff;font-weight:600}
 
-/* Universal Apple tvOS Focus Ring (crisp white lift, zero ugly yellow clutter) */
+/* Subtle Apple tvOS Focus Ring (crisp frosted highlight — always 100% readable, zero glare) */
 .foc{
  outline:none!important;
- background:#ffffff!important;color:#05070a!important;border-color:#ffffff!important;
- box-shadow:0 6px 24px rgba(255,255,255,0.28)!important;
- transform:scale(1.055);
+ background:rgba(255,255,255,0.16)!important;color:#ffffff!important;border-color:rgba(255,255,255,0.78)!important;
+ box-shadow:0 0 0 2px rgba(255,255,255,0.18),0 8px 24px rgba(0,0,0,0.45)!important;
+ transform:scale(1.025);
 }
-.foc small,.foc .st,.foc .tag{color:rgba(5,7,10,0.62)!important}
+.foc small,.foc .st,.foc .tag,.foc .ptag,.foc .pst,.foc .dock-next-lbl{color:rgba(255,255,255,0.78)!important}
+.foc b,.foc .pnm,.foc .dock-next-lbl b{color:#ffffff!important}
+.sdot.done.foc{background:var(--grn)!important;color:#042415!important;border-color:#ffffff!important}
 
 /* SLIDE-DOWN tvOS COMMAND BAR (hidden until ↑ / Menu) */
 .menu-sheet{
@@ -225,6 +242,7 @@ html,body{
  display:inline-flex;align-items:center;gap:7px;white-space:nowrap;
  transition:all .14s;
 }
+.mitem:hover{background:rgba(255,255,255,0.12);border-color:rgba(255,255,255,0.28);color:#fff}
 .mitem.on{background:rgba(59,130,246,0.2);border-color:rgba(96,165,250,0.45);color:#dbeafe}
 .menu-hint{font-size:12px;color:var(--mut);white-space:nowrap}
 
@@ -251,7 +269,8 @@ html,body{
  display:flex;align-items:center;gap:9px;font:550 13.5px/1.2 inherit;
  transition:all .12s;
 }
-.prow:hover{background:rgba(255,255,255,0.08);color:#fff}
+.prow:hover{background:rgba(255,255,255,0.10);border-color:rgba(255,255,255,0.18);color:#fff}
+.prow:hover .ptag,.prow:hover .pst{color:rgba(255,255,255,0.78)}
 .prow .ptag{font-size:10.5px;font-weight:700;letter-spacing:0.05em;width:32px;flex-shrink:0;color:rgba(255,255,255,0.45)}
 .prow .pnm{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .prow .pst{font-size:12px;font-weight:600;color:rgba(255,255,255,0.48);flex-shrink:0}
@@ -289,6 +308,7 @@ html,body{
  display:flex;flex-direction:column;gap:3px;font:600 clamp(14px,1.15vw,17px) inherit;
  transition:all .14s;
 }
+.mbtn:hover{background:rgba(255,255,255,0.10);border-color:rgba(255,255,255,0.26);color:#fff}
 .mbtn small{font-weight:450;color:var(--mut);font-size:.82em}
 .mbtn.cur{background:rgba(59,130,246,0.18);border-color:rgba(96,165,250,0.45)}
 .mbtn.done{border-color:rgba(52,211,153,0.38);background:rgba(16,185,129,0.11)}
@@ -374,8 +394,8 @@ html,body{
 
   <div class="prep-wrap" id="prep-mode" style="display:none">
    <h2 id="prep-h">Przygotowanie (6–8 min)</h2>
-   <ul class="prep-ul" id="prep-ul"></ul>
-   <div class="ok-whisper" style="margin-top:2.2vh"><b>OK</b> <span>Gotowe → przejdź do Mocy na świeżo</span></div>
+   <div class="prep-ul" id="prep-ul"></div>
+   <div class="ok-whisper" id="prep-whisper" style="margin-top:2vh"><b>OK</b> <span>Odhacz kolejne ćwiczenie · kliknij pozycję, aby odznaczyć</span></div>
   </div>
  </main>
 
@@ -926,10 +946,40 @@ function adjustRest(deltaSec){
  renderMain();showToast((deltaSec>0?'+':'')+deltaSec+' s');
 }
 
-// --- Odznaczanie / cofanie serii (działa nawet w trakcie przypadkowej przerwy!) ---
+// --- Pomocniki rozgrzewki (indywidualne odhaczanie / odznaczanie pozycji) ---
+function getPrepArr(st){
+ const n=(st&&st.items)?st.items.length:0;
+ if(Array.isArray(setState.prepMap)&&setState.prepMap.length===n)return setState.prepMap.map(Boolean);
+ const all=!!setState.prep;
+ return Array(n).fill(all);
+}
+function savePrepArr(arr){
+ setState.prepMap=arr;
+ setState.prep=arr.length>0&&arr.every(Boolean)?1:0;
+ saveSets();
+}
+function togglePrepItem(idx){
+ const st=steps[stepIdx];if(!st||st.type!=='prep')return;
+ const arr=getPrepArr(st);
+ if(idx<0||idx>=arr.length)return;
+ arr[idx]=!arr[idx];
+ savePrepArr(arr);
+ playSound('tick');
+ renderAll();
+}
+
+// --- Odznaczanie / cofanie serii i rozgrzewki (działa nawet w trakcie przypadkowej przerwy!) ---
 function undoLastSet(){
  const st=steps[stepIdx];if(!st)return false;
- if(st.type==='prep'&&setState.prep){setState.prep=0;saveSets();renderAll();showToast('Odznaczono rozgrzewkę');return true}
+ if(st.type==='prep'){
+  const arr=getPrepArr(st),last=arr.lastIndexOf(true);
+  if(last>=0){
+   arr[last]=false;savePrepArr(arr);renderAll();
+   showToast('Odznaczono pozycję rozgrzewki #'+(last+1));
+   return true;
+  }
+  return false;
+ }
  if(st.sets&&(setState[st.key]||0)>0){
   const prev=setState[st.key];
   setState[st.key]=prev-1;saveSets();
@@ -971,9 +1021,15 @@ function handleStageOK(){
  if(standalone){TM.running?pauseTimer():startTimer();return}
  const st=steps[stepIdx];if(!st)return;
  if(st.type==='prep'){
-  setState.prep=1;saveSets();playSound('tick');
+  const arr=getPrepArr(st),nx=arr.indexOf(false);
+  if(nx>=0){
+   arr[nx]=true;savePrepArr(arr);playSound('tick');renderAll();
+   if(arr.every(Boolean))showToast('Rozgrzewka gotowa! Kliknij OK lub → na Moc na świeżo');
+   return;
+  }
+  playSound('tick');
   if(stepIdx<steps.length-1){stepIdx++;loadStepPreview()}
-  showToast('Rozgrzewka gotowa → Moc na świeżo');return;
+  return;
  }
  if(st.type==='ex'){
   if(TM.running){pauseTimer();return}
@@ -1067,10 +1123,19 @@ function renderMain(){
  $('#prep-mode').style.display=isPrep?'block':'none';
 
  if(isPrep){
-  tv.className='tv'+(setState.prep?' st-done':'');
-  $('#phase-pill-txt').textContent=setState.prep?'ROZGRZEWKA UKOŃCZONA ✓':'ROZGRZEWKA · 6–8 MIN';
+  const arr=getPrepArr(st),doneN=arr.filter(Boolean).length,tot=arr.length,allD=tot>0&&doneN===tot;
+  const firstOpen=arr.indexOf(false);
+  tv.className='tv'+(allD?' st-done':'');
+  $('#phase-pill-txt').textContent=allD?('ROZGRZEWKA UKOŃCZONA · '+doneN+'/'+tot+' ✓'):('ROZGRZEWKA · '+doneN+' / '+tot);
   $('#prep-h').textContent=st.name;
-  $('#prep-ul').innerHTML=st.items.map(x=>'<li>'+esc(x)+'</li>').join('');
+  $('#prep-ul').innerHTML=st.items.map((x,i)=>{
+   const isD=arr[i],isNx=i===firstOpen;
+   return '<button type="button" class="pitem'+(isD?' done':isNx?' next':'')+'" data-prep-i="'+i+'" aria-pressed="'+(isD?'true':'false')+'">'+
+    '<span class="pchk">'+(isD?'✓':'')+'</span><span class="ptxt">'+esc(x)+'</span></button>';
+  }).join('');
+  $('#prep-whisper').innerHTML=allD
+   ?'<b>OK</b> <span>Przejdź do Mocy na świeżo</span> &nbsp;·&nbsp; <span>↓ lub kliknij pozycję, aby odznaczyć</span>'
+   :'<b>OK</b> <span>Odhacz poz. '+(firstOpen+1)+'/'+tot+'</span> &nbsp;·&nbsp; <span>Kliknij dowolny wiersz lub ↓ Cofnij, aby odznaczyć</span>';
   return;
  }
 
@@ -1130,6 +1195,13 @@ function renderMain(){
  if(TM.phases.length>1&&nxtPh){
   subParts.push('<b>Za chwilę:</b> '+esc(nxtPh.name)+' ('+nxtPh.sec+' s)');
   subParts.push('Pozostało: <b>'+fmtMMSS(totalRemainMs())+'</b>');
+ }else if(!standalone&&st&&st.type==='prep'){
+  const arr=getPrepArr(st),doneN=arr.filter(Boolean).length,firstOpen=arr.indexOf(false);
+  for(let i=0;i<arr.length;i++){
+   const isD=arr[i],isNx=i===firstOpen;
+   sHtml+='<button type="button" class="sdot'+(isD?' done':isNx?' now':'')+'" data-dock-prep="'+i+'" title="'+(isD?'Odznacz poz. '+(i+1):'Odhacz poz. '+(i+1))+'">'+(isD?'✓':(i+1))+'</button>';
+  }
+  sHtml+='<button type="button" class="dbtn undo" data-dock="undo"'+(doneN===0?' disabled':'')+'><svg class="ic" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Cofnij</button>';
  }else if(!standalone&&st){
   if(st.dose)subParts.push('<b>'+esc(st.dose)+'</b>');
   if(st.ex){
@@ -1168,6 +1240,13 @@ function renderDock(){
    sHtml+='<button type="button" class="sdot'+(isD?' done':isNx?' now':'')+'" data-dock-set="'+i+'" title="'+(isD?'Kliknij aby odznaczyć S'+i:'Odhacz S'+i)+'">'+(isD?'✓':i)+'</button>';
   }
   sHtml+='<button type="button" class="dbtn undo" data-dock="undo"'+(done===0?' disabled':'')+'><svg class="ic" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>'+(done>0?('Cofnij S'+done):'Cofnij')+'</button>';
+ }else if(!standalone&&st&&st.type==='prep'){
+  const arr=getPrepArr(st),doneN=arr.filter(Boolean).length,firstOpen=arr.indexOf(false);
+  for(let i=0;i<arr.length;i++){
+   const isD=arr[i],isNx=i===firstOpen;
+   sHtml+='<button type="button" class="sdot'+(isD?' done':isNx?' now':'')+'" data-dock-prep="'+i+'" title="'+(isD?'Odznacz poz. '+(i+1):'Odhacz poz. '+(i+1))+'">'+(isD?'✓':(i+1))+'</button>';
+  }
+  sHtml+='<button type="button" class="dbtn undo" data-dock="undo"'+(doneN===0?' disabled':'')+'><svg class="ic" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Cofnij</button>';
  }else if(!standalone&&st){
   const isD=!!setState[st.key];
   if(isD)sHtml='<button type="button" class="dbtn undo" data-dock="undo"><svg class="ic" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Odznacz</button>';
@@ -1187,7 +1266,10 @@ function renderDock(){
  renderFocus();
 }
 
-function stepIsDone(st){return st.sets?(setState[st.key]||0)>=st.sets:!!setState[st.key]}
+function stepIsDone(st){
+ if(st.type==='prep'){const a=getPrepArr(st);return a.length>0&&a.every(Boolean)}
+ return st.sets?(setState[st.key]||0)>=st.sets:!!setState[st.key];
+}
 function renderPeek(){
  const doneCnt=steps.filter(stepIsDone).length;
  const remCnt=steps.length-doneCnt;
@@ -1200,7 +1282,10 @@ function renderPeek(){
  $('#peek-prog').textContent=doneCnt+' / '+steps.length+' ukończone';
  $('#peek-list').innerHTML=steps.map((st,i)=>{
   const done=stepIsDone(st),now=i===stepIdx&&!standalone;
-  const stat=st.sets?((setState[st.key]||0)+'/'+st.sets):(done?'✓':st.type==='prep'?'6m':st.type==='breath'?'3m':'15m');
+  let stat='';
+  if(st.type==='prep'){const a=getPrepArr(st),dn=a.filter(Boolean).length;stat=done?'✓':(dn+'/'+a.length)}
+  else if(st.sets)stat=(setState[st.key]||0)+'/'+st.sets;
+  else stat=done?'✓':st.type==='breath'?'3m':'15m';
   return '<button type="button" class="prow'+(done?' done':'')+(now?' now':'')+'" data-pi="'+i+'">'+
    '<span class="ptag">'+esc(st.tag)+'</span>'+
    '<span class="pnm">'+esc(st.name)+'</span>'+
@@ -1527,12 +1612,18 @@ document.addEventListener('keydown',e=>{
 
 // Obsługa kliknięć myszą / AirMouse
 $('#top-trigger').addEventListener('click',()=>focusZone==='menu'?closeMenu():openMenu());
-$('#center-stage').addEventListener('click',()=>{if(focusZone==='menu')closeMenu();else handleStageOK()});
+$('#center-stage').addEventListener('click',e=>{
+ const pb=e.target.closest('[data-prep-i]');
+ if(pb){ensureAudio();togglePrepItem(Number(pb.dataset.prepI));return}
+ if(focusZone==='menu')closeMenu();else handleStageOK();
+});
 $('#menu-pills').addEventListener('click',e=>{
  const b=e.target.closest('[data-mi]');if(!b)return;
  menuIdx=Number(b.dataset.mi);activateMenu(menuIdx);
 });
 $('#dock').addEventListener('click',e=>{
+ const pb=e.target.closest('[data-dock-prep]');
+ if(pb){ensureAudio();togglePrepItem(Number(pb.dataset.dockPrep));return}
  const sb=e.target.closest('[data-dock-set]');
  if(sb){ensureAudio();toggleSetNum(Number(sb.dataset.dockSet));return}
  const db=e.target.closest('[data-dock]');
