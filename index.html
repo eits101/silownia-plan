@@ -659,6 +659,16 @@ th{font-family:"Barlow Condensed",sans-serif;font-size:18px;color:var(--acc)}
   </div>
 
   <div class="card">
+   <h3 style="margin-top:0">Ekran TV (piwnica · pilot Android TV)</h3>
+   <p class="hint">Duży zegar ścienny 16:9 z kolejnością ćwiczeń, ciężarami z ostatniej sesji, klaksonem i głosem David EN — sterowany 5 przyciskami z pilota Xiaomi (<code>← → ↑ ↓ OK</code>). Link z syncem używa hasha <code>#</code> (token nie trafia na serwer).</p>
+   <div class="row">
+    <button type="button" id="btn-tv-open">Otwórz widok TV</button>
+    <button type="button" class="btn-sec" id="btn-tv-copy">Kopiuj link TV z syncem</button>
+   </div>
+   <div class="save-st" id="tv-st" role="status"></div>
+  </div>
+
+  <div class="card">
    <h3 style="margin-top:0">Eksport wyników do analizy (.csv)</h3>
    <p class="hint">Płaska tabela (1 wiersz = 1 ćwiczenie w sesji: ciężar/guma, powt. L/P, RPE, serie, ból L–S, łydki, uwagi) gotowa do Excela, Numbers albo wklejenia w czat z agentem AI (z notatką Tyg. 0).</p>
    <div class="row">
@@ -2535,6 +2545,17 @@ $('#gh-disconnect').addEventListener('click',()=>{
  saveGh({token:'',id:''});$('#gh-token').value='';$('#gh-id').value='';
  ghAuthErr=false;setSyncVisual('','Sync');
  $('#gh-st').textContent='Rozłączono sync Gist (lokalne dane zostały zachowane).';
+});
+$('#btn-tv-open').addEventListener('click',()=>window.open('./tv.html','_blank','noopener'));
+$('#btn-tv-copy').addEventListener('click',async()=>{
+ const st=$('#tv-st'),g=loadGh();
+ const base=new URL('./tv.html',location.href).href.split('#')[0];
+ const url=(g.id&&g.token)?(base+'#gist='+encodeURIComponent(g.id)+'&tok='+encodeURIComponent(g.token)):base;
+ try{
+  if(navigator.clipboard&&navigator.clipboard.writeText)await navigator.clipboard.writeText(url);
+  else{const ta=document.createElement('textarea');ta.value=url;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove()}
+  st.textContent=(g.id&&g.token)?'Skopiowano link TV z tokenem Gist! Wklej raz w TV Bro na Xiaomi Boxie (przez klawiaturę w apce Google TV).':'Skopiowano link do tv.html (brak aktywnego Gista — połącz Gist powyżej, jeśli chcesz sync na TV).';
+ }catch(e){st.textContent='Link TV: '+url}
 });
 
 addEventListener('hashchange',()=>{const id=fromHash();if(id&&id!==cur)goToSession(id,true)});

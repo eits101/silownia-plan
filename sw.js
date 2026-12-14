@@ -1,7 +1,9 @@
-const CACHE = 'plan8-pwa-v9';
+const CACHE = 'plan8-pwa-v10';
 const ASSETS = [
   './',
   './index.html',
+  './tv.html',
+  './voice-data.js',
   './manifest.webmanifest',
   './icon-192.png',
   './icon-512.png',
