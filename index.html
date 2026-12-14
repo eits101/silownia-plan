@@ -76,11 +76,10 @@ input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px soli
  display:inline-flex;align-items:center;gap:6px;white-space:nowrap;
  transition:background .15s,border-color .15s,color .15s;
 }
-.btn-top:hover,.btn-top.on{background:rgba(255,255,255,0.12);border-color:rgba(255,255,255,0.34);color:#fff}
-.btn-top.on{background:rgba(59,130,246,0.22);border-color:rgba(96,165,250,0.50);color:#dbeafe}
+.btn-top:hover{background:rgba(255,255,255,0.12);border-color:rgba(255,255,255,0.34);color:#fff}
+.btn-top.on,.btn-top.on:hover{background:rgba(59,130,246,0.24);border-color:rgba(96,165,250,0.54);color:#dbeafe}
 .btn-top.pri{background:rgba(59,130,246,0.18);border-color:rgba(96,165,250,0.40);color:#dbeafe}
 .btn-top.pri:hover{background:rgba(59,130,246,0.28);border-color:#93c5fd;color:#fff}
-#btn-top-sync{background:rgba(255,255,255,0.055);border-color:rgba(255,255,255,0.14)}
 
 /* Tabs: sibling of .topbar so mobile position:fixed is always viewport-anchored at bottom */
 .tabbar{background:rgba(3,4,6,0.96);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:29}
@@ -95,8 +94,8 @@ input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px soli
  position:relative;transition:background .15s,color .15s;white-space:nowrap;
 }
 .tab-btn svg{width:16px;height:16px;flex-shrink:0;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.tab-btn:hover{color:#fff;background:rgba(255,255,255,0.06)}
-.tab-btn.on{background:rgba(255,255,255,0.14);color:#fff;box-shadow:0 2px 8px rgba(0,0,0,0.35)}
+.tab-btn:hover{color:#fff;background:rgba(255,255,255,0.08)}
+.tab-btn.on,.tab-btn.on:hover{background:rgba(255,255,255,0.15);color:#fff;box-shadow:0 2px 8px rgba(0,0,0,0.35)}
 .tab-badge{font:700 10.5px inherit;background:var(--grn);color:#031a0d;border-radius:999px;padding:1px 6px;line-height:1.3;display:none}
 .tab-badge.show{display:inline-block}
 .desk-only{display:inline-flex}
@@ -134,13 +133,13 @@ input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px soli
 .note.err{border-left-color:var(--red);background:rgba(248,113,113,0.10);color:#fecaca}
 .hint{color:var(--mut);font-size:13.5px;margin:0 0 8px;max-width:84ch}
 
-button{
+:where(button){
  font:600 14.5px inherit;min-height:40px;padding:8px 18px;border-radius:999px;border:0;
  background:#ffffff;color:#030406;cursor:pointer;
  display:inline-flex;align-items:center;justify-content:center;gap:7px;
  transition:transform .08s,background .15s,border-color .15s,color .15s;
 }
-button:hover:not(:disabled){background:#e6ebf5}
+:where(button:hover:not(:disabled)){background:#e6ebf5;color:#030406}
 button:active:not(:disabled){transform:scale(.97)}
 button:disabled{opacity:.35;cursor:default}
 .btn-sec{background:rgba(255,255,255,0.06);color:rgba(255,255,255,0.88);border:1px solid var(--line2)}
@@ -225,7 +224,12 @@ textarea{min-height:88px;resize:vertical}
  font:700 13px inherit;color:rgba(255,255,255,0.74);
  transition:transform .1s,background .15s,border-color .15s,box-shadow .15s;
 }
-.plate:hover{background:rgba(255,255,255,0.10);border-color:rgba(255,255,255,0.32);color:#fff}
+.plate:hover{background:rgba(255,255,255,0.12);border-color:rgba(255,255,255,0.34);color:#fff}
+.plate.done:hover{background:rgba(59,130,246,0.28);border-color:#93c5fd;color:#fff}
+.plate.p0:hover{background:rgba(52,211,153,0.24);border-color:#6ee7b7;color:#ecfdf5}
+.plate.p1:hover{background:rgba(251,191,36,0.25);border-color:#fde68a;color:#fef9c3}
+.plate.p2:hover{background:rgba(248,113,113,0.26);border-color:#fca5a5;color:#fee2e2}
+.plate.sel:hover{background:rgba(59,130,246,0.34);border-color:#bfdbfe;color:#fff}
 .plate:active{transform:scale(.95)}
 .plate span.pn{
  font-size:10.5px;font-weight:700;padding:0 5px;border-radius:99px;
@@ -288,7 +292,8 @@ textarea{min-height:88px;resize:vertical}
  background:rgba(255,255,255,0.05);color:rgba(255,255,255,0.78);
  border:1px solid var(--line2);font:600 12.5px inherit;cursor:pointer;
 }
-.wd-btn.on{background:rgba(59,130,246,0.24);color:#dbeafe;border-color:rgba(96,165,250,0.52)}
+.wd-btn:hover{background:rgba(255,255,255,0.12);border-color:rgba(255,255,255,0.30);color:#fff}
+.wd-btn.on,.wd-btn.on:hover{background:rgba(59,130,246,0.26);color:#dbeafe;border-color:rgba(96,165,250,0.56)}
 .day-info{
  margin-top:10px;padding:9px 11px;background:rgba(255,255,255,0.04);
  border:1px solid var(--line);border-radius:11px;font-size:13px;
@@ -402,8 +407,9 @@ textarea{min-height:88px;resize:vertical}
  background:rgba(255,255,255,0.055);color:rgba(255,255,255,0.74);
  border:1px solid var(--line2);font:650 13px inherit;cursor:pointer;
 }
-.set-b:hover{background:rgba(255,255,255,0.11);color:#fff}
+.set-b:hover{background:rgba(255,255,255,0.12);border-color:rgba(255,255,255,0.30);color:#fff}
 .set-b.on{background:rgba(52,211,153,0.18);border-color:rgba(52,211,153,0.46);color:#6ee7b7}
+.set-b.on:hover{background:rgba(52,211,153,0.28);border-color:#6ee7b7;color:#ecfdf5}
 .rest-b{
  min-height:34px;padding:4px 12px;border-radius:999px;
  background:rgba(59,130,246,0.16);color:#93c5fd;
@@ -430,8 +436,8 @@ textarea{min-height:88px;resize:vertical}
  background:rgba(255,255,255,0.05);color:var(--mut);
  border:1px solid var(--line);font:600 12px inherit;cursor:pointer;
 }
-.qchip:hover{border-color:var(--line2);color:#fff}
-.qchip.on{background:rgba(59,130,246,0.24);color:#dbeafe;border-color:rgba(96,165,250,0.52)}
+.qchip:hover{background:rgba(255,255,255,0.11);border-color:rgba(255,255,255,0.26);color:#fff}
+.qchip.on,.qchip.on:hover{background:rgba(59,130,246,0.28);color:#dbeafe;border-color:rgba(96,165,250,0.58)}
 
 .save-bar{margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
 .save-btns{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
@@ -494,8 +500,8 @@ textarea{min-height:88px;resize:vertical}
  background:rgba(255,255,255,0.05);color:var(--mut);
  border:1px solid var(--line);font:600 13px inherit;cursor:pointer;
 }
-.fpill:hover{background:rgba(255,255,255,0.10);color:#fff}
-.fpill.on{background:rgba(59,130,246,0.22);color:#dbeafe;border-color:rgba(96,165,250,0.50)}
+.fpill:hover{background:rgba(255,255,255,0.10);border-color:var(--line2);color:#fff}
+.fpill.on,.fpill.on:hover{background:rgba(59,130,246,0.26);color:#dbeafe;border-color:rgba(96,165,250,0.56)}
 .atlas-card{
  background:var(--card);border:1px solid var(--line);border-radius:18px;
  padding:16px 18px;margin-bottom:14px;transition:border-color .25s,box-shadow .25s;
@@ -567,14 +573,15 @@ textarea{min-height:88px;resize:vertical}
  background:rgba(255,255,255,0.055);color:rgba(255,255,255,0.78);
  border:1px solid var(--line2);font:600 12.5px inherit;cursor:pointer;
 }
-.tog-btn.on{background:rgba(52,211,153,0.16);color:#6ee7b7;border-color:rgba(52,211,153,0.38)}
+.tog-btn:hover{background:rgba(255,255,255,0.12);border-color:rgba(255,255,255,0.30);color:#fff}
+.tog-btn.on,.tog-btn.on:hover{background:rgba(52,211,153,0.22);color:#6ee7b7;border-color:rgba(52,211,153,0.46)}
 .preset-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:8px;margin-top:8px}
 .preset-btn{
  text-align:left;justify-content:flex-start;flex-direction:column;align-items:flex-start;gap:2px;
  padding:11px 14px;border-radius:14px;background:rgba(255,255,255,0.04);color:var(--ink);
  border:1px solid var(--line);min-height:54px;
 }
-.preset-btn:hover{background:rgba(255,255,255,0.09);border-color:var(--line2)}
+.preset-btn:hover{background:rgba(255,255,255,0.10);border-color:rgba(255,255,255,0.28);color:#fff}
 .preset-btn.rec{border-color:rgba(96,165,250,0.48);background:rgba(59,130,246,0.14)}
 .preset-btn small{font-weight:400;color:var(--mut);font-size:12px}
 
@@ -622,8 +629,8 @@ textarea{min-height:88px;resize:vertical}
  background:rgba(255,255,255,0.05);color:var(--mut);
  border:1px solid var(--line);font:600 13.5px inherit;cursor:pointer;
 }
-.subtab:hover{background:rgba(255,255,255,0.10);color:#fff}
-.subtab.on{background:rgba(59,130,246,0.22);color:#dbeafe;border-color:rgba(96,165,250,0.50)}
+.subtab:hover{background:rgba(255,255,255,0.10);border-color:var(--line2);color:#fff}
+.subtab.on,.subtab.on:hover{background:rgba(59,130,246,0.26);color:#dbeafe;border-color:rgba(96,165,250,0.56)}
 .subview{display:none}.subview.on{display:block}
 .steps{display:grid;gap:10px;max-width:860px}
 .step{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:10px;align-items:center}
