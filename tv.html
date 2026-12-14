@@ -106,44 +106,51 @@ html,body{
 .pdot{width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 8px currentColor}
 
 /* MODE A: PURE EXERCISE VIEW (NO CLOCK for strength/power when not resting!) */
-.ex-view{display:flex;flex-direction:column;align-items:center;gap:1.4vh;max-width:86vw}
-.ex-hero-wrap{display:flex;flex-direction:column;align-items:center;gap:0.7vh}
-.ex-hero{
- display:inline-flex;align-items:center;justify-content:center;gap:16px;flex-wrap:nowrap;
- font-size:clamp(38px,5.6vw,84px);font-weight:700;letter-spacing:-0.035em;line-height:1.04;
- color:#ffffff;text-wrap:balance;
+.ex-view{display:flex;flex-direction:column;align-items:center;gap:2.2vh;max-width:86vw}
+.ex-hero-block{
+ display:inline-grid;grid-template-columns:auto minmax(0,auto);align-items:center;
+ column-gap:clamp(16px,2vw,28px);text-align:left;
 }
-.ex-hero .ex-tag{
- font-size:0.32em;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;
- padding:7px 14px;border-radius:12px;
+.ex-hero-block .ex-tag{
+ font-size:clamp(14px,1.5vw,22px);font-weight:700;letter-spacing:0.06em;text-transform:uppercase;
+ padding:9px 16px;border-radius:12px;
  background:rgba(255,255,255,0.12);color:#fff;flex-shrink:0;
+}
+.ex-hero-stack{display:flex;flex-direction:column;align-items:flex-start;gap:0.55vh}
+.ex-hero{
+ font-size:clamp(38px,5.6vw,84px);font-weight:700;letter-spacing:-0.035em;line-height:1.02;
+ color:#ffffff;
 }
 .ex-sub-title{
  font-size:clamp(18px,2.1vw,30px);font-weight:500;letter-spacing:-0.015em;
- color:rgba(255,255,255,0.52);line-height:1.2;
+ color:rgba(255,255,255,0.54);line-height:1.2;
 }
 .ex-dose-big{
- margin-top:0.6vh;
- font-size:clamp(20px,2.2vw,32px);font-weight:600;letter-spacing:-0.015em;
- color:rgba(255,255,255,0.82);
- display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;
+ margin-top:0.35vh;
+ font-size:clamp(19px,2.15vw,31px);font-weight:600;letter-spacing:-0.015em;
+ color:rgba(255,255,255,0.84);
+ display:flex;align-items:center;justify-content:flex-start;gap:12px;flex-wrap:wrap;
 }
 .ex-dose-big b{color:#93c5fd;font-weight:650}
 
 /* MODE B: TIMED / ACTIVE REST VIEW (Monumental Apple StandBy Clock) */
 .clock-view{display:flex;flex-direction:column;align-items:center;width:100%}
-.ex-head{
- display:inline-flex;align-items:center;justify-content:center;gap:12px;flex-wrap:nowrap;
- font-size:clamp(22px,2.8vw,42px);font-weight:650;letter-spacing:-0.025em;line-height:1.08;
- color:rgba(255,255,255,0.94);max-width:84vw;text-wrap:balance;
+.ex-head-block{
+ display:inline-grid;grid-template-columns:auto minmax(0,auto);align-items:center;
+ column-gap:14px;text-align:left;max-width:84vw;
 }
-.ex-head .ex-tag{
- font-size:0.46em;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;
- padding:5px 11px;border-radius:9px;background:rgba(255,255,255,0.12);color:#fff;flex-shrink:0;
+.ex-head-block .ex-tag{
+ font-size:clamp(12px,1.2vw,18px);font-weight:700;letter-spacing:0.06em;text-transform:uppercase;
+ padding:6px 12px;border-radius:9px;background:rgba(255,255,255,0.12);color:#fff;flex-shrink:0;
+}
+.ex-head-stack{display:flex;flex-direction:column;align-items:flex-start;gap:3px}
+.ex-head{
+ font-size:clamp(22px,2.8vw,42px);font-weight:650;letter-spacing:-0.025em;line-height:1.06;
+ color:rgba(255,255,255,0.94);
 }
 .clk-sub-title{
- margin-top:4px;font-size:clamp(14px,1.35vw,20px);font-weight:500;
- color:rgba(255,255,255,0.48);line-height:1.2;
+ font-size:clamp(14px,1.35vw,20px);font-weight:500;
+ color:rgba(255,255,255,0.50);line-height:1.2;
 }
 .clock{
  font-size:clamp(112px,21vw,286px);font-weight:700;letter-spacing:-0.048em;line-height:0.88;
@@ -399,7 +406,9 @@ html,body{
 
 @media(max-width:860px){
  .edge-lbl{display:none}
- .ex-hero,.ex-head{flex-wrap:wrap}
+ .ex-hero-block,.ex-head-block{grid-template-columns:1fr;justify-items:center;text-align:center;row-gap:10px}
+ .ex-hero-stack,.ex-head-stack{align-items:center}
+ .ex-dose-big{justify-content:center}
  .mgrid.days{grid-template-columns:repeat(3,minmax(0,1fr))}
  .mgrid.presets{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
@@ -428,18 +437,26 @@ html,body{
 
   <!-- A: Czysty widok ćwiczenia (BEZ zegara dla siły/mocy, gdy przerwa nie biegnie!) -->
   <div class="ex-view" id="ex-view" style="display:none">
-   <div class="ex-hero-wrap">
-    <div class="ex-hero"><span class="ex-tag" id="exv-tag">A1</span><span id="exv-title">RDL ze sztangą</span></div>
-    <div class="ex-sub-title" id="exv-sub" style="display:none"></div>
+   <div class="ex-hero-block">
+    <span class="ex-tag" id="exv-tag">A1</span>
+    <div class="ex-hero-stack">
+     <div class="ex-hero" id="exv-title">RDL ze sztangą</div>
+     <div class="ex-sub-title" id="exv-sub" style="display:none"></div>
+     <div class="ex-dose-big" id="exv-dose"></div>
+    </div>
    </div>
-   <div class="ex-dose-big" id="exv-dose"></div>
    <div class="cue-pill" id="exv-cue"></div>
   </div>
 
   <!-- B: Widok zegarowy (TYLKO podczas przerwy, Suitcase carry, Obwodu, Oddechu i Szybkich timerów) -->
   <div class="clock-view" id="clock-view" style="display:none">
-   <div class="ex-head"><span class="ex-tag" id="clk-tag">A1</span><span id="clk-title">RDL ze sztangą</span></div>
-   <div class="clk-sub-title" id="clk-sub" style="display:none"></div>
+   <div class="ex-head-block">
+    <span class="ex-tag" id="clk-tag">A1</span>
+    <div class="ex-head-stack">
+     <div class="ex-head" id="clk-title">RDL ze sztangą</div>
+     <div class="clk-sub-title" id="clk-sub" style="display:none"></div>
+    </div>
+   </div>
    <div class="clock num" id="clock">02:00</div>
    <div class="bar-bg"><div class="bar" id="bar"></div></div>
    <div class="sub-row" id="sub-row"></div>
