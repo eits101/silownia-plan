@@ -160,8 +160,9 @@ html,body{
 }
 .pitem:hover{background:rgba(255,255,255,0.10);border-color:rgba(255,255,255,0.24);color:#fff}
 .pitem.next{background:rgba(96,165,250,0.09);border-color:rgba(96,165,250,0.28);color:#fff}
-.pitem.done{background:rgba(52,211,153,0.07);border-color:rgba(52,211,153,0.22);color:rgba(255,255,255,0.48)}
+.pitem.done{background:rgba(52,211,153,0.07);border-color:rgba(52,211,153,0.22);color:rgba(255,255,255,0.52)}
 .pitem.done .ptxt{text-decoration:line-through;text-decoration-color:rgba(110,231,183,0.45)}
+.pitem.done.foc .ptxt{color:rgba(255,255,255,0.92)!important}
 .pchk{
  width:26px;height:26px;border-radius:50%;flex-shrink:0;
  border:1.5px solid rgba(255,255,255,0.28);background:rgba(255,255,255,0.04);
@@ -814,7 +815,7 @@ function buildCircuitPhases(key){
 // --- Stan aplikacji, nawigacji i StandBy ---
 let cur='w1-1',steps=[],stepIdx=0,standalone=null;
 let focusZone='stage'; // 'stage' | 'menu' | 'dock' | 'peek' | 'modal'
-let menuIdx=0,dockIdx=0,peekIdx=0,activeModal=null,modalIdx=0;
+let menuIdx=0,dockIdx=0,peekIdx=0,prepIdx=0,activeModal=null,modalIdx=0;
 let peekHover=false,peekCloseTm=null;
 let standbyOn=false,idleTm=null,backArm=false,backArmTm=null,toastTm=null;
 let setState={};
@@ -1021,14 +1022,9 @@ function handleStageOK(){
  if(standalone){TM.running?pauseTimer():startTimer();return}
  const st=steps[stepIdx];if(!st)return;
  if(st.type==='prep'){
-  const arr=getPrepArr(st),nx=arr.indexOf(false);
-  if(nx>=0){
-   arr[nx]=true;savePrepArr(arr);playSound('tick');renderAll();
-   if(arr.every(Boolean))showToast('Rozgrzewka gotowa! Kliknij OK lub → na Moc na świeżo');
-   return;
-  }
-  playSound('tick');
-  if(stepIdx<steps.length-1){stepIdx++;loadStepPreview()}
+  togglePrepItem(prepIdx);
+  const arr=getPrepArr(st);
+  if(arr.every(Boolean))showToast('Rozgrzewka gotowa! Kliknij → na Moc na świeżo');
   return;
  }
  if(st.type==='ex'){
@@ -1105,7 +1101,7 @@ function renderTop(){
  $('#hdr-session').textContent='Tydzień '+w+' · '+TN[P.ab];
  $('#hdr-date').textContent=WD_S[wdPL(sd)]+' '+dm(sd)+(day===2?' · sama siła':' · + obwód');
  $('#seg-dots').innerHTML=steps.map((st,i)=>{
-  const done=st.sets?(setState[st.key]||0)>=st.sets:!!setState[st.key];
+  const done=stepIsDone(st);
   return '<i class="'+(i===stepIdx&&!standalone?'now':done?'done':'')+'"></i>';
  }).join('');
  $('#mi-snd-lbl').textContent=SND_META[soundMode]||'Klakson';
@@ -1124,18 +1120,16 @@ function renderMain(){
 
  if(isPrep){
   const arr=getPrepArr(st),doneN=arr.filter(Boolean).length,tot=arr.length,allD=tot>0&&doneN===tot;
-  const firstOpen=arr.indexOf(false);
+  prepIdx=Math.max(0,Math.min(tot-1,prepIdx));
   tv.className='tv'+(allD?' st-done':'');
   $('#phase-pill-txt').textContent=allD?('ROZGRZEWKA UKOŃCZONA · '+doneN+'/'+tot+' ✓'):('ROZGRZEWKA · '+doneN+' / '+tot);
   $('#prep-h').textContent=st.name;
   $('#prep-ul').innerHTML=st.items.map((x,i)=>{
-   const isD=arr[i],isNx=i===firstOpen;
-   return '<button type="button" class="pitem'+(isD?' done':isNx?' next':'')+'" data-prep-i="'+i+'" aria-pressed="'+(isD?'true':'false')+'">'+
+   const isD=arr[i];
+   return '<button type="button" class="pitem'+(isD?' done':'')+'" data-prep-i="'+i+'" aria-pressed="'+(isD?'true':'false')+'">'+
     '<span class="pchk">'+(isD?'✓':'')+'</span><span class="ptxt">'+esc(x)+'</span></button>';
   }).join('');
-  $('#prep-whisper').innerHTML=allD
-   ?'<b>OK</b> <span>Przejdź do Mocy na świeżo</span> &nbsp;·&nbsp; <span>↓ lub kliknij pozycję, aby odznaczyć</span>'
-   :'<b>OK</b> <span>Odhacz poz. '+(firstOpen+1)+'/'+tot+'</span> &nbsp;·&nbsp; <span>Kliknij dowolny wiersz lub ↓ Cofnij, aby odznaczyć</span>';
+  $('#prep-whisper').innerHTML='<b>↑ ↓</b> <span>wybierz punkt</span> &nbsp;·&nbsp; <b>OK</b> <span>odhacz / odznacz</span> &nbsp;·&nbsp; <b>→</b> <span>Moc na świeżo</span>';
   return;
  }
 
@@ -1331,6 +1325,15 @@ function renderFocus(){
    rows[peekIdx].classList.add('foc');
    rows[peekIdx].scrollIntoView({block:'nearest'});
   }
+ }else if(focusZone==='stage'){
+  const st=!standalone?steps[stepIdx]:null;
+  if(st&&st.type==='prep'){
+   const rows=$$('#prep-ul .pitem');
+   if(rows.length){
+    prepIdx=Math.max(0,Math.min(rows.length-1,prepIdx));
+    rows[prepIdx].classList.add('foc');
+   }
+  }
  }
  syncPeekVisibility();
 }
@@ -1482,7 +1485,7 @@ function pickDefaultSession(){
 }
 function selectSession(id){
  if(!IDS.includes(id))return;
- cur=id;loadSets();buildSteps();stepIdx=0;standalone=null;loadStepPreview();
+ cur=id;loadSets();buildSteps();stepIdx=0;prepIdx=0;standalone=null;loadStepPreview();
 }
 
 // --- Sterowanie 3-warstwowe pilotem (↑ Menu / ● Main View / ↓ Dock z Cofnij) ---
@@ -1575,9 +1578,15 @@ document.addEventListener('keydown',e=>{
  }
 
  // Main View (domyślny stan)
+ const curSt=!standalone?steps[stepIdx]:null;
+ const onPrep=!!(curSt&&curSt.type==='prep');
  if(isOK){handleStageOK();return}
- if(isUp){openMenu();return}
+ if(isUp){
+  if(onPrep&&prepIdx>0){prepIdx--;renderFocus();return}
+  openMenu();return;
+ }
  if(isDown){
+  if(onPrep&&prepIdx<curSt.items.length-1){prepIdx++;renderFocus();return}
   const items=getDockItems();
   if(items.length){
    focusZone='dock';
@@ -1614,7 +1623,7 @@ document.addEventListener('keydown',e=>{
 $('#top-trigger').addEventListener('click',()=>focusZone==='menu'?closeMenu():openMenu());
 $('#center-stage').addEventListener('click',e=>{
  const pb=e.target.closest('[data-prep-i]');
- if(pb){ensureAudio();togglePrepItem(Number(pb.dataset.prepI));return}
+ if(pb){ensureAudio();prepIdx=Number(pb.dataset.prepI);togglePrepItem(prepIdx);return}
  if(focusZone==='menu')closeMenu();else handleStageOK();
 });
 $('#menu-pills').addEventListener('click',e=>{
