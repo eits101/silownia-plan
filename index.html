@@ -333,11 +333,10 @@ textarea{min-height:88px;resize:vertical}
  background:rgba(255,255,255,0.06);border:1px solid var(--line);color:var(--mut);
 }
 .prep-stat-p.all{background:rgba(52,211,153,0.16);border-color:rgba(52,211,153,0.36);color:#6ee7b7}
-/* Dwie niezależne kolumny: równa szerokość, wysokość kafelka według tekstu (na telefonie układają się jedna pod drugą) */
-.prep-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:8px;padding:0 14px 14px;align-items:start}
-.prep-col{display:flex;flex-direction:column;gap:8px}
+/* Jedna kolumna na każdym ekranie; kółko wyśrodkowane względem wysokości kafelka */
+.prep-list{display:grid;gap:8px;padding:0 14px 14px}
 .prep-item{
- display:flex;align-items:flex-start;gap:10px;
+ display:flex;align-items:center;gap:10px;
  background:rgba(255,255,255,0.032);border:1px solid var(--line);
  border-radius:12px;padding:9px 11px;font-size:13.5px;color:rgba(255,255,255,0.86);
  cursor:pointer;transition:border-color .15s,background .15s,opacity .15s;
@@ -346,7 +345,7 @@ textarea{min-height:88px;resize:vertical}
 .prep-item.done{opacity:.55;border-color:rgba(52,211,153,0.28)}
 .prep-chk{
  width:20px;height:20px;border-radius:50%;border:1.5px solid rgba(255,255,255,0.28);
- display:grid;place-items:center;flex-shrink:0;margin-top:1px;font-size:12px;font-weight:700;color:#031a0d;
+ display:grid;place-items:center;flex-shrink:0;font-size:12px;font-weight:700;color:#031a0d;
 }
 .prep-item.done .prep-chk{background:var(--grn);border-color:var(--grn)}
 
@@ -1789,12 +1788,11 @@ function renderDetail(){
   notes.map(x=>'<p class="note">'+x+'</p>').join('')+
  '</div>';
 
- const prepItems=PREP(P.ab),prepHalf=Math.ceil(prepItems.length/2);
- const prepHtml=prepItems.map((x,i)=>'<div class="prep-item" data-prep-i="'+i+'" role="checkbox" aria-checked="false" tabindex="0"><span class="prep-chk"></span><span>'+x+'</span></div>');
+ const prepItems=PREP(P.ab);
  h+='<details class="prep-det" id="prep-det"'+(isDesk()?' open':'')+'>'+
   '<summary><span>Przygotowanie · 6–8 min</span><span class="prep-stat-p" id="prep-stat-p">0 / '+prepItems.length+' ▾</span></summary>'+
   '<div class="prep-list">'+
-   [prepHtml.slice(0,prepHalf),prepHtml.slice(prepHalf)].map(c=>'<div class="prep-col">'+c.join('')+'</div>').join('')+
+   prepItems.map((x,i)=>'<div class="prep-item" data-prep-i="'+i+'" role="checkbox" aria-checked="false" tabindex="0"><span class="prep-chk"></span><span>'+x+'</span></div>').join('')+
   '</div></details>';
 
  h+='<div class="sec-h"><h3>Moc na świeżo</h3><span>8–10 min</span></div><p class="hint">Zawsze przed siłą, z pełną przerwą.</p>'+
