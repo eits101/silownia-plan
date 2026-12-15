@@ -168,9 +168,11 @@ function advance(cfg,P,counts,slot){
 
 // ---------------------------------------------------------------- dziennik: każde pole ma własny znacznik czasu (ft)
 // Dzięki temu telefon (ciężary), TV (serie) i komputer (ból nazajutrz) mogą pisać do tej samej sesji bez nadpisywania się.
-// sen, ener: przed treningiem (1–5) · srpe: ciężkość całości CR-10 · czas: minuty · sam: samopoczucie po (1–5) · doms: zakwasy następnego dnia
+// sen, ener: przed treningiem (1–5) · srpe: ciężkość całości CR-10 · czas: minuty · sam: samopoczucie po (1–5) · doms: opóźniona bolesność mięśni następnego dnia (nie „zakwasy”: mleczan znika w ciągu ok. godziny)
+// snw: wynik snu z opaski (0–100) · hr: średnie tętno w obwodzie · mowa: test mowy · ob0, ob1: początek i koniec obwodu (ms)
+// (sen 1–5, khr i lyd to pola sprzed wersji 29: zostają w danych, ale już ich nie pytamy)
 // t0, t1: początek i ostatnia aktywność (ms) — z nich liczy się czas; lead: ekran, który prowadzi trening ('tv' | 'tel')
-const TOP=['data','bol','bolJutro','zad','lyd','khr','uwagi','sen','ener','srpe','czas','sam','doms','t0','t1','lead'];
+const TOP=['data','bol','bolJutro','zad','lyd','khr','uwagi','sen','ener','srpe','czas','sam','doms','t0','t1','lead','snw','hr','mowa','ob0','ob1'];
 function flatten(L){
  const o={};if(!L)return o;
  for(const f of TOP)if(L[f]!==undefined)o[f]=L[f];
@@ -273,7 +275,7 @@ const loadAU=L=>isDone(L)&&typeof L.srpe==='number'&&typeof L.czas==='number'?L.
 
 // ---------------------------------------------------------------- kryterium awansu (te same progi co w Atlasie)
 const CRIT={
- snap:{s:3,r:5,calf:1},dsw:{s:3,r:6},rdl:{s:3,r:10,rpe:7},pu:{s:3,r:12,rpe:7},pl:{s:3,r:6,rpe:7},sc:{s:3,r:40},
+ snap:{s:3,r:5,doms:1},dsw:{s:3,r:6},rdl:{s:3,r:10,rpe:7},pu:{s:3,r:12,rpe:7},pl:{s:3,r:6,rpe:7},sc:{s:3,r:40},
  gs:{s:3,r:12,rpe:7,load:/16/,lt:'KB 16 kg'},lmp1:{s:3,r:10,rpe:7},trx:{s:3,r:12,rpe:7,load:/linia 3|kotw/i,lt:'linia 3 lub stopy pod kotwą'},ssq:{s:3,r:10,rpe:7,load:/16/,lt:'KB 16 kg'}
 };
 function judge(L,e){
@@ -286,7 +288,7 @@ function judge(L,e){
  if(c.rpe){const x=parseFloat(String(o.rpe||'').replace(',','.'));if(!x)return{v:'no',why:'brak RPE'};if(x>c.rpe)return{v:'no',why:'RPE '+o.rpe+' (maks. '+c.rpe+')'}}
  const p=painOf(L);
  if((p!==null&&p>3)||taskWorse(L))return{v:'no',why:'gorsza odpowiedź L–S'};
- if(c.calf&&calvesStiff(L))return{v:'no',why:'sztywne łydki'};
+ if(c.doms&&strongDoms(L))return{v:'no',why:'silny DOMS'};
  if(typeof L.bolJutro!=='number')return{v:'wait',why:'brak wpisu po 24 h'};
  return{v:'ok'};
 }
@@ -324,13 +326,12 @@ function changesInWeek(logs,w){
 // ---------------------------------------------------------------- odpowiedź na sesję (kolor + wpis po 24 h)
 const painOf=L=>{if(!isDone(L))return null;const v=[L.bol,L.bolJutro].filter(x=>typeof x==='number');return v.length?Math.max(...v):null};
 const taskWorse=L=>/gorz|pogorsz/i.test(L.zad||'')&&!/\b(nie|bez)\s+(gorz|pogorsz)/i.test(L.zad||'');
-const calvesStiff=L=>/wyraźn|mocn|siln|duż/i.test(L.lyd||'')&&!/\b(bez|brak|nie)\b/i.test(L.lyd||'');
+const strongDoms=L=>/^\s*(mocn|siln|duż)/i.test(L.doms||'');
 const missing24=(L,hasCirc)=>{
  const m=[];if(!isDone(L))return m;
  if(typeof L.bolJutro!=='number')m.push('bolJutro');
  if(!String(L.zad||'').trim())m.push('zad');
  if(!String(L.doms||'').trim())m.push('doms');
- if(hasCirc&&!String(L.lyd||'').trim())m.push('lyd');
  return m;
 };
 // Pola pop-upu po treningu, bez których dziennik jest niepełny
@@ -353,12 +354,12 @@ function surveyMissing(L,P){
  return{ex,f,n:ex.length+f.length};
 }
 const missingLog=L=>isDone(L)?['srpe','bol','sam'].filter(f=>typeof L[f]!=='number'):[];
-// red: ból >5 · yel: ból 4–5 ALBO gorsze zadanie porównywalne ALBO wyraźnie sztywne łydki · pend: brak bólu nazajutrz · grn: reszta
+// red: ból >5 · yel: ból 4–5 ALBO gorsze zadanie porównywalne ALBO silny DOMS · pend: brak bólu nazajutrz · grn: reszta
 function statusOf(L){
  if(!isDone(L))return null;
  const p=painOf(L);
  if(p!==null&&p>5)return 'red';
- if((p!==null&&p>=4)||taskWorse(L)||calvesStiff(L))return 'yel';
+ if((p!==null&&p>=4)||taskWorse(L)||strongDoms(L))return 'yel';
  return typeof L.bolJutro==='number'?'grn':'pend';
 }
 
@@ -422,5 +423,5 @@ function createSync({getState,apply,status}){
  return{run,connected:()=>!!creds(),queue(ms){if(!creds())return;clearTimeout(timer);timer=setTimeout(run,ms===undefined?2000:ms)}};
 }
 
-root.PlanCore={parseYMD,fmtYMD,wdPL,addDays,weekParams,itemsOf,schedule,shiftFrom,unshift,PAIRS,pairOfSlot,pairClash,pairOn,advance,parseList,repsOf,hasEntry,fmtEntry,join,avg,setsDone,countsOf,workDone,loadAU,CRIT,judge,criterion,changesInWeek,missingLog,finishSession,surveyMissing,KEYS,GIST_FILE,DEF_CFG,IDS,TAGS,SLOTS,LADDER,abOf,parseId,isDone,stageOf,planFor,carrySec,flatten,norm,mergeDoc,mergeLogs,mergeState,touch,clearDoc,blank,painOf,taskWorse,calvesStiff,missing24,statusOf,readJSON,writeJSON,loadCfg,loadLogs,saveLogs,stable,ghFetch,payload,createSync};
+root.PlanCore={parseYMD,fmtYMD,wdPL,addDays,weekParams,itemsOf,schedule,shiftFrom,unshift,PAIRS,pairOfSlot,pairClash,pairOn,advance,parseList,repsOf,hasEntry,fmtEntry,join,avg,setsDone,countsOf,workDone,loadAU,CRIT,judge,criterion,changesInWeek,missingLog,finishSession,surveyMissing,KEYS,GIST_FILE,DEF_CFG,IDS,TAGS,SLOTS,LADDER,abOf,parseId,isDone,stageOf,planFor,carrySec,flatten,norm,mergeDoc,mergeLogs,mergeState,touch,clearDoc,blank,painOf,taskWorse,strongDoms,missing24,statusOf,readJSON,writeJSON,loadCfg,loadLogs,saveLogs,stable,ghFetch,payload,createSync};
 })(typeof window!=='undefined'?window:globalThis);

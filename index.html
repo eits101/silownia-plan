@@ -678,7 +678,7 @@ textarea{min-height:88px;resize:vertical}
 .sheet .opt{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;background:rgba(255,255,255,0.05);color:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:8px;font-size:14.5px;min-height:52px}
 .sheet .opt:hover:not(:disabled){background:rgba(255,255,255,0.10);color:#fff}
 .sheet .opt small{display:block;font-weight:500;font-size:12.5px;color:var(--mut);margin-top:1px}
-.sheet .opt b{font-size:13px;color:#93c5fd;white-space:nowrap}
+.sheet .opt b{flex:none;font-size:13px;color:#93c5fd;white-space:nowrap}
 .sheet .sh-g{margin:18px 0 0;font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--mut)}
 
 /* ========================================================
@@ -755,8 +755,12 @@ button.tr-cap:hover:not(:disabled){background:rgba(255,255,255,0.06);color:#fff}
 .tr .scale.big .qchip small{font-size:11px;font-weight:500;opacity:.8}
 .tr-mid>.scale.s5{width:100%;max-width:380px;margin-top:26px}
 .tr-opts{display:grid;gap:9px;width:100%;max-width:340px;margin-top:24px}
+.tr-kg .tr-opts{margin-top:0}.tr-kg .tr-opts .qchip{justify-content:center;min-height:54px}
 .tr-opts .qchip{display:flex;justify-content:space-between;min-height:62px;padding:8px 18px;border-radius:18px;font-size:17px}
 .tr-opts small{font-size:14px;opacity:.8}
+.tr-in{width:100%;max-width:220px;margin:0 auto;display:block;min-height:84px;padding:4px 10px;text-align:center;font-size:56px;font-weight:750;letter-spacing:-0.04em;font-variant-numeric:tabular-nums;border-radius:22px}
+.tr-in.bad{border-color:#f87171;color:#fca5a5}
+.tr-c .tr-in{min-height:60px;font-size:34px;max-width:160px;border-radius:17px}
 #tr-uw{width:100%;max-width:340px;min-height:72px;margin-top:22px;text-align:center}
 .tr-foot{padding-top:10px}
 .tr-ask{margin-bottom:12px;text-align:center}.tr-ask>span{display:block;font-size:13.5px;font-weight:600;color:#fde68a;margin-bottom:7px}
@@ -785,7 +789,7 @@ button.tr-cap:hover:not(:disabled){background:rgba(255,255,255,0.06);color:#fff}
  .tr-st button,.tr-st select{min-height:50px}
  .tr-rest{flex-direction:row;justify-content:center;align-items:baseline;gap:10px;margin-bottom:6px}.tr-rest b{font-size:38px;margin:0}.tr-adj{margin-bottom:7px}.tr-adj button{min-height:42px}.tr-foot{padding-top:6px}
  .tr-body{padding:0 0 4px}.tr-cap,button.tr-cap{min-height:24px;padding:0 12px}.tr-big{font-size:92px}
- .tr .scale.s4{margin-top:16px}.tr .scale.big .qchip{min-height:66px}
+ .tr-in{min-height:64px;font-size:42px}.tr-kg .tr-opts .qchip{min-height:46px}.tr .scale.s4{margin-top:16px}.tr .scale.big .qchip{min-height:66px}
  .tr-rows{margin-top:12px}.tr-rows div{padding:7px 0}
 }
 
@@ -947,6 +951,7 @@ th{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:#93c5fd}
 <body>
 
 <script src="./plan-core.js"></script>
+<script src="./export.js"></script>
 <header class="topbar">
  <div class="topbar-in">
   <div class="brand">
@@ -1059,7 +1064,7 @@ th{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:#93c5fd}
 
     <div class="side-quick">
      <button type="button" class="sq-btn" id="btn-side-postep"><span>Wykresy progresji i bólu L–S</span><small>Postęp →</small></button>
-     <button type="button" class="sq-btn" id="btn-side-csv"><span>Eksport CSV pod analizę</span><small>Pobierz .csv</small></button>
+     <button type="button" class="sq-btn" data-export><span>Eksport danych i planu</span><small>Excel, CSV, plan</small></button>
     </div>
    </aside>
 
@@ -1075,23 +1080,23 @@ th{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:#93c5fd}
   <div class="atlas-bar">
    <div>
     <h2 style="margin-bottom:2px">Postęp i tolerancja (8 tygodni)</h2>
-    <p class="hint" style="margin:0">Progresja ciężaru / powtórzeń na tle bezpieczeństwa lędźwi (L–S) i łydek.</p>
+    <p class="hint" style="margin:0">Progresja ciężaru / powtórzeń na tle bólu lędźwi (L–S) i DOMS.</p>
    </div>
-   <button type="button" class="btn-sec btn-sm" id="btn-postep-back">← Wróć do Planu</button>
+   <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn-sm" data-export>Eksport</button><button type="button" class="btn-sec btn-sm" id="btn-postep-back">← Wróć do Planu</button></div>
   </div>
 
   <div class="kpi-grid">
    <div class="kpi-card"><span>Ukończone sesje</span><strong class="num" id="pk-sess">0 / 24</strong><small class="blue" id="pk-sess-sub">0% planu</small></div>
    <div class="kpi-card"><span id="pk-delta-lbl">Progresja wzorca</span><strong class="num" id="pk-delta">—</strong><small id="pk-delta-sub" class="mut">Brak danych</small></div>
    <div class="kpi-card"><span>Śr. ból L–S (ost. 4)</span><strong class="num" id="pk-pain">—</strong><small id="pk-pain-sub" class="mut">Strefa 0–3 = ok</small></div>
-   <div class="kpi-card"><span>Łydki po skakance</span><strong class="num" id="pk-calves">—</strong><small id="pk-calves-sub" class="mut">Kontrola 24 h</small></div>
+   <div class="kpi-card"><span>DOMS (ostatnio)</span><strong id="pk-doms">—</strong><small id="pk-doms-sub" class="mut">Następnego dnia</small></div>
   </div>
 
   <div class="card">
    <div class="chart-head">
     <div>
      <h3 id="prog-title">Zawias biodrowy — RDL → Martwy ciąg z podłogi</h3>
-     <p id="prog-sub">Wykres łączy oba etapy tego samego wzorca ruchowego. Kolor kropki oznacza odpowiedź na sesję (ból L–S, zadanie porównywalne, łydki).</p>
+     <p id="prog-sub">Wykres łączy oba etapy tego samego wzorca ruchowego. Kolor kropki oznacza odpowiedź na sesję (ból L–S, zadanie porównywalne, DOMS).</p>
     </div>
     <span class="chip acc" id="prog-badge">Etap 1 → Etap 2</span>
    </div>
@@ -1137,6 +1142,11 @@ th{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:#93c5fd}
     </div>
     <div id="cmp-box"></div>
    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:14px">
+   <div class="chart-head" style="margin-bottom:8px"><div><h3>Tętno w obwodzie</h3><p>Średnia z opaski. Porównuj tylko punkty połączone linią: to ten sam wariant obwodu.</p></div></div>
+   <div class="chart-wrap" id="hr-chart" style="max-width:640px;margin:0 auto"></div>
   </div>
 
   <div class="prog-two">
@@ -1258,10 +1268,10 @@ th{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:#93c5fd}
   <div class="subview on" id="sub-reguly">
    <div class="card">
     <h2>Kryteria i odpowiedź prowadzą progresję, nie kalendarz</h2>
-    <p>Nie ma jednego magicznego progu bólu dla wszystkich sytuacji. Oceniasz <b>charakter objawu</b> (znajomy miejscowy vs nowy/promieniujący), reakcję w trakcie i <b>zadanie porównywalne następnego ranka</b> (np. czas spokojnego siedzenia lub stania) oraz poranną sztywność łydek/Achillesa po skakance.</p>
+    <p>Nie ma jednego magicznego progu bólu dla wszystkich sytuacji. Oceniasz <b>charakter objawu</b> (znajomy miejscowy vs nowy/promieniujący), reakcję w trakcie i <b>zadanie porównywalne następnego ranka</b> (np. czas spokojnego siedzenia lub stania). DOMS, czyli opóźnioną bolesność mięśni, zapisujesz osobno: mówi o nowości bodźca, a nie o skuteczności treningu. To nie „zakwasy”, bo mleczan znika z mięśni w ciągu około godziny po wysiłku.</p>
     <div class="steps" style="margin-top:12px">
      <div class="step"><b>Zielony (0–3, bez pogorszenia rano)</b><div class="bar" style="background:var(--grn);width:65%">Kontynuuj lub progresuj 1 zmienną po spełnieniu kryterium</div></div>
-     <div class="step"><b>Żółty (4–5 albo gorsze zadanie / sztywne łydki)</b><div class="bar" style="background:var(--yel);width:85%;color:#141414">Utrzymaj albo utnij 1 zmienną (objętość, zakres, kontakty skakanki)</div></div>
+     <div class="step"><b>Żółty (4–5 albo gorsze zadanie / silny DOMS)</b><div class="bar" style="background:var(--yel);width:85%;color:#141414">Utrzymaj albo utnij 1 zmienną (objętość, zakres, kontakty skakanki)</div></div>
      <div class="step"><b>Czerwony (&gt; 5, promieniowanie, objaw neuro)</b><div class="bar" style="background:var(--red);width:100%">Przerwij ćwiczenie, wróć do oceny i bezpiecznego wariantu</div></div>
     </div>
    </div>
@@ -1269,7 +1279,7 @@ th{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:#93c5fd}
     <div><h3>Hierarchia celów (te 8 tygodni)</h3><ul class="t"><li><b>Cel główny:</b> siła i tolerancja wzorców bazowych (każda duża grupa 3×/tydz., każde ćwiczenie 6× w 4 tyg.).</li><li><b>Cel towarzyszący:</b> baza tlenowa (Strefa 1, &lt;VT1) 2×/tydz. w obwodzie skakanka + KB (na 1. i 3. sesji tygodnia) + codzienne ~8 tys. kroków jako tło.</li><li><b>Uzupełnienie na świeżo:</b> hamowanie lądowania (Etap 1) i moc biodra (swing KB).</li><li><b>Świadomie odłożone:</b> nauka zarzutu (Hang Power Clean), intensywna plyometria wielokierunkowa, HIIT/EMOM z burpees. Wrócisz do nich osobno, gdy będziesz chciał.</li></ul></div>
     <div><h3>Progresja i zasada jednej zmiany</h3><ul class="t"><li>Etap 1 (tyg. 1–4) i Etap 2 (tyg. 5–8) to orientacyjna mapa, nie sztywny kalendarz. <b>Każdy wzorzec awansujesz osobno</b> (przełącznikiem przy ćwiczeniu — aplikacja nigdy nie zmienia go sama), gdy przez 2 kolejne sesje domkniesz górę zakresu powtórzeń w docelowym RPE, czysto technicznie i bez pogorszenia następnego dnia.</li><li>Nie zmieniaj 6 ćwiczeń w jeden poniedziałek — wtedy przy reakcji L–S nie wiesz, co ją wywołało.</li><li>Do czasu drobnicy (1,25 i 2,5 kg) skok na sztandze oburącz to 10 kg, ale na <b>landmine (squat, press, row) skok to tylko 5 kg</b>, bo zakładasz pojedynczy talerz.</li><li><b>Tydzień lżejszy (ok. T4 i T8):</b> ucinasz objętość (o 1–2 serie), ale <b>zachowujesz ciężar</b> — to podtrzymuje siłę i zdejmuje zmęczenie.</li></ul></div>
     <div><h3>RPE, przerwy i czas sesji</h3><ul class="t"><li>RPE 6 = 4 powtórzenia w zapasie (RIR 4), RPE 7 = 3, RPE 8 = 2. W tym planie nie schodzisz poniżej RIR 2.</li><li>Piwnica jest w domu, więc <b>nie ścinaj przerw kosztem techniki</b>. Główne ćwiczenie (A1) możesz robić w parze A1↔A2 z przerwą 2 min po parze albo osobno z przerwą 2–3 min. W parze B1↔B2 odpoczywaj 90–120 s.</li><li>Realny czas: <b>50–55 min</b> w środkową sesję tygodnia (bez obwodu) oraz <b>65–75 min</b> w sesje z obwodem i wyciszeniem.</li><li><b>Strona słabsza prowadzi objętość:</b> w ćwiczeniach jednonóż/jednorącz zawsze zaczynaj od słabszej strony i nie rób więcej powtórzeń mocniejszą.</li></ul></div>
-    <div><h3>Kondycja (Strefa 1, &lt;VT1) i skakanka</h3><ul class="t"><li><b>Nie steruj zegarkowym „60–70% HRmax”</b> — domyślne progi z opaski często mylą domeny metaboliczne. Podstawą jest <b>test mowy</b> (mówisz pełnymi zdaniami) i <b>RPE 11–12 w skali 6–20</b> (ew. ~40–55% rezerwy tętna Karvonena jako pomoc).</li><li>Skakanka to ekstensywna plyometria — o ryzyku decyduje <b>łączna liczba kontaktów</b>, nie pojedynczy skok. Dlatego wchodzi tylko <b>2×/tydz.</b> (1. i 3. sesja tygodnia, odstęp ≥72 h) i rośnie stopniowo od 20 s w rundzie (~150–200 kontaktów).</li><li>Gdy kolejnego ranka łydki lub Achilles są wyraźnie sztywne — cofnij czas skakanki o 20–30% albo zamień minutę skakanki na ruch bez udaru.</li></ul></div>
+    <div><h3>Kondycja (Strefa 1, &lt;VT1) i skakanka</h3><ul class="t"><li><b>Nie steruj zegarkowym „60–70% HRmax”</b> — domyślne progi z opaski często mylą domeny metaboliczne. W trakcie kieruje Tobą <b>test mowy</b> (mówisz pełnymi zdaniami). <b>Średnie tętno z opaski</b> zapisujesz po obwodzie: to nie cel, tylko miara do porównań. Niższe tętno w tym samym obwodzie sugeruje lepszą wydolność. Nie porównuj obwodów z różnych bloków (tyg. 1–2, 3–4 i 5–8), bo mają inną ilość skakanki.</li><li>Skakanka to ekstensywna plyometria — o ryzyku decyduje <b>łączna liczba kontaktów</b>, nie pojedynczy skok. Dlatego wchodzi tylko <b>2×/tydz.</b> (1. i 3. sesja tygodnia, odstęp ≥72 h) i rośnie stopniowo od 20 s w rundzie (~150–200 kontaktów).</li><li>Gdy kolejnego ranka łydki lub Achilles są wyraźnie sztywne — cofnij czas skakanki o 20–30% albo zamień minutę skakanki na ruch bez udaru.</li></ul></div>
     <div><h3>Kulszowo-goleniowe, przywodziciele i DOMS</h3><ul class="t"><li>Pełny zakres (palce–podłoga 0 cm) przy mocnym ciągnięciu oznacza zwykle niską <b>tolerancję rozciągania / siłę w wydłużeniu</b> (albo komponent nerwowy — sprawdź Slump w Tyg. 0).</li><li>Głównym bodźcem jest <b>trening oporowy w pełnym kontrolowanym zakresie</b> (RDL, głęboki przysiad, płytki Cossack). Rozciąganie statyczne <b>nie chroni przed DOMS</b> — po sesji (2 × 30 s, opcjonalnie) służy wyłącznie komfortowi i tolerancji rozciągania.</li><li><b>Ochrona przed DOMS na starcie (efekt powtórzonego bodźca, RBE):</b> na pierwszej sesji A i B wejdź celowo zbyt lekko (RDL pustym gryfem 20–30 kg bez 3-sekundowej ekscentryki; Split squat samą masą ciała). Przy łagodnym DOMS pomagają sen, lekki ruch, ciepło i 1–2 min łagodnego rolowania (omijaj zimne kąpiele i profilaktyczne NLPZ po sile).</li></ul></div>
     <div><h3>Sprzęt, dłonie i bezpieczeństwo</h3><ul class="t"><li><b>Landmine bez uchwytu:</b> nacięta piłka tenisowa na końcu tulei, koniec gryfu stabilnie w narożniku przy macie (z dala od odnowionej ściany przy świetliku).</li><li><b>Standaryzacja dawki:</b> naklej kawałek taśmy na macie pod stopy w TRX row i pod długość kroku w split squacie — bez stałego ustawienia nie porównasz sesji.</li><li><b>Bumpery II gatunku bez gwarancji:</b> nie zrzucaj sztangi z samymi 5-tkami na gryfie; odkładaj kontrolowanie. Zaciski zawsze, pies za bramką.</li><li><b>Dłonie fizjoterapeuty:</b> paski w RDL/MC od RPE 7 i w Landmine row; <b>nigdy</b> w swingu. Chwyt u nasady palców, nie w środku dłoni.</li></ul></div>
    </div>
@@ -1354,13 +1364,9 @@ th{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:#93c5fd}
   </div>
 
   <div class="card">
-   <h3 style="margin-top:0">Eksport wyników do analizy (.csv)</h3>
-   <p class="hint">Płaska tabela (1 wiersz = 1 ćwiczenie w sesji: ciężar/guma, powt. L/P, RPE, serie, ból L–S, łydki, uwagi) gotowa do Excela, Numbers albo wklejenia w czat z agentem AI (z notatką Tyg. 0).</p>
-   <div class="row">
-    <button type="button" id="btn-csv">Pobierz wyniki (.csv)</button>
-    <button type="button" class="btn-sec" id="btn-csv-copy">Kopiuj CSV (pod agenta)</button>
-   </div>
-   <div class="save-st" id="csv-st" role="status"></div>
+   <h3 style="margin-top:0">Eksport danych i planu</h3>
+   <p class="hint">Arkusz Excel z treningami, seriami i planem, CSV do programów statystycznych, tekst do wklejenia w rozmowę z AI oraz sam plan, bez Twoich wyników.</p>
+   <div class="row"><button type="button" data-export>Eksport</button></div>
   </div>
 
   <div class="card">
@@ -1688,7 +1694,7 @@ const COND=(w,circ,fluentSwing)=>{
   circ:'w12',
   n:'Obwód tlenowy · Strefa 1 (&lt;VT1) · 15 min (5 rund × 3 min)',
   items:[
-   '<b>Zasada intensywności:</b> test mowy (mówisz pełnymi zdaniami) i <b>RPE 11–12 w skali 6–20</b>. Złap 2–3 min oddechu po sile i ruszaj płynnie bez przerw między rundami.',
+   '<b>Zasada intensywności:</b> test mowy, czyli cały czas mówisz pełnymi zdaniami. Złap 2–3 min oddechu po sile i ruszaj płynnie bez przerw między rundami.',
    '<b>Min 1 — Skakanka:</b> 20 s lekkiej skakanki + 40 s spokojnego marszu (~150–200 kontaktów/sesję; przy plątaniu linki: pajacyki krokowe).',
    '<b>Min 2 — Ruch nóg bez udaru:</b> 40 s marszu z wysokim kolanem / rytmicznego stepowania / lekkiego shadowboxingu + 20 s marszu.',
    '<b>Min 3 — Lekki KB 12 kg:</b> spokojny marsz po przekątnej maty (20 s lewa + 20 s prawa + 20 s marszu bez ciężaru).',
@@ -1699,7 +1705,7 @@ const COND=(w,circ,fluentSwing)=>{
   circ:'w34',
   n:'Obwód tlenowy · Strefa 1 (&lt;VT1) · 15 min (5 rund × 3 min)',
   items:[
-   '<b>Warunek wydłużenia skakanki:</b> brak narastającej porannej sztywności łydek/Achillesa po Tyg. 1–2 (jeśli jest sztywność — zostań na 20 s!). Test mowy + RPE 11–12.',
+   '<b>Warunek wydłużenia skakanki:</b> brak narastającej porannej sztywności łydek/Achillesa po Tyg. 1–2 (jeśli jest sztywność — zostań na 20 s!). Kieruj się testem mowy.',
    '<b>Min 1 — Skakanka:</b> 30 s skakanki + 30 s marszu (~250–300 kontaktów/sesję).',
    '<b>Min 2 — Ruch nóg bez udaru:</b> 45 s marszu z wysokim kolanem / stepowania / shadowboxingu + 15 s marszu.',
    '<b>Min 3 — Lekki KB 12 kg:</b> spokojny marsz po przekątnej maty (20 s lewa + 20 s prawa + 20 s marszu bez ciężaru).',
@@ -1710,7 +1716,7 @@ const COND=(w,circ,fluentSwing)=>{
   circ:'w58_5',
   n:'Obwód tlenowy A+A · Strefa 1 (&lt;VT1) · 15–18 min (5–6 rund × 3 min)',
   items:[
-   '<b>Zasada:</b> równe tętno w teście mowy (RPE 11–13 w skali 6–20), bez „pompy” i bez psucia techniki swingu. Jeśli łydki są zmęczone — zostaw 30 s skakanki.',
+   '<b>Zasada:</b> równe tętno i pełne zdania w teście mowy, bez „pompy” i bez psucia techniki swingu. Jeśli łydki są zmęczone — zostaw 30 s skakanki.',
    '<b>Min 1 — Skakanka:</b> 30–40 s skakanki + 20–30 s marszu.',
    '<b>Min 2 — Tlenowy swing KB (12 lub 16 kg):</b> tylko <b>6–8 czystych, dynamicznych powtórzeń (~15 s)</b> + 45 s spokojnego marszu (krótki zryw oszczędza lędźwie i trzyma technikę).',
    ...(fluentSwing?[]:['<b>Dopóki w Treningu B jesteś na dead-stop swingu:</b> w minucie 2 zamiast płynnego swingu zrób spokojny marsz z KB 12 kg (20 s lewa + 20 s prawa), jak w Tyg. 3–4.']),
@@ -1797,7 +1803,7 @@ const ST_COL={grn:'#34d399',yel:'#fbbf24',red:'#f87171',pend:'#93c5fd'};
 function stWhy(L){
  const s=statusOf(L),p=painOf(L);
  if(s==='red')return 'stop: ból > 5';
- if(s==='yel')return p!==null&&p>=4?'uwaga: ból 4–5':C.taskWorse(L)?'uwaga: gorsze zadanie':'uwaga: sztywne łydki';
+ if(s==='yel')return p!==null&&p>=4?'uwaga: ból 4–5':C.taskWorse(L)?'uwaga: gorsze zadanie':'uwaga: silny DOMS';
  return s==='pend'?'brak wpisu 24 h':'OK';
 }
 
@@ -1972,7 +1978,8 @@ function qchips(targetId,items){
 
 // Kto odlicza przerwy: telefon albo TV (wtedy odhaczenie serii na telefonie nie uruchamia drugiego timera)
 
-const DOMS=['Brak','Lekkie','Wyraźne','Mocne'];
+const MOWA=['Pełne zdania','Krótkie zdania','Pojedyncze słowa'];
+const DOMS=['Brak','Lekka','Wyraźna','Silna'];
 // Pola „następnego dnia” na telefonie pokazujemy tylko w starszych sesjach; na bieżąco zbiera je karta 24 h
 let jrOpen=false;
 function jrClass(on){
@@ -2037,9 +2044,6 @@ function renderDetail(){
    '<button type="button" class="btn-sec" data-launch-circ="breath">'+IC.play+' Wyciszenie 3 min (oddech)</button>'+
   '</div></details>';
 
- const khrChips=P.hasCirc
-  ?[['15 min · pełne zdania · RPE 11','15 min · RPE 11'],['15 min · pełne zdania · RPE 12','15 min · RPE 12'],['15 min · krótkie zdania · RPE 13+','15 min · RPE 13+'],['18 min · pełne zdania · RPE 12','18 min · RPE 12']]
-  :[['Dzień bez obwodu','Bez obwodu']];
  const n11=[...Array(11).keys()].map(x=>[String(x)]),w5=(a)=>a.map((l,i)=>[String(i+1),'<b>'+(i+1)+'</b><small>'+l+'</small>']);
  const FEEL=['b. źle','słabo','średnio','dobrze','świetnie'];
  const scale=(id,cls,items)=>'<input type="hidden" id="'+id+'"><div class="qchips scale '+cls+'" data-qfor="'+id+'">'+items.map(([v,l])=>'<button type="button" class="qchip" data-qval="'+v+'">'+(l||v)+'</button>').join('')+'</div>';
@@ -2048,21 +2052,21 @@ function renderDetail(){
   '<div class="jr-top"><div><h3 style="margin:0">Jak poszło?</h3><p class="hint" style="margin:2px 0 0">T'+w+' · '+TN[P.ab]+' · ok. minuty</p></div><button type="button" class="btn-sec btn-sm" id="jr-later">Później</button></div>'+
   '<div class="sess">'+
   '<div class="jr-g jr-pre">Przed treningiem</div>'+
-  '<div class="w jr-pre"><label>Sen ostatniej nocy</label>'+scale('f-sen','s5',w5(FEEL))+'</div>'+
+  '<div class="jr-pre"><label for="f-snw">Wynik snu z opaski (0–100)</label><input type="number" inputmode="numeric" min="0" max="100" id="f-snw" placeholder="np. 82"></div>'+
   '<div class="w jr-pre"><label>Energia przed treningiem</label>'+scale('f-ener','s5',w5(['pusto','mało','średnio','dużo','pełnia']))+'</div>'+
   '<div class="jr-g">Po treningu</div>'+
   '<div class="w"><label>Ciężkość całego treningu (0–10)</label>'+scale('f-srpe','s11',n11)+'<div class="anch"><span>0 odpoczynek</span><span>3 umiarkowanie</span><span>5 ciężko</span><span>10 maks.</span></div></div>'+
   '<div class="w"><label>Samopoczucie po treningu</label>'+scale('f-sam','s5',w5(FEEL))+'</div>'+
   '<div class="w"><label>Ból L–S w trakcie (0–10)</label>'+scale('f-bol','s11',n11)+'</div>'+
-  '<div class="m1"><label for="f-khr">Obwód (czas · mowa · RPE 6–20)</label><input id="f-khr" placeholder="'+(P.hasCirc?'15 min · pełne zdania · RPE 12':'bez obwodu')+'">'+qchips('f-khr',khrChips)+'</div>'+
+  (P.hasCirc?'<div><label for="f-hr">Średnie tętno w obwodzie</label><input type="number" inputmode="numeric" min="40" max="230" id="f-hr" placeholder="uderzeń na minutę"></div>'+
+  '<div class="m1"><label for="f-mowa">Mowa w obwodzie</label><input id="f-mowa" placeholder="pełne zdania">'+qchips('f-mowa',MOWA.map(x=>[x]))+'</div>':'')+
   '<div><label for="f-czas">Czas (min)</label><input type="number" inputmode="numeric" min="0" max="300" id="f-czas" placeholder="policzy się sam"></div>'+
   '<div><label for="f-data">Data wykonania</label><input type="date" id="f-data"></div>'+
   '<div class="w"><label for="f-uw">Uwagi (opcjonalnie)</label><textarea id="f-uw" placeholder="technika, długość kroku, co przeszkadzało"></textarea></div>'+
   '<div class="jr-g jr-next">Następnego dnia</div>'+
   '<div class="w jr-next"><label>Ból L–S następnego dnia (0–10)</label>'+scale('f-jutro','s11',n11)+'</div>'+
   '<div class="m1 jr-next"><label for="f-zad">Zadanie porównywalne L–S</label><input id="f-zad" placeholder="siedzenie / stanie: bez zmian / lepiej">'+qchips('f-zad',[['Lepiej'],['Bez zmian'],['Gorzej (siedzenie)'],['Gorzej (stanie)']])+'</div>'+
-  '<div class="jr-next"><label for="f-doms">Zakwasy (DOMS)</label><input id="f-doms" placeholder="brak / lekkie">'+qchips('f-doms',DOMS.map(x=>[x]))+'</div>'+
-  '<div class="jr-next"><label for="f-lyd">Łydki / Achilles po 24 h</label><input id="f-lyd" placeholder="ok / lekka sztywność">'+qchips('f-lyd',[['OK'],['Lekka sztywność'],['Wyraźna sztywność']])+'</div>'+
+  '<div class="jr-next"><label for="f-doms">DOMS (opóźniona bolesność mięśni)</label><input id="f-doms" placeholder="brak / lekka">'+qchips('f-doms',DOMS.map(x=>[x]))+'</div>'+
   '</div>'+
   '<div class="save-bar">'+
    '<div class="save-btns"><button type="button" id="save">Zapisz trening</button><button type="button" class="btn-danger" id="clear-sess">Wyczyść sesję</button></div>'+
@@ -2166,7 +2170,7 @@ function updatePrepBadge(){
 }
 
 let snap={};
-const XF=[['sen','sen'],['ener','ener'],['srpe','srpe'],['czas','czas'],['sam','sam'],['doms','doms']];
+const XF=[['snw','snw'],['hr','hr'],['mowa','mowa'],['ener','ener'],['srpe','srpe'],['czas','czas'],['sam','sam'],['doms','doms']];
 // onlyChanged: po synchronizacji zmieniamy tylko pola, które faktycznie się różnią, i nigdy to, w którym właśnie piszesz
 function fill(onlyChanged){
  const L=logs[cur]||{},ex=L.ex||{},sets=L.sets||{},prep=L.prep||[];
@@ -2193,7 +2197,7 @@ function fill(onlyChanged){
   p.querySelector('.prep-chk').textContent=on?'✓':'';
  }
  updatePrepBadge();
- put($('#f-data'),L.data||fmtYMD(sdate(cur)));put($('#f-bol'),L.bol);put($('#f-jutro'),L.bolJutro);put($('#f-zad'),L.zad);put($('#f-lyd'),L.lyd);put($('#f-khr'),L.khr);put($('#f-uw'),L.uwagi);
+ put($('#f-data'),L.data||fmtYMD(sdate(cur)));put($('#f-bol'),L.bol);put($('#f-jutro'),L.bolJutro);put($('#f-zad'),L.zad);put($('#f-uw'),L.uwagi);
  for(const [f,k] of XF)put($('#f-'+f),L[k]);
  const bt=$('#btn-train');if(bt){
   const P=planOf(cur),ok=isDone(logs[cur]),live=!!L.t0&&!ok,tv=live&&L.lead==='tv',m=ok?C.surveyMissing(L,P).n:0,show=(q,on,t)=>{const x=$(q);x.hidden=!on;if(t)x.textContent=t};
@@ -2221,13 +2225,14 @@ function showSaveState(msg){
 
 const numN=(s,max)=>{const el=$(s),v=el?el.value.trim():'';if(v==='')return null;const n=Math.round(Number(v));return Number.isFinite(n)?Math.min(max,Math.max(0,n)):null};
 const num=s=>numN(s,10);
+const hrOk=v=>v!==null&&v>=40&&v<=230?v:null; // w trakcie wpisywania „14…” to jeszcze nie tętno
 function collect(){
  const ex={},sets={},prep=[];
  for(const el of $$('#det [data-ex]')){(ex[el.dataset.ex]??={})[el.dataset.k]=getFieldValue(el)}
  for(const b of $$('#det .set-b')){const k=b.dataset.setEx,i=Number(b.dataset.setI);(sets[k]??=[])[i]=b.classList.contains('on')?1:0}
  for(const p of $$('#det .prep-item'))prep[Number(p.dataset.prepI)]=p.classList.contains('done')?1:0;
  for(const a of Object.values(sets))for(let i=0;i<a.length;i++)a[i]=a[i]?1:0;
- return{data:$('#f-data').value,bol:num('#f-bol'),bolJutro:num('#f-jutro'),zad:$('#f-zad').value.trim(),lyd:$('#f-lyd').value.trim(),khr:$('#f-khr').value.trim(),uwagi:$('#f-uw').value,sen:numN('#f-sen',5),ener:numN('#f-ener',5),srpe:num('#f-srpe'),czas:numN('#f-czas',300),sam:numN('#f-sam',5),doms:$('#f-doms').value.trim(),ex,sets,prep};
+ return{data:$('#f-data').value,bol:num('#f-bol'),bolJutro:num('#f-jutro'),zad:$('#f-zad').value.trim(),uwagi:$('#f-uw').value,snw:numN('#f-snw',100),...($('#f-hr')?{hr:hrOk(numN('#f-hr',999)),mowa:$('#f-mowa').value.trim()}:{}),ener:numN('#f-ener',5),srpe:num('#f-srpe'),czas:numN('#f-czas',300),sam:numN('#f-sam',5),doms:$('#f-doms').value.trim(),ex,sets,prep};
 }
 // Zapisuje tylko pola, które zmieniłeś na tym urządzeniu od ostatniego odczytu formularza
 function putDraft(){
@@ -2286,7 +2291,7 @@ function buildICS(ids){
    'DTSTART:'+icsDT(nd,cfg.morning||'08:00'),
    'DTEND:'+icsAddMin(nd,cfg.morning||'08:00',5),
    icsFold('SUMMARY:'+icsEsc('Wpis po treningu T'+w+' '+TN[P.ab]+' (1 min)')),
-   icsFold('DESCRIPTION:'+icsEsc('Ból L–S, zadanie porównywalne, zakwasy'+(P.hasCirc?', łydki':'')+'.\n'+url)),
+   icsFold('DESCRIPTION:'+icsEsc('Ból L–S, zadanie porównywalne, DOMS.\n'+url)),
    icsFold('URL:'+url),'TRANSP:TRANSPARENT',
    'BEGIN:VALARM','TRIGGER:PT0M','ACTION:DISPLAY','DESCRIPTION:Jak po wczorajszym treningu?','END:VALARM',
    'END:VEVENT'
@@ -2417,8 +2422,7 @@ function renderFollowup(){
   out.push('<div class="fu" data-id="'+id+'"><div class="fu-h"><strong>Jak po treningu '+nm(id)+'?</strong><button type="button" class="btn-sec btn-sm" data-fu-skip="'+id+'">Pomiń</button></div>'+
    row('bolJutro','Ból L–S następnego dnia (0–10)',['0','1','2','3','4','5','6','7','8','9','10'])+
    row('zad','Zadanie porównywalne (siedzenie / stanie)',['Lepiej','Bez zmian','Gorzej (siedzenie)','Gorzej (stanie)'])+
-   row('doms','Zakwasy (DOMS)',DOMS)+
-   (hasCirc(id)?row('lyd','Łydki / Achilles po 24 h',['OK','Lekka sztywność','Wyraźna sztywność']):'')+'</div>');
+   row('doms','DOMS (opóźniona bolesność mięśni)',DOMS)+'</div>');
  }
 
  // 3. Niepełny dziennik (do 2 dni — później ocena ciężkości jest zgadywaniem)
@@ -3144,6 +3148,7 @@ function commit(ch,id){
   if(!(L&&L.t0)){ch.t0=n;if(!(L&&L.data))ch.data=todayYMD()}
   if(ch.t0||tick)ch.t1=n;
   if(tick&&(L||{}).lead!=='tel')ch.lead='tel';
+  if(ch['done.circ']&&L&&L.ob0&&!(L.done||{}).circ)ch.ob1=n;
  }
  C.touch(logs,id,ch);saveLocal();
  if(id===cur)fill(true);
@@ -3163,8 +3168,8 @@ function trDone(st,L){
  if(st.t==='ex')return C.setsDone(L,st.e.id)>=st.e.tot;
  if(st.t==='end')return isDone(logs[cur]);
  if(st.t==='res')return !C.surveyMissing(L,planOf(cur)).ex.includes(st.e.id);
- if(st.t==='pre')return typeof L.sen==='number'&&typeof L.ener==='number';
- if(st.t==='khr')return !!L.khr;
+ if(st.t==='pre')return typeof L.ener==='number';
+ if(st.t==='khr')return typeof L.hr==='number'||!!L.mowa;
  if(st.t==='q')return typeof L[st.f]==='number';
  return !!(L.done||{})[st.t];
 }
@@ -3191,9 +3196,9 @@ function openSurvey(all){
  const a=C.readJSON(FIN_K,[]),key=cur+(L.data||'');if(!a.includes(key))C.writeJSON(FIN_K,[...a.slice(-30),key]);
  Object.assign(TR,{open:true,mode:'survey',i:0,sel:null,ask:null,vk:'',res:{},sv:[
   ...ex.map(e=>({t:'res',id:e.id})),
-  ...(all||typeof L.sen!=='number'||typeof L.ener!=='number'?[{t:'pre'}]:[]),
+  ...(all||typeof L.snw!=='number'||typeof L.ener!=='number'?[{t:'pre'}]:[]),
   ...['srpe','sam','bol'].filter(f=>all||m.f.includes(f)).map(f=>({t:'q',f})),
-  ...(P.hasCirc&&(all||(!L.khr&&(L.done||{}).circ))?[{t:'khr'}]:[]),
+  ...(P.hasCirc&&(all||((typeof L.hr!=='number'||!L.mowa)&&(L.done||{}).circ))?[{t:'khr'}]:[]),
   {t:'fin'}]});
  trShow();
 }
@@ -3251,7 +3256,7 @@ function trBody(st,P,L){
  if(TR.mode==='survey')return svBody(st,P,L);
  if(trRun(st))return runHtml(st);
  if(st.t==='prep')return '<div class="tr-head"><h2>Rozgrzewka</h2><div class="tr-dose">6–8 min</div></div>'+
-   '<div class="tr-c"><span>Jak spałeś?</span>'+scaleBtns('sen','s5',w5(FEEL5),L.sen)+'</div>'+
+   '<div class="tr-c"><span>Wynik snu z opaski (0–100)</span>'+bigIn('snw',L.snw,'–')+'</div>'+
    '<div class="tr-c"><span>Ile masz energii?</span>'+scaleBtns('ener','s5',w5(ENER5),L.ener)+'</div>'+
    '<div class="prep-list" style="padding:16px 0 0">'+PREP(P.ab).map((x,i)=>{const on=!!(L.prep||[])[i];return '<div class="prep-item'+(on?' done':'')+'" data-tr-prep="'+i+'" role="checkbox" aria-checked="'+on+'" tabindex="0"><span class="prep-chk">'+(on?'✓':'')+'</span><span>'+x+'</span></div>'}).join('')+'</div>';
  if(st.t==='ex'){
@@ -3287,7 +3292,9 @@ const SV_Q={
  sam:{q:'Jak się teraz czujesz?'},
  bol:{q:'Ból lędźwi w trakcie',a:{0:'brak',10:'najgorszy'}}
 };
-const KHR4=[['15 min · pełne zdania · RPE 11','Pełne zdania','RPE 11'],['15 min · pełne zdania · RPE 12','Pełne zdania','RPE 12'],['15 min · krótkie zdania · RPE 13+','Krótkie zdania','RPE 13+'],['18 min · pełne zdania · RPE 12','18 min, pełne zdania','RPE 12']];
+// Godziny obwodu pomagają znaleźć właściwy odcinek na wykresie tętna
+const obTime=L=>{const a=L.ob0,b=L.ob1,m=(b-a)/60000,f=x=>new Date(x).toLocaleTimeString('pl-PL',{hour:'2-digit',minute:'2-digit'});return a&&b&&m>=5&&m<=45?f(a)+'–'+f(b):''};
+const bigIn=(f,v,ph)=>'<input class="tr-in" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" autocomplete="off" data-tr-n="'+f+'" placeholder="'+ph+'" value="'+(typeof v==='number'?v:'')+'">';
 function svBody(st,P,L){
  if(st.t==='res'){
   const e=st.e,D=resOf(e),ids=setIdx(e),R=C.repsOf((L.ex||{})[e.id]),sel=TR.sel!==null&&ids.includes(TR.sel)?TR.sel:ids[0];
@@ -3298,17 +3305,18 @@ function svBody(st,P,L){
    '<div class="tr-sets">'+ids.map(i=>pill(i,false,sel===i,both(e,D[i].L,D[i].P))).join('')+'</div>'+
    (e.tag==='MOC'?'':'<div class="tr-kg"><span>RPE ostatniej serii</span>'+rpeRow(e.id,o.rpe)+'</div>'));
  }
- if(st.t==='pre')return mid('<h2>Przed treningiem</h2><div class="tr-kg"><span>Jak spałeś?</span>'+scaleBtns('sen','s5 big',w5(FEEL5),L.sen)+'</div><div class="tr-kg"><span>Ile miałeś energii?</span>'+scaleBtns('ener','s5 big',w5(ENER5),L.ener)+'</div>');
+ if(st.t==='pre')return mid('<h2>Przed treningiem</h2><div class="tr-kg"><span>Wynik snu z opaski (0–100)</span>'+bigIn('snw',L.snw,'–')+'</div><div class="tr-kg"><span>Ile miałeś energii?</span>'+scaleBtns('ener','s5 big',w5(ENER5),L.ener)+'</div>');
  if(st.t==='q'){
   const Q=SV_Q[st.f];
   return mid('<h2>'+Q.q+'</h2>'+(st.f==='sam'?scaleBtns('sam','s5 big',w5(FEEL5),L.sam):scaleBtns(st.f,'s4 big',[...Array(11).keys()].map(n=>[n,'<b>'+n+'</b>'+(Q.a[n]?'<small>'+Q.a[n]+'</small>':'')]),L[st.f])));
  }
- if(st.t==='khr')return mid('<h2>Jak szedł obwód?</h2><div class="tr-opts">'+KHR4.map(([v,a,b])=>'<button type="button" class="qchip'+(L.khr===v?' on':'')+'" data-tr-f="khr" data-tr-v="'+esc(v)+'"><b>'+a+'</b><small>'+b+'</small></button>').join('')+'</div>');
+ if(st.t==='khr'){const t=obTime(L);return mid('<h2>Średnie tętno w obwodzie</h2><div class="tr-kg">'+bigIn('hr',L.hr,'–')+'</div><div class="tr-unit">'+(t?'na opasce między '+t.replace('–',' a '):'uderzeń na minutę')+'</div>'+
+  '<div class="tr-kg"><span>Jak mówiłeś?</span><div class="tr-opts">'+MOWA.map(v=>'<button type="button" class="qchip'+(L.mowa===v?' on':'')+'" data-tr-f="mowa" data-tr-v="'+v+'">'+v+'</button>').join('')+'</div></div>')}
  const sets=C.itemsOf(P).reduce((a,e)=>a+C.setsDone(L,e.id),0),m=C.surveyMissing(L,P).n;
  return mid('<div class="tr-cap">'+(m?'Brakuje jeszcze: '+m:'Wszystko zapisane')+'</div><h2>Koniec</h2><div class="tr-dose">'+sets+' serii'+(typeof L.srpe==='number'?' · ciężkość '+L.srpe:'')+'</div>'+
   '<div class="tr-num sm">'+pm('czas',-1)+'<output>'+(typeof L.czas==='number'?L.czas:'–')+'</output>'+pm('czas',1)+'</div><div class="tr-unit">minut treningu</div>'+
   '<textarea id="tr-uw" aria-label="Uwagi" placeholder="Uwagi (opcjonalnie)">'+esc(L.uwagi||'')+'</textarea>'+
-  '<div class="tr-last">Jutro rano zapytam o ból i zakwasy.</div>');
+  '<div class="tr-last">Jutro rano zapytam o ból i DOMS.</div>');
 }
 
 function trFoot(st,P,L){
@@ -3433,9 +3441,10 @@ $('#train').addEventListener('click',ev=>{
   const f=b.dataset.trF,v=b.dataset.trV;
   if(f.startsWith('rpe:')){const id=f.slice(4);if(TR.ask&&TR.ask.id===id)TR.ask=null;commit({['ex.'+id+'.rpe']:((L.ex||{})[id]||{}).rpe===v?'':v});return}
   if(!sv){commit({[f]:L[f]===Number(v)?null:Number(v)});return}
-  commit({[f]:f==='khr'?v:Number(v)});
+  commit({[f]:f==='mowa'?v:Number(v)});
   // odpowiedź prowadzi do następnego pytania; krótka pauza, żeby było widać, co zaznaczyłeś
-  if(trDone(st,logs[cur])){const at=TR.i;setTimeout(()=>{if(TR.open&&TR.mode==='survey'&&TR.i===at)trNext()},260)}
+  const N=logs[cur],full=st.t==='pre'?typeof N.snw==='number'&&typeof N.ener==='number':st.t==='khr'?typeof N.hr==='number'&&!!N.mowa:trDone(st,N);
+  if(full){const at=TR.i;setTimeout(()=>{if(TR.open&&TR.mode==='survey'&&TR.i===at)trNext()},260)}
   return;
  }
  if(b=q('[data-tr-pair]')){const X=b.dataset.trPair,on=!C.pairOn(cfg,P,X);cfg.pairs={...(cfg.pairs||{}),[P.ab+X]:on};cfg.updatedAt=Date.now();saveCfg();sync.queue();renderTrain();showToast(on?(C.pairClash(P,X)?'W parze. Uwaga: oba ćwiczenia są na tej samej sztandze.':'W parze: przerwa dopiero po obu ćwiczeniach.'):'Osobno: przerwa po każdej serii.');return}
@@ -3468,7 +3477,7 @@ $('#train').addEventListener('click',ev=>{
   else if(a==='set'||a==='edit')trSetDone(e,TR.sel!==null?TR.sel:trActive(e));
   else if(a==='undo'){const i=TR.sel,ch={['sets.'+e.id+'.'+i]:0,['ex.'+e.id+'.r'+i]:''};if(e.u)ch['ex.'+e.id+'.q'+i]='';TR.sel=null;TR.vk='';commit(ch)}
   else if(a==='carry')trCarry(e,TR.sel!==null?TR.sel:trActive(e));
-  else if(a==='circ'||a==='breath'){loadCircuit(a==='circ'?P.circ:'breath',false);TM.own={t:a};TM.onEnd=()=>{commit({['done.'+a]:1});if(TR.open&&TR.mode==='train')trNext()};startTimer();renderTrain()}
+  else if(a==='circ'||a==='breath'){if(a==='circ')commit({ob0:Date.now()});loadCircuit(a==='circ'?P.circ:'breath',false);TM.own={t:a};TM.onEnd=()=>{commit({['done.'+a]:1});if(TR.open&&TR.mode==='train')trNext()};startTimer();renderTrain()}
   else if(a==='mark'){if(TM.own)stopTimer(false);commit({['done.'+st.t]:1});trNext()}
   else if(a==='finish')finishTrain();
  }
@@ -3480,7 +3489,16 @@ $('#train').addEventListener('change',ev=>{
  ev.target.blur();commit({['ex.'+st.e.id+'.kg']:v});
 });
 // Uwagi zapisują się w trakcie pisania, bez przerysowania ekranu
-$('#train').addEventListener('input',ev=>{if(ev.target.id!=='tr-uw')return;C.touch(logs,cur,{uwagi:ev.target.value});saveLocal();fill(true);sync.queue(3000)});
+$('#train').addEventListener('input',ev=>{
+ const el=ev.target,f=el.dataset.trN,ch={};
+ if(el.id==='tr-uw')ch.uwagi=el.value;
+ else if(f){el.value=el.value.replace(/\D/g,'');const v=el.value===''?null:Number(el.value),ok=v===null||(f==='snw'?v<=100:hrOk(v)!==null);el.classList.toggle('bad',!ok&&el.value.length===3);ch[f]=ok?v:null}
+ else return;
+ C.touch(logs,cur,ch);saveLocal();fill(true);sync.queue(3000);
+ // przycisk pod spodem: „Pomiń” → „Dalej”, bez ruszania pola, w którym piszesz
+ if(f&&TR.mode==='survey'){const P=planOf(cur),st=trSteps(P)[TR.i],ft=$('#tr-foot');if(ft)ft.innerHTML=trFoot(st,P,logs[cur]||{})}
+});
+$('#train').addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.dataset.trN)ev.target.blur()});
 // Przesunięcie palcem w bok = poprzedni / następny ekran
 let trX=null;
 $('#train').addEventListener('touchstart',ev=>{const t=ev.touches[0];trX=ev.touches.length===1?[t.clientX,t.clientY]:null},{passive:true});
@@ -3542,16 +3560,13 @@ function renderProgress(){
  if(pkS)pkS.textContent=doneIds.length+' / '+IDS.length;
  if(pkSS)pkSS.textContent=pct+'% planu · '+doneIds.length+' zapisanych';
 
- // Pain & Calves KPIs
+ // Ból L–S i DOMS
  const painPts=[];
- let calfOk=0,calfTot=0;
+ const sore=[];
  for(const id of doneIds){
   const L=logs[id],[ws,ds]=id.slice(1).split('-'),w=Number(ws),day=Number(ds),p=painOf(L);
   if(p!==null)painPts.push({id,lbl:'T'+w+'·'+day,y:p});
-  if(L.lyd&&L.lyd.trim()){
-   calfTot++;
-   if(/^ok\b|brak|dobrz/i.test(L.lyd.trim()))calfOk++;
-  }
+  if(String(L.doms||'').trim())sore.push({v:L.doms.trim(),lbl:'T'+w+'·'+day});
  }
  const pkP=$('#pk-pain'),pkPS=$('#pk-pain-sub');
  if(pkP){
@@ -3566,18 +3581,14 @@ function renderProgress(){
    }
   }
  }
- const pkC=$('#pk-calves'),pkCS=$('#pk-calves-sub');
- if(pkC){
-  if(!calfTot){pkC.textContent='—';if(pkCS){pkCS.textContent='Kontrola 24 h po skakance';pkCS.className='mut'}}
-  else{
-   pkC.textContent=calfOk+' / '+calfTot+' OK';
-   if(pkCS){
-    const stiff=calfTot-calfOk;
-    pkCS.textContent=stiff===0?'Zero sztywności łydek':(stiff+'× sztywność — pilnuj dawki');
-    pkCS.className=stiff===0?'':'warn';
-   }
-  }
+ const pkD=$('#pk-doms'),pkDS=$('#pk-doms-sub');
+ if(pkD){
+  const last=sore[sore.length-1],hard=sore.filter(x=>/^(wyraź|mocn|siln)/i.test(x.v)).length;
+  pkD.textContent=last?last.v:'—';
+  pkDS.textContent=last?'Wyraźna lub silna: '+hard+' z '+sore.length:'Wpis następnego dnia';
+  pkDS.className=last&&/^(mocn|siln)/i.test(last.v)?'warn':'mut';
  }
+
 
  // Pattern progression data
  const pat=PROG_PATTERNS[progKey]||PROG_PATTERNS.hinge;
@@ -3732,15 +3743,31 @@ function renderLoad(doneIds){
   for(const w in weeks){const a=weeks[w],x=pl+band*(a[0]+a.length/2),sum=a.reduce((q,i)=>q+pts[i].y,0);h+='<text x="'+x+'" y="'+(H-18)+'" text-anchor="middle" fill="rgba(255,255,255,0.62)" font-size="10">T'+w+'</text><text x="'+x+'" y="'+(H-6)+'" text-anchor="middle" fill="rgba(255,255,255,0.45)" font-size="9">Σ '+sum+'</text>'}
   box.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Obciążenie kolejnych treningów">'+h+'</svg>';
  }
- const D=doneIds.map(id=>logs[id]),grp=(f,lo)=>D.filter(L=>typeof L[f]==='number'&&(lo?L[f]<=2:L[f]>=4)),m=(a,f)=>{const v=C.avg(a.map(L=>L[f]).filter(x=>typeof x==='number'));return v===null?'–':String(v).replace('.',',')};
+ const D=doneIds.map(id=>logs[id]),m=(a,f)=>{const v=C.avg(a.map(L=>L[f]).filter(x=>typeof x==='number'));return v===null?'–':String(v).replace('.',',')};
  let rows='',need=[];
- for(const [f,n] of [['sen','Sen'],['ener','Energia']]){
-  const a=grp(f,true),b=grp(f,false);
-  if(a.length<3||b.length<3){need.push(n.toLowerCase()+': niskie '+a.length+', wysokie '+b.length);continue}
-  for(const [g,l] of [[a,n+' 1–2'],[b,n+' 4–5']])rows+='<tr><td>'+l+'</td><td>'+g.length+'</td><td>'+m(g,'srpe')+'</td><td>'+m(g,'sam')+'</td><td>'+m(g,'bolJutro')+'</td></tr>';
+ // sen: połowa gorszych i połowa lepszych nocy względem Twojej mediany, a nie progów producenta
+ const S=D.filter(L=>typeof L.snw==='number'),q=S.map(L=>L.snw).sort((a,b)=>a-b),md=q.length?(q[(q.length-1)>>1]+q[q.length>>1])/2:0,E=D.filter(L=>typeof L.ener==='number');
+ const cmpRows=[['sen',S.filter(L=>L.snw<md),S.filter(L=>L.snw>=md),'Sen poniżej '+Math.ceil(md),'Sen '+Math.ceil(md)+' i więcej'],['energia',E.filter(L=>L.ener<=2),E.filter(L=>L.ener>=4),'Energia 1–2','Energia 4–5']];
+ for(const [n,a,b,la,lb] of cmpRows){
+  if(a.length<3||b.length<3){need.push(n==='sen'?'sen: masz '+S.length+' z potrzebnych ok. 6 wyników':'energia: niska '+a.length+', wysoka '+b.length+' (potrzeba po 3)');continue}
+  for(const [g,l] of [[a,la],[b,lb]])rows+='<tr><td>'+l+'</td><td>'+g.length+'</td><td>'+m(g,'srpe')+'</td><td>'+m(g,'sam')+'</td><td>'+m(g,'bolJutro')+'</td></tr>';
  }
  cmp.innerHTML=(rows?'<div class="scroll"><table class="cmp"><thead><tr><th>Grupa</th><th>Sesje</th><th>Ciężkość</th><th>Samop.</th><th>Ból 24 h</th></tr></thead><tbody>'+rows+'</tbody></table></div>':'')+
-  (need.length?'<p class="hint" style="margin:8px 0 0">Porównanie pojawi się, gdy będą co najmniej 3 sesje z oceną 1–2 i 3 z oceną 4–5. Teraz: '+need.join('; ')+'.</p>':'');
+  (need.length?'<p class="hint" style="margin:8px 0 0">Porównanie pojawi się przy większej liczbie sesji. Teraz '+need.join('; ')+'.</p>':'');
+ renderHr(doneIds);
+}
+// Tętno w obwodzie: linia łączy tylko treningi z tym samym wariantem obwodu
+function renderHr(doneIds){
+ const box=$('#hr-chart');if(!box)return;
+ const p=doneIds.map(id=>({id,y:logs[id].hr,k:planOf(id).circ,...C.parseId(id)})).filter(x=>typeof x.y==='number'&&x.k);
+ if(!p.length){box.innerHTML='<div class="chart-empty" style="padding:26px 14px"><b>Brak wpisów tętna</b>Po obwodzie wpisz w ankiecie średnie tętno z opaski.</div>';return}
+ const W=380,H=170,pl=34,pr=14,pt=20,pb=36,ph=H-pt-pb,lo=Math.floor((Math.min(...p.map(x=>x.y))-5)/10)*10,hi=Math.max(lo+20,Math.ceil((Math.max(...p.map(x=>x.y))+5)/10)*10),sy=v=>pt+ph-(v-lo)/(hi-lo)*ph,sx=i=>p.length===1?(pl+W-pr)/2:pl+12+i*(W-pl-pr-24)/(p.length-1);
+ const st=hi-lo>40?20:10;let h='';
+ for(let v=lo;v<=hi;v+=st)h+='<line x1="'+pl+'" y1="'+sy(v)+'" x2="'+(W-pr)+'" y2="'+sy(v)+'" stroke="rgba(255,255,255,0.07)"/><text x="'+(pl-6)+'" y="'+(sy(v)+3)+'" text-anchor="end" fill="rgba(255,255,255,0.45)" font-size="9.5">'+v+'</text>';
+ const G={};p.forEach((x,i)=>(G[x.k]??=[]).push(i));const nm={w12:'tyg. 1–2',w34:'tyg. 3–4',w58_5:'tyg. 5–8',w58_6:'tyg. 5–8'};
+ for(const k in G){const a=G[k];h+='<polyline points="'+a.map(i=>sx(i)+','+sy(p[i].y)).join(' ')+'" fill="none" stroke="#3b82f6" stroke-width="2"/><text x="'+(sx(a[0])+sx(a[a.length-1]))/2+'" y="'+(H-5)+'" text-anchor="middle" fill="rgba(255,255,255,0.45)" font-size="9">'+nm[k]+'</text>'}
+ p.forEach((x,i)=>{h+='<g><title>T'+x.w+'·'+x.day+': średnio '+x.y+' uderzeń/min'+(logs[x.id].mowa?', '+esc(logs[x.id].mowa.toLowerCase()):'')+'</title><circle cx="'+sx(i)+'" cy="'+sy(x.y)+'" r="14" fill="transparent"/><circle cx="'+sx(i)+'" cy="'+sy(x.y)+'" r="4.5" fill="#3b82f6" stroke="#0b0d12" stroke-width="2"/></g><text x="'+sx(i)+'" y="'+(sy(x.y)-9)+'" text-anchor="middle" fill="#f5f7fa" font-size="10" font-weight="650">'+x.y+'</text>'+(p.length<=10||i%2===0?'<text x="'+sx(i)+'" y="'+(H-19)+'" text-anchor="middle" fill="rgba(255,255,255,0.62)" font-size="9.5">T'+x.w+'·'+x.day+'</text>':'')});
+ box.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Średnie tętno w kolejnych obwodach">'+h+'</svg>';
 }
 
 // --- Eventy główne ---
@@ -3749,12 +3776,6 @@ $('#btn-top-postep').addEventListener('click',()=>setTab(activeTab==='postep'?'p
 $('#btn-top-tv').addEventListener('click',()=>window.open('./tv.html','_blank','noopener'));
 $('#btn-postep-back').addEventListener('click',()=>setTab('plan'));
 $('#btn-side-postep').addEventListener('click',()=>setTab('postep'));
-$('#btn-side-csv').addEventListener('click',()=>{
- const {csv,sessCnt,rowCnt}=buildCSVData();
- if(!sessCnt){showToast('Brak zapisanych sesji — zapisz najpierw sesję w Planie.');return}
- downloadText('plan-mateusz-wyniki-'+todayYMD()+'.csv','\uFEFF'+csv,'text/csv;charset=utf-8');
- showToast('Pobrano CSV: '+sessCnt+' sesji ('+rowCnt+' wierszy).');
-});
 $('#prog-pills').addEventListener('click',e=>{
  const b=e.target.closest('[data-pk]');if(!b)return;
  progKey=b.dataset.pk;
@@ -3956,60 +3977,48 @@ $('#mdtSave').addEventListener('click',async()=>{
  b.disabled=false;
 });
 
-// Eksport CSV (płaski format analityczny pod Excel / Numbers / agenta AI)
-const csvEsc=v=>{
- const s=String(v??'').replace(/\r?\n/g,' ');
- return /[",;\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;
-};
-function buildCSVData(){
- const head=['sesja_id','tydzien','dzien_tyg','data_planowana','data_wykonania','trening_AB','etap','slot','cwiczenie','obciazenie_opor','powt_lub_lewa','prawa','rpe','serie_zrobione','serie_cel','sen_1_5','energia_1_5','ciezkosc_treningu_0_10','czas_min','obciazenie','samopoczucie_po_1_5','bol_LS_w_trakcie','bol_LS_nazajutrz','zadanie_porownywalne','zakwasy','lydki_achilles_24h','ocena_sesji','obwod','uwagi'];
- const rows=[head.join(',')];
- let sessCnt=0,rowCnt=0;
- for(const id of IDS){
-  const L=logs[id];if(!isDone(L))continue;
-  sessCnt++;
-  const [ws,ds]=id.slice(1).split('-'),w=Number(ws),day=Number(ds),P=planOf(id),sd=sdate(id);
-  const exMap=L.ex||{},setsMap=L.sets||{};
-  const all=C.itemsOf(P).map(e=>({e,slot:e.tag==='MOC'?'Moc':e.tag,target:e.tot}));
-  for(const {e,slot,target} of all){
-   const o=exMap[e.id]||{};
-   const doneArr=setsMap[e.id]||[];
-   const setsDone=doneArr.filter(Boolean).length;
-   const cols=[
-    id,w,WD_S[wdPL(sd)],fmtYMD(sd),L.data||fmtYMD(sd),P.ab,'Etap '+e.stage,slot,e.n,
-    o.kg||'',C.join(C.repsOf(o).L),e.u?C.join(C.repsOf(o).P):'',o.rpe||'',setsDone||'',target,
-    L.sen??'',L.ener??'',L.srpe??'',L.czas??'',C.loadAU(L)??'',L.sam??'',
-    L.bol??'',L.bolJutro??'',L.zad||'',L.doms||'',L.lyd||'',stWhy(L),L.khr||'',L.uwagi||''
-   ];
-   rows.push(cols.map(csvEsc).join(','));
-   rowCnt++;
-  }
+// Eksport: formaty i tabele buduje export.js, tutaj tylko wybór i wydanie pliku
+const E_=window.PlanExport;
+const exCtx=()=>({C,logs,cfg,mdt:($('#mdt')?$('#mdt').value:'').trim(),IDS,planOf,dateOf:id=>fmtYMD(sdate(id)),PREP,INFO,LOAD_PRESETS,circuit:buildCircuitPhases,TN,TD,verdict:stWhy,today:todayYMD()});
+// Na telefonie systemowe „Udostępnij” (Pliki, Dysk, mail); gdy go brak, zwykłe pobranie
+async function giveFile(name,data,mime){
+ const f=new File([data],name,{type:mime});
+ if(!isDesk()&&navigator.canShare&&navigator.canShare({files:[f]})){
+  try{await navigator.share({files:[f]});return true}catch(e){if(e.name==='AbortError')return false}
  }
- return{csv:rows.join('\n'),sessCnt,rowCnt};
+ downloadText(name,data,mime);return true;
 }
-$('#btn-csv').addEventListener('click',()=>{
- const {csv,sessCnt,rowCnt}=buildCSVData();
- const st=$('#csv-st');
- if(!sessCnt){st.textContent='Brak zapisanych sesji do eksportu — zapisz najpierw sesję na zakładce Plan.';return}
- downloadText('plan-mateusz-wyniki-'+todayYMD()+'.csv','\uFEFF'+csv,'text/csv;charset=utf-8');
- st.textContent='Pobrano CSV: '+sessCnt+' sesji ('+rowCnt+' wierszy ćwiczeń).';
-});
-$('#btn-csv-copy').addEventListener('click',async()=>{
- const {csv,sessCnt,rowCnt}=buildCSVData();
- const st=$('#csv-st');
- if(!sessCnt){st.textContent='Brak zapisanych sesji do skopiowania — zapisz najpierw sesję na zakładce Plan.';return}
- const mdtTxt=($('#mdt')&&$('#mdt').value.trim())?('# Tydzień 0 (MDT / Slump / asymetria): '+$('#mdt').value.trim().replace(/\r?\n/g,' | ')+'\n'):'';
- const payload='# Plan 8 tygodni — eksport wyników ('+sessCnt+'/24 sesji, '+todayYMD()+')\n'+mdtTxt+csv;
- try{
-  if(navigator.clipboard&&navigator.clipboard.writeText)await navigator.clipboard.writeText(payload);
-  else{
-   const ta=document.createElement('textarea');ta.value=payload;ta.style.position='fixed';ta.style.opacity='0';
-   document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();
-  }
-  st.textContent='Skopiowano do schowka ('+sessCnt+' sesji · '+rowCnt+' wierszy) — wklej w czat z agentem.';
- }catch(err){
-  st.textContent='Przeglądarka zablokowała schowek — użyj „Pobierz wyniki (.csv)”.';
- }
+async function copyText(t){
+ try{await navigator.clipboard.writeText(t);return true}catch(e){}
+ const ta=document.createElement('textarea');ta.value=t;ta.style.cssText='position:fixed;opacity:0';document.body.appendChild(ta);ta.select();
+ let ok=false;try{ok=document.execCommand('copy')}catch(e){}ta.remove();return ok;
+}
+function openExport(){
+ const n=IDS.filter(id=>isDone(logs[id])).length,{w,ab}={...C.parseId(cur),ab:planOf(cur).ab},none=!n;
+ const opt=(act,t,d,r,dis)=>'<button type="button" class="opt" data-ex-out="'+act+'"'+(dis?' disabled':'')+'><span>'+t+'<small>'+d+'</small></span><b>'+r+'</b></button>';
+ openSheet('<h3>Eksport</h3><p class="hint">'+(n?'Zapisane treningi: '+n+' z '+IDS.length:'Nie ma jeszcze zapisanych treningów. Plan możesz wyeksportować już teraz.')+'</p>'+
+  '<p class="sh-g">Dane z treningów</p>'+
+  opt('xlsx','Arkusz Excel','Treningi, serie, ćwiczenia z progresją i plan w jednym pliku','.xlsx')+
+  opt('ai','Tekst do rozmowy z AI','Cały dziennik z opisem skal','Kopiuj',none)+
+  opt('csv1','Treningi','Jeden wiersz = jeden trening','.csv',none)+
+  opt('csv2','Serie','Jeden wiersz = jedna seria, np. do R albo jamovi','.csv',none)+
+  '<p class="sh-g">Trening</p>'+
+  opt('prog','Ćwiczenia i progresja',n?'Po kolei: etapy, serie, RPE, warunki przejścia i Twoje wyniki':'Po kolei: etapy, serie, RPE i warunki przejścia','Kopiuj')+
+  opt('one','T'+w+' · '+TN[ab],isDone(logs[cur])?'Wyniki i oceny tego treningu jako tekst':'Plan tego treningu jako tekst','Kopiuj')+
+  opt('plan','Cały plan','Ćwiczenia, serie, obwody i zasady przejść, bez Twoich wyników','.json')+
+  '<button type="button" class="tr-alt" data-sh="close">Zamknij</button>');
+}
+document.addEventListener('click',e=>{if(e.target.closest('[data-export]'))openExport()});
+$('#sheet').addEventListener('click',async e=>{
+ const b=e.target.closest('[data-ex-out]');if(!b)return;
+ putDraft();
+ const a=b.dataset.exOut,X=exCtx(),d=X.today,csvT='text/csv;charset=utf-8';let ok,msg;
+ if(a==='xlsx'){ok=await giveFile('Trening '+d+'.xlsx',E_.xlsx(E_.sheets(X)),'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');msg='Arkusz gotowy.'}
+ else if(a==='csv1'){ok=await giveFile('Treningi '+d+'.csv','\uFEFF'+E_.csv(E_.SES_HEAD,E_.sessionRows(X)),csvT);msg='Plik gotowy.'}
+ else if(a==='csv2'){ok=await giveFile('Serie '+d+'.csv','\uFEFF'+E_.csv(E_.SET_HEAD,E_.setRows(X)),csvT);msg='Plik gotowy.'}
+ else if(a==='plan'){ok=await giveFile('Plan 8 tygodni '+d+'.json',JSON.stringify(E_.plan(X),null,1),'application/json');msg='Plan gotowy.'}
+ else{ok=await copyText(a==='ai'?E_.allText(X):a==='prog'?E_.exerciseText(X):E_.sessionText(X,cur));msg=ok?'Skopiowano. Wklej, gdzie chcesz.':'';if(!ok)showToast('Przeglądarka zablokowała schowek. Użyj arkusza Excel.')}
+ if(ok){closeSheet();showToast(msg)}
 });
 
 // Backup JSON

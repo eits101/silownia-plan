@@ -1,11 +1,12 @@
 // Cache-first: aplikacja startuje od razu z pamięci, także przy zawieszonym Wi-Fi w piwnicy.
 // W tle sprawdzamy, czy na serwerze jest nowsza wersja; podmieniamy komplet plików naraz i dajemy znać stronie.
-const CACHE = 'plan8-pwa-v28';
+const CACHE = 'plan8-pwa-v29';
 const ASSETS = [
   './',
   './index.html',
   './tv.html',
   './plan-core.js',
+  './export.js',
   './voice-data.js',
   './manifest.webmanifest',
   './icon-192.png',

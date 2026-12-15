@@ -858,7 +858,7 @@ function saveSets(){
    if(a.filter(Boolean).length!==n)for(let i=0;i<Math.max(st.sets,a.length);i++){const v=i<n?1:0;if((a[i]?1:0)!==v)ch['sets.'+st.key+'.'+i]=v}
   }else if(st.type==='prep'){
    getPrepArr(st).forEach((v,i)=>{if(!!(L.prep||[])[i]!==v)ch['prep.'+i]=v?1:0});
-  }else if(st.type!=='end'&&!!(L.done||{})[st.key]!==!!setState[st.key])ch['done.'+st.key]=setState[st.key]?1:0;
+  }else if(st.type!=='end'&&!!(L.done||{})[st.key]!==!!setState[st.key]){ch['done.'+st.key]=setState[st.key]?1:0;if(st.key==='circ'&&setState.circ&&L.ob0)ch.ob1=Date.now()}
  }
  if(!Object.keys(ch).length)return;
  if(!isDone(L)){const n=Date.now();if(!L.t0&&Object.values(ch).some(Boolean)){ch.t0=n;if(!L.data)ch.data=todayYMD()}if(L.t0||ch.t0)ch.t1=n;if(L.lead!=='tv'&&Object.values(ch).some(Boolean))ch.lead='tv'}
@@ -952,6 +952,8 @@ function startTimer(){
  if(TM.running)return;
  if(TM.remainMs<=0){TM.idx=0;TM.remainMs=TM.phases[0].sec*1000}
  const isFresh=TM.remainMs===TM.phases[TM.idx].sec*1000;
+ // godzina startu obwodu: po niej odczytasz z opaski tętno z właściwego odcinka
+ if(isFresh&&!TM.idx&&!standalone&&steps[stepIdx]&&steps[stepIdx].type==='circuit'){C.touch(logs,cur,{ob0:Date.now()});logs=C.saveLogs(logs)}
  TM.active=true;TM.running=true;TM.endAt=Date.now()+TM.remainMs;TM.lastSec=Math.ceil(TM.remainMs/1000);
  if(isFresh)announcePhase(TM.phases[TM.idx]);
  clearInterval(TM.iv);TM.iv=setInterval(tickTimer,140);
