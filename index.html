@@ -333,7 +333,9 @@ textarea{min-height:88px;resize:vertical}
  background:rgba(255,255,255,0.06);border:1px solid var(--line);color:var(--mut);
 }
 .prep-stat-p.all{background:rgba(52,211,153,0.16);border-color:rgba(52,211,153,0.36);color:#6ee7b7}
-.prep-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:8px;padding:0 14px 14px}
+/* Dwie niezależne kolumny: równa szerokość, wysokość kafelka według tekstu (na telefonie układają się jedna pod drugą) */
+.prep-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:8px;padding:0 14px 14px;align-items:start}
+.prep-col{display:flex;flex-direction:column;gap:8px}
 .prep-item{
  display:flex;align-items:flex-start;gap:10px;
  background:rgba(255,255,255,0.032);border:1px solid var(--line);
@@ -1787,11 +1789,12 @@ function renderDetail(){
   notes.map(x=>'<p class="note">'+x+'</p>').join('')+
  '</div>';
 
- const prepItems=PREP(P.ab);
+ const prepItems=PREP(P.ab),prepHalf=Math.ceil(prepItems.length/2);
+ const prepHtml=prepItems.map((x,i)=>'<div class="prep-item" data-prep-i="'+i+'" role="checkbox" aria-checked="false" tabindex="0"><span class="prep-chk"></span><span>'+x+'</span></div>');
  h+='<details class="prep-det" id="prep-det"'+(isDesk()?' open':'')+'>'+
   '<summary><span>Przygotowanie · 6–8 min</span><span class="prep-stat-p" id="prep-stat-p">0 / '+prepItems.length+' ▾</span></summary>'+
   '<div class="prep-list">'+
-   prepItems.map((x,i)=>'<div class="prep-item" data-prep-i="'+i+'" role="checkbox" aria-checked="false" tabindex="0"><span class="prep-chk"></span><span>'+x+'</span></div>').join('')+
+   [prepHtml.slice(0,prepHalf),prepHtml.slice(prepHalf)].map(c=>'<div class="prep-col">'+c.join('')+'</div>').join('')+
   '</div></details>';
 
  h+='<div class="sec-h"><h3>Moc na świeżo</h3><span>8–10 min</span></div><p class="hint">Zawsze przed siłą, z pełną przerwą.</p>'+
