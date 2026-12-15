@@ -390,14 +390,25 @@ const payload=s=>JSON.stringify({files:{[GIST_FILE]:{content:JSON.stringify({v:3
 
 // getState() → {cfg,mdt,logs}; apply(stan) → wpisz scalony stan do aplikacji; status(kod,opis)
 // Zawsze: pobierz → scal → wyślij tylko, gdy Gist różni się od scalonego stanu.
+// poll(): pytanie co POLL_MS, gdy ekran jest w użyciu. Gdy nic się nie zmieniło, GitHub odpowiada krótkim „304”, które nie zużywa limitu (5000/h).
+// Po błędach zwalniamy, a gdy GitHub poprosi o przerwę, czekamy tyle, ile każe.
+const POLL_MS=5000;
 function createSync({getState,apply,status}){
- let running=null,again=false,timer=null;
+ let running=null,again=false,timer=null,hold=0,next=0,fails=0;
+ const limited=res=>{
+  if(res.status!==429&&!(res.status===403&&(res.headers.get('retry-after')||res.headers.get('x-ratelimit-remaining')==='0')))return false;
+  const ra=Number(res.headers.get('retry-after'))*1000,rs=res.headers.get('x-ratelimit-remaining')==='0'?Number(res.headers.get('x-ratelimit-reset'))*1000-Date.now():0;
+  hold=Date.now()+Math.min(3600000,Math.max(60000,ra||0,rs||0));return true;
+ };
+ const held=()=>({ok:false,code:'off',msg:'GitHub prosi o przerwę, wrócę za '+Math.max(1,Math.ceil((hold-Date.now())/60000))+' min'});
  const creds=()=>{const g=readJSON(KEYS.gh,null)||{};return g.token&&g.id?g:null};
  const once=async()=>{
   const g=creds();if(!g)return{ok:false,code:'none'};
+  if(Date.now()<hold)return held();
   try{
    const res=await ghFetch('/'+encodeURIComponent(g.id),g.token);
    if(res.status===401)return{ok:false,code:'auth'};
+   if(limited(res))return held();
    if(!res.ok)throw new Error(res.status===404?'nie ma takiego Gista':'HTTP '+res.status);
    const data=await res.json(),f=data.files&&(data.files[GIST_FILE]||Object.values(data.files)[0]);
    if(f&&f.truncated)throw new Error('plik w Gist jest za duży');
@@ -409,6 +420,7 @@ function createSync({getState,apply,status}){
    if(stable(pickState(out))!==stable(pickState(raw))){
     const r2=await ghFetch('/'+encodeURIComponent(g.id),g.token,{method:'PATCH',body:payload(out)});
     if(r2.status===401)return{ok:false,code:'auth'};
+    if(limited(r2))return held();
     if(!r2.ok)throw new Error('HTTP '+r2.status);
    }
    return{ok:true,code:'ok'};
@@ -417,11 +429,11 @@ function createSync({getState,apply,status}){
  const run=()=>{
   clearTimeout(timer);timer=null;
   if(running){again=true;return running}
-  running=(async()=>{let r;do{again=false;r=await once()}while(again&&r.ok);running=null;status(r);return r})();
+  running=(async()=>{let r;do{again=false;r=await once()}while(again&&r.ok);running=null;fails=r.ok?0:fails+1;next=r.ok?0:Date.now()+Math.min(15000,POLL_MS*fails);status(r);return r})();
   return running;
  };
- return{run,connected:()=>!!creds(),queue(ms){if(!creds())return;clearTimeout(timer);timer=setTimeout(run,ms===undefined?2000:ms)}};
+ return{run,poll(){if(!running&&!timer&&Date.now()>=next)run()},connected:()=>!!creds(),queue(ms){if(!creds())return;clearTimeout(timer);timer=setTimeout(run,ms===undefined?2000:ms)}};
 }
 
-root.PlanCore={parseYMD,fmtYMD,wdPL,addDays,weekParams,itemsOf,schedule,shiftFrom,unshift,PAIRS,pairOfSlot,pairClash,pairOn,advance,parseList,repsOf,hasEntry,fmtEntry,join,avg,setsDone,countsOf,workDone,loadAU,CRIT,judge,criterion,changesInWeek,missingLog,finishSession,surveyMissing,KEYS,GIST_FILE,DEF_CFG,IDS,TAGS,SLOTS,LADDER,abOf,parseId,isDone,stageOf,planFor,carrySec,flatten,norm,mergeDoc,mergeLogs,mergeState,touch,clearDoc,blank,painOf,taskWorse,strongDoms,missing24,statusOf,readJSON,writeJSON,loadCfg,loadLogs,saveLogs,stable,ghFetch,payload,createSync};
+root.PlanCore={parseYMD,fmtYMD,wdPL,addDays,weekParams,itemsOf,schedule,shiftFrom,unshift,PAIRS,pairOfSlot,pairClash,pairOn,advance,parseList,repsOf,hasEntry,fmtEntry,join,avg,setsDone,countsOf,workDone,loadAU,CRIT,judge,criterion,changesInWeek,missingLog,finishSession,surveyMissing,KEYS,GIST_FILE,DEF_CFG,IDS,TAGS,SLOTS,LADDER,abOf,parseId,isDone,stageOf,planFor,carrySec,flatten,norm,mergeDoc,mergeLogs,mergeState,touch,clearDoc,blank,painOf,taskWorse,strongDoms,missing24,statusOf,readJSON,writeJSON,loadCfg,loadLogs,saveLogs,stable,ghFetch,payload,POLL_MS,createSync};
 })(typeof window!=='undefined'?window:globalThis);

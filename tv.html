@@ -1616,14 +1616,15 @@ const sync=C.createSync({
  }
 });
 async function syncNow(){$('#s-st').textContent='Synchronizuję z GitHub Gist…';const r=await sync.run();if(r.ok)showToast('Pobrano plan i ostatnie ciężary z Gista');return r.ok}
-// Ekran włączony na stałe: co 15 s świeże dane (w StandBy co minutę), a po północy właściwa sesja
+// Świeże dane co 5 s, przy wygaszaczu co minutę; po północy właściwa sesja
 let pollN=0;
-function wake(){
+function wake(tick){
  if(document.visibilityState!=='visible')return;
  if(dayShown!==todayYMD()&&!TM.running&&!activeModal&&Date.now()-lastInput>20*60*1000){
   dayShown=todayYMD();selectSession(pickDefaultSession(),true);updateStandby();
  }
- if(sync.connected()&&(!standbyOn||pollN++%4===0))sync.run();
+ if(!sync.connected())return;
+ if(tick!==true)sync.run();else if(!standbyOn||pollN++%12===0)sync.poll();
 }
 function checkHashImport(){
  if(!location.hash||!location.hash.includes('gist='))return;
@@ -1843,7 +1844,7 @@ steps.forEach((st,i)=>{if(stepIsDone(st))stepIdx=Math.min(i+1,steps.length-1);el
 loadStepPreview();
 resetIdle();
 if(sync.connected()){setSyncDot('off','Sync…');sync.run()}
-setInterval(wake,15000);
+setInterval(()=>wake(true),C.POLL_MS);
 document.addEventListener('visibilitychange',wake);
 addEventListener('online',wake);
 addEventListener('storage',e=>{if(e.key===C.KEYS.logs)applyState({logs:C.readJSON(C.KEYS.logs,{})})});

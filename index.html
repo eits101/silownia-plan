@@ -1355,7 +1355,7 @@ th{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:#93c5fd}
 
   <div class="card">
    <h3 style="margin-top:0">Ekran TV (piwnica · pilot Android TV)</h3>
-   <p class="hint">Duży zegar ścienny 16:9 z kolejnością ćwiczeń, ciężarami z ostatniej sesji, klaksonem i głosem David EN. Serie odhaczone pilotem trafiają do wspólnego dziennika (przy połączonym Gist w ok. 20 s) — sterowany 5 przyciskami z pilota Xiaomi (<code>← → ↑ ↓ OK</code>). Link z syncem używa hasha <code>#</code> (token nie trafia na serwer).</p>
+   <p class="hint">Duży zegar ścienny 16:9 z kolejnością ćwiczeń, ciężarami z ostatniej sesji, klaksonem i głosem David EN. Serie odhaczone pilotem trafiają do wspólnego dziennika (przy połączonym Gist w kilka sekund) — sterowany 5 przyciskami z pilota Xiaomi (<code>← → ↑ ↓ OK</code>). Link z syncem używa hasha <code>#</code> (token nie trafia na serwer).</p>
    <div class="row">
     <button type="button" id="btn-tv-open">Otwórz widok TV</button>
     <button type="button" class="btn-sec" id="btn-tv-copy">Kopiuj link TV z syncem</button>
@@ -2306,7 +2306,7 @@ function downloadText(name,txt,mime){
 }
 
 // --- Synchronizacja GitHub Gist + JSON Backup (scalanie: plan-core.js) ---
-let mdtUpdatedAt=0;
+let mdtUpdatedAt=0,lastAct=Date.now();
 const mdtState=()=>({txt:$('#mdt').value,updatedAt:mdtUpdatedAt});
 const appState=()=>({cfg,mdt:mdtState(),logs});
 function storeMdt(txt,ts){
@@ -2326,7 +2326,7 @@ function applyState(S){
  const cfgCh=S.cfg&&C.stable(S.cfg)!==C.stable(cfg);
  if(cfgCh){cfg={...C.DEF_CFG,...S.cfg};saveCfg();renderSchedUI();buildSchedule()}
  if(S.mdt&&S.mdt.updatedAt>mdtUpdatedAt){if($('#mdt').value!==S.mdt.txt)$('#mdt').value=S.mdt.txt;storeMdt(S.mdt.txt,S.mdt.updatedAt)}
- logs=C.mergeLogs(logs,S.logs);saveLocal();
+ logs=C.mergeLogs(logs,S.logs);saveLocal();lastAct=Date.now();
  drawGrid();renderFollowup();
  if(cfgCh||stBefore!==C.SLOTS.map(x=>C.stageOf(logs,cur,x)).join(''))renderDetail();else fill(true);
  if(activeTab==='postep')renderProgress();
@@ -4106,16 +4106,20 @@ drawGrid();renderFollowup();renderDetail();renderAtlas();renderTimer();renderPro
  }
  if(sync.connected()){setSyncVisual('off','Sync…');sync.run()}else setSyncVisual('','Sync');
 })();
-// Świeże dane: po powrocie do aplikacji, po odzyskaniu internetu i co 20 s, gdy ekran jest widoczny
+// Świeże dane: po powrocie do aplikacji, po odzyskaniu internetu i co 5 s, gdy ekran jest widoczny.
+// Po 10 minutach bez dotknięcia i bez zmian z innych urządzeń wystarczy co 30 s.
+let pollN=0;
+for(const t of ['pointerdown','keydown'])addEventListener(t,()=>{lastAct=Date.now()},{passive:true});
 let dayShown=todayYMD();
-function wake(){
+function wake(tick){
  if(document.visibilityState!=='visible')return;
  if(dayShown!==todayYMD()){dayShown=todayYMD();drawGrid();renderFollowup()}
- if(sync.connected())sync.run();
+ if(!sync.connected())return;
+ if(tick!==true){lastAct=Date.now();sync.run()}else if(Date.now()-lastAct<600000||pollN++%6===0)sync.poll();
 }
 document.addEventListener('visibilitychange',wake);
 addEventListener('online',wake);
-setInterval(wake,20000);
+setInterval(()=>wake(true),C.POLL_MS);
 // Druga karta tej samej przeglądarki (np. widok TV) zapisała dziennik
 addEventListener('storage',e=>{if(e.key===C.KEYS.logs)applyState({logs:C.readJSON(C.KEYS.logs,{})})});
 
