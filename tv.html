@@ -545,17 +545,15 @@ html,body{
 <script src="./voice-data.js"></script>
 <script>
 {
-const C=window.PlanCore,{IDS,TAGS,abOf,isDone,carrySec}=C;
+const C=window.PlanCore,{IDS,TAGS,abOf,isDone}=C;
 const $=s=>document.querySelector(s);
 const $$=s=>[...document.querySelectorAll(s)];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const WD_S=['Pn','Wt','Śr','Cz','Pt','So','Nd'];
 const WD_F=['Poniedziałek','Wtorek','Środa','Czwartek','Piątek','Sobota','Niedziela'];
 const MON=['stycznia','lutego','marca','kwietnia','maja','czerwca','lipca','sierpnia','września','października','listopada','grudnia'];
-const parseYMD=s=>{if(!s||!/^\d{4}-\d{2}-\d{2}$/.test(s))return new Date(2026,11,28,12);const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d,12)};
-const fmtYMD=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const {parseYMD,fmtYMD,wdPL}=C;
 const dm=d=>String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0');
-const wdPL=d=>(d.getDay()+6)%7;
 const todayYMD=()=>fmtYMD(new Date());
 
 // --- Dane planu, dziennik i sync: wspólne z index.html (plan-core.js) ---
@@ -564,19 +562,8 @@ let cfg=C.loadCfg(),logs=C.loadLogs(),mdt; // mdt: TV tylko przechowuje notatkę
 const loadGh=()=>C.readJSON(C.KEYS.gh,null)||{};
 const saveGh=g=>C.writeJSON(C.KEYS.gh,g);
 
-let schedDates={},dateToId={};
-function buildSchedule(){
- schedDates={};dateToId={};
- const daySet=new Set(cfg.days),d=parseYMD(cfg.start);
- let count=0,guard=0;
- while(count<24&&guard<200){
-  if(daySet.has(wdPL(d))){
-   const w=Math.floor(count/3)+1,slot=(count%3)+1,id='w'+w+'-'+slot,copy=new Date(d.getTime());
-   schedDates[id]=copy;dateToId[fmtYMD(copy)]=id;count++;
-  }
-  d.setDate(d.getDate()+1);guard++;
- }
-}
+let SCH=null,schedDates={},dateToId={};
+function buildSchedule(){SCH=C.schedule(cfg);schedDates=SCH.date;dateToId=SCH.byDate}
 const sdate=id=>schedDates[id]||parseYMD(cfg.start);
 const TN={A:'Trening A',B:'Trening B'};
 
@@ -652,16 +639,8 @@ function loadInfoFor(curId,ex){
 
 // Skrócone nazwy i dawki pod duży ekran
 const tvEx=e=>({...e,n:e.tn||e.n,d:e.td||e.d,r:e.tr||e.r});
-function planOf(id){const P=C.planFor(logs,id);P.pow=P.pow.map(tvEx);P.str=P.str.map(tvEx);return P}
-function fmtExEntry(o,isUni){
- if(!o)return '';
- const parts=[];
- if(o.kg)parts.push(o.kg);
- if(isUni&&(o.p||o.pP))parts.push('L '+(o.p||'–')+' / P '+(o.pP||'–'));
- else if(o.p)parts.push(o.p);
- if(o.rpe)parts.push('RPE '+o.rpe);
- return parts.join(' · ');
-}
+function planOf(id){const P=C.planFor(logs,id,{cfg,circ:!!(SCH&&SCH.circ[id])});P.pow=P.pow.map(tvEx);P.str=P.str.map(tvEx);return P}
+const fmtExEntry=C.fmtEntry;
 function findPrev(curId,ex){
  const idx=IDS.indexOf(curId);
  for(let i=idx-1;i>=0;i--){
@@ -672,7 +651,7 @@ function findPrev(curId,ex){
   const m=all.find(pe=>pe.k===ex.k);
   if(m&&L.ex[m.id]){
    const o=L.ex[m.id];
-   if(o.kg||o.p||o.pP||o.rpe)return{w:pw,ab:pP.ab,txt:fmtExEntry(o,!!m.u)};
+   if(C.hasEntry(o))return{w:pw,ab:pP.ab,txt:fmtExEntry(o,!!m.u)};
   }
  }
  return null;
@@ -787,15 +766,15 @@ function playSound(kind,force){
 async function reqWakeLock(){try{if('wakeLock' in navigator&&!wakeLock){wakeLock=await navigator.wakeLock.request('screen');wakeLock.addEventListener('release',()=>{wakeLock=null})}}catch(e){}}
 
 // --- Fazy Carry / Obwody / Oddech (automatyczne S1 → S2 → S3 i R1 → R5) ---
-function buildCarryPhases(name,totalSets,restSec,startIdx,cSec){
+function buildCarryPhases(name,totalSets,restSec,startIdx,cSec,one){
  const shortNm=name.split(' (')[0],ph=[];
  ph.push({name:'Przygotuj się',sub:shortNm+' · zacznij od słabszej strony',sec:5,kind:'prep',voice:['get_ready'],r:startIdx+1,tr:totalSets});
- for(let s=startIdx;s<totalSets;s++){
+ for(let s=startIdx;s<(one?startIdx+1:totalSets);s++){
   const setNum=s+1,isFinal=setNum===totalSets,setCue=isFinal?'final_set':('set_'+Math.min(3,setNum));
   ph.push({name:(isFinal?'Ostatnia seria':'Seria '+setNum)+' · Strona 1',sub:shortNm+' · słabsza strona ('+cSec+' s)',sec:cSec,kind:'work',voice:[setCue,'side_1'],r:setNum,tr:totalSets});
   ph.push({name:'Zmiana ręki',sub:'Odłóż zawiasem i przełóż KB',sec:15,kind:'rest',voice:['switch'],r:setNum,tr:totalSets});
   ph.push({name:(isFinal?'Ostatnia seria':'Seria '+setNum)+' · Strona 2',sub:shortNm+' · druga strona ('+cSec+' s)',sec:cSec,kind:'work',voice:['side_2'],onFinishSet:s,r:setNum,tr:totalSets});
-  if(!isFinal){
+  if(!isFinal&&!one){
    const nx=setNum+1;
    ph.push({name:'Przerwa po S'+setNum+'/'+totalSets,sub:shortNm+' · kolejna: '+(nx===totalSets?'Ostatnia seria':'Seria '+nx),sec:restSec,kind:'rest',voice:['break'],r:nx,tr:totalSets,isBreak:true});
   }
@@ -879,11 +858,26 @@ function saveSets(){
    if(a.filter(Boolean).length!==n)for(let i=0;i<Math.max(st.sets,a.length);i++){const v=i<n?1:0;if((a[i]?1:0)!==v)ch['sets.'+st.key+'.'+i]=v}
   }else if(st.type==='prep'){
    getPrepArr(st).forEach((v,i)=>{if(!!(L.prep||[])[i]!==v)ch['prep.'+i]=v?1:0});
-  }else if(!!(L.done||{})[st.key]!==!!setState[st.key])ch['done.'+st.key]=setState[st.key]?1:0;
+  }else if(st.type!=='end'&&!!(L.done||{})[st.key]!==!!setState[st.key])ch['done.'+st.key]=setState[st.key]?1:0;
  }
  if(!Object.keys(ch).length)return;
- C.touch(logs,cur,ch);logs=C.saveLogs(logs);sync.queue(1200);
+ if(!isDone(L)){const n=Date.now();if(!L.t0&&Object.values(ch).some(Boolean)){ch.t0=n;if(!L.data)ch.data=todayYMD()}if(L.t0||ch.t0)ch.t1=n;if(L.lead!=='tv'&&Object.values(ch).some(Boolean))ch.lead='tv'}
+ C.touch(logs,cur,ch);logs=C.saveLogs(logs);dirtyAt=Date.now();sync.queue(1200);
+ if(!isDone(logs[cur])&&C.workDone(logs[cur],planOf(cur)))checkpoint();
 }
+// --- Punkt kontrolny: trening zapisany jako odbyty na TV, a potem potwierdzony w Gist ---
+let dirtyAt=1,cloudAt=0,lastRead=0,lastCode='',keptOk=true;
+const stampNow=()=>{const d=new Date(),p=x=>String(x).padStart(2,'0');return p(d.getDate())+'.'+p(d.getMonth()+1)+'.'+d.getFullYear()+' '+p(d.getHours())+':'+p(d.getMinutes())};
+function checkpoint(){
+ const id=cur;
+ C.finishSession(logs,id,planOf(id),{date:todayYMD(),when:stampNow()});
+ logs=C.saveLogs(logs);dirtyAt=Date.now();
+ keptOk=isDone(C.readJSON(C.KEYS.logs,{})[id]); // odczyt kontrolny z pamięci telewizora
+ renderAll();
+ sync.run();
+}
+// Potwierdzone dopiero wtedy, gdy udana synchronizacja czytała stan PO ostatniej zmianie
+const saveState=()=>!sync.connected()?'none':cloudAt>=dirtyAt?'cloud':lastCode==='auth'?'auth':lastCode==='off'?'off':'wait';
 function showToast(msg){
  const t=$('#toast');t.textContent=msg;t.classList.add('show');
  clearTimeout(toastTm);toastTm=setTimeout(()=>t.classList.remove('show'),3200);
@@ -899,16 +893,17 @@ function buildSteps(){
  const arr=[];
  arr.push({key:'prep',type:'prep',tag:'ROZ',name:'Przygotowanie',sub:'6–8 min',items:PREP(P.ab)});
  for(const e of P.pow){
-  arr.push({key:e.id,type:'ex',tag:'MOC',ex:e,name:e.n,dose:e.d,sets:e.s||3,rest:e.rest||90,cue:CUE[e.k]||''});
+  arr.push({key:e.id,type:'ex',tag:'MOC',ex:e,name:e.n,dose:e.d,sets:e.tot,rest:e.rest,cue:CUE[e.k]||''});
  }
  P.str.forEach((e,i)=>{
-  const sc=e.a?Math.min(P.s,3):P.s,rest=i<2?120:90,isCarry=e.k==='sc';
-  arr.push({key:e.id,type:isCarry?'carry':'ex',tag:TAGS[i],ex:e,name:e.n,dose:sc+' × '+e.r+' · RPE '+P.rpe,sets:sc,rest,cue:CUE[e.k]||'',cSec:isCarry?carrySec(e.stage,w):0});
+  const sc=e.tot,rest=e.rest,isCarry=e.k==='sc';
+  arr.push({key:e.id,type:isCarry?'carry':'ex',tag:TAGS[i],ex:e,name:e.n,dose:sc+' × '+e.r+' · RPE '+P.rpe,sets:sc,rest,cue:CUE[e.k]||'',cSec:e.sec});
  });
  if(P.circ){
   arr.push({key:'circ',type:'circuit',tag:'OBW',circKey:P.circ,name:P.circ==='w12'?'Obwód Strefa 1 · Tyg. 1–2':P.circ==='w34'?'Obwód Strefa 1 · Tyg. 3–4':'Obwód Strefa 1 · Tyg. 5–8',dose:'15 min · 5 rund × 3 min · test mowy',cue:'Pełne zdania w mowie, luźny rytm — bez zajeżdżania łydek.'});
  }
  arr.push({key:'breath',type:'breath',tag:'ODD',circKey:'breath',name:'Wyciszenie oddechowe',dose:'3 min · 16 cykli · 4 s wdech · 7 s wydech',cue:'Leżenie tyłem z ugiętymi kolanami — łagodne zejście z obrotów.'});
+ arr.push({key:'end',type:'end',tag:'FIN',name:'Koniec i zapis'});
  steps=arr;
 }
 
@@ -921,7 +916,7 @@ function stopTimer(silent){TM.running=false;clearInterval(TM.iv);TM.iv=null;if(!
 function loadStepPreview(){
  stopTimer(true);standalone=null;
  const st=steps[stepIdx];if(!st)return;
- if(st.type==='prep'||st.type==='ex'){
+ if(st.type==='prep'||st.type==='ex'||st.type==='end'){
   // Brak zegara na widoku głównym — czysty ekran ćwiczenia / rozgrzewki!
   TM.mode=st.type==='prep'?'prep_view':'idle';
   TM.active=false;
@@ -931,7 +926,7 @@ function loadStepPreview(){
  }else if(st.type==='carry'){
   // Ćwiczenie czasowe -> zegar widoczny i auto S1 → S2 → S3!
   const done=setState[st.key]||0,startI=done>=st.sets?0:done;
-  const c=buildCarryPhases(st.name,st.sets,st.rest,startI,st.cSec);
+  const c=buildCarryPhases(st.name,st.sets,st.rest,startI,st.cSec,!!pairMate(st));
   TM.mode='carry';TM.active=true;TM.title=c.title;TM.endCues=['done'];
   TM.phases=c.phases;TM.idx=0;TM.remainMs=c.phases[0].sec*1000;TM.lastSec=c.phases[0].sec;
  }else{
@@ -983,12 +978,16 @@ function nextPhase(manual){
  }
  TM.running=false;clearInterval(TM.iv);TM.iv=null;
  TM.remainMs=0;TM.lastSec=0;
+ if(!standalone&&steps[stepIdx]&&steps[stepIdx].type==='carry'&&TM.mode==='carry'&&pairMate(steps[stepIdx])){playSound('rest');afterSet(steps[stepIdx]);resetIdle();return}
  if(!manual){
   const sndActive=soundMode!=='mute';
   if(TM.mode==='rest'){
    playSound('work');
    playVoiceSeq(TM.endCues||['start'],sndActive?0.95:0.04);
    // Po zakończeniu przerwy na sile/mocy: zegar znika i płynnie wracamy na widok kolejnej serii (S2/S3)!
+   if(!standalone&&steps[stepIdx]&&steps[stepIdx].type==='carry'){
+    TM.active=false;loadStepPreview();showToast('Czas na marsz z KB · OK = start');return;
+   }
    if(!standalone&&steps[stepIdx]&&steps[stepIdx].type==='ex'){
     TM.active=false;
     const dn=setState[steps[stepIdx].key]||0;
@@ -996,7 +995,7 @@ function nextPhase(manual){
    }
   }else if(TM.mode==='breath'){
    playSound('breath_in');
-   if(steps[stepIdx]&&steps[stepIdx].type==='breath'){setState.breath=1;saveSets()}
+   if(!standalone&&steps[stepIdx]&&steps[stepIdx].type==='breath'){setState.breath=1;saveSets();stepIdx=steps.length-1;loadStepPreview();resetIdle();return}
   }else{
    playSound('finish');playVoiceSeq(['done'],sndActive?1.90:0.04);
    if(steps[stepIdx]&&(steps[stepIdx].type==='circuit'||steps[stepIdx].type==='carry')){
@@ -1068,20 +1067,48 @@ function toggleSetNum(num){
   setState[st.key]=num-1;saveSets();loadStepPreview();showToast('Odznaczono od serii S'+num);
  }else{
   setState[st.key]=num;saveSets();
-  if(st.type==='ex'&&num<st.sets){
-   const nextSet=num+1,isFinal=nextSet===st.sets;
-   TM.mode='rest';TM.active=true;TM.title=st.name;
-   TM.endCues=isFinal?['final_set','start']:['set_'+Math.min(3,nextSet),'start'];
-   TM.phases=[{name:isFinal?'Ostatnia seria':'Przed serią '+nextSet+' / '+st.sets,sub:st.name,sec:st.rest,kind:'rest',voice:['break']}];
-   TM.idx=0;TM.remainMs=st.rest*1000;TM.lastSec=st.rest;
-   startTimer();
+  if(st.type==='ex'){
+   afterSet(st);
   }else if(st.type==='carry'){
-   loadStepPreview();
+   if(pairMate(st))afterSet(st);else loadStepPreview();
   }else{
    stopTimer(true);TM.active=false;TM.remainMs=0;playSound('tick');renderAll();
   }
  }
 }
+
+// --- Superserie: po serii pokaż właściwe ćwiczenie i dopiero potem odliczaj przerwę ---
+const pairMate=st=>{const P=planOf(cur),X=st&&st.ex?C.pairOfSlot(st.ex.slot):null;return C.pairOn(cfg,P,X)?C.PAIRS[X].find(x=>x!==st.ex.slot):null};
+function afterSet(st){
+ const P=planOf(cur),cnt={};for(const x of steps)if(x.ex)cnt[x.ex.slot]=setState[x.key]||0;
+ const nx=C.advance(cfg,P,cnt,st.ex.slot);
+ stopTimer(true);TM.active=false;TM.remainMs=0;
+ if(!nx||nx.block){ // blok skończony: zostaw „ukończono”, OK prowadzi dalej
+  playSound('tick');renderAll();
+  if(nx||!isDone(logs[cur]))showToast('Ukończono '+st.tag+(pairMate(st)?' i parę':'')+' · OK = dalej');
+  return;
+ }
+ const i=steps.findIndex(x=>x.ex&&x.ex.slot===nx.slot),ns=steps[i],n=(cnt[nx.slot]||0)+1,fin=n===ns.sets;
+ stepIdx=i;
+ if(!nx.rest){loadStepPreview();playSound('tick');showToast('Bez przerwy · teraz '+ns.tag+' '+ns.name.split(' (')[0]);return}
+ TM.mode='rest';TM.active=true;TM.title=ns.name;
+ TM.endCues=n===1?['start']:fin?['final_set','start']:['set_'+Math.min(3,n),'start'];
+ TM.phases=[{name:fin?'Ostatnia seria':'Seria '+n+' z '+ns.sets,sub:ns.name,sec:nx.rest,kind:'rest',voice:['break']}];
+ TM.idx=0;TM.remainMs=nx.rest*1000;TM.lastSec=nx.rest;
+ startTimer();
+}
+// Co będzie po bieżącej serii (w parze to partner, a nie kolejna pozycja na liście)
+function upNext(){
+ const st=steps[stepIdx];if(!st)return null;
+ if(st.ex&&!stepIsDone(st)){
+  const cnt={};for(const x of steps)if(x.ex)cnt[x.ex.slot]=setState[x.key]||0;cnt[st.ex.slot]++;
+  const a=C.advance(cfg,planOf(cur),cnt,st.ex.slot);
+  if(a&&a.slot!==st.ex.slot)return steps.find(x=>x.ex&&x.ex.slot===a.slot);
+ }
+ const i=nextStep();return i>stepIdx?steps[i]:null;
+}
+// Następny niezrobiony krok (w parze serie mogą się skończyć nierówno)
+function nextStep(){const i=steps.findIndex((x,j)=>j>stepIdx&&!stepIsDone(x));return i<0?Math.min(stepIdx+1,steps.length-1):i}
 
 // --- Akcja OK na Main View ---
 function handleStageOK(){
@@ -1094,29 +1121,24 @@ function handleStageOK(){
   if(TM.active&&TM.remainMs>0&&TM.remainMs<TM.phases[0].sec*1000){startTimer();return}
   const done=setState[st.key]||0;
   if(done>=st.sets){
-   if(stepIdx<steps.length-1){stepIdx++;loadStepPreview();playSound('tick')}
+   if(stepIdx<steps.length-1){stepIdx=nextStep();loadStepPreview();playSound('tick')}
    else showToast('Wszystkie serie ukończone!');
    return;
   }
   const newDone=done+1;
   setState[st.key]=newDone;saveSets();
-  if(newDone>=st.sets){
-   stopTimer(true);TM.active=false;TM.remainMs=0;playSound('tick');
-   showToast('Ukończono '+st.tag+' ('+newDone+'/'+st.sets+') · OK lub → na kolejne');
-   renderAll();return;
-  }
-  // Uruchom przerwę między seriami -> zegar pojawia się na czas przerwy, po 00:00 automatycznie znika na S2/S3!
-  const nextSet=newDone+1,isFinal=nextSet===st.sets;
-  TM.mode='rest';TM.active=true;TM.title=st.name;
-  TM.endCues=isFinal?['final_set','start']:['set_'+Math.min(3,nextSet),'start'];
-  TM.phases=[{name:isFinal?'Ostatnia seria':'Seria '+nextSet+' z '+st.sets,sub:st.name,sec:st.rest,kind:'rest',voice:['break']}];
-  TM.idx=0;TM.remainMs=st.rest*1000;TM.lastSec=st.rest;
-  startTimer();return;
+  afterSet(st);return;
+ }
+ if(st.type==='end'){
+  if(!isDone(logs[cur])){if(steps.some(x=>x.sets&&setState[x.key]))checkpoint();else showToast('Odhacz najpierw co najmniej jedną serię.')}
+  else if(saveState()==='cloud'||saveState()==='none')openStandby();
+  else{lastCode='';renderAll();sync.run()}
+  return;
  }
  // Carry / Circuit / Breath
  if(TM.running){pauseTimer();return}
- if(st.type==='carry'&&(setState[st.key]||0)>=st.sets&&TM.remainMs===0){
-  if(stepIdx<steps.length-1){stepIdx++;loadStepPreview();return}
+ if((st.type==='carry'||st.type==='circuit')&&stepIsDone(st)&&(TM.remainMs===0||!TM.active)){
+  if(stepIdx<steps.length-1){stepIdx=nextStep();loadStepPreview();return}
  }
  startTimer();
 }
@@ -1152,13 +1174,14 @@ function splitTitle(raw){
 }
 function stepIsDone(st){
  if(st.type==='prep'){const a=getPrepArr(st);return a.length>0&&a.every(Boolean)}
+ if(st.type==='end')return isDone(logs[cur]);
  return st.sets?(setState[st.key]||0)>=st.sets:!!setState[st.key];
 }
 
 function renderTop(){
  const [ws,ds]=cur.slice(1).split('-'),w=Number(ws),day=Number(ds),P=planOf(cur);
  $('#hdr-session').textContent='Tydzień '+w+' · '+TN[P.ab];
- const nx=!standalone?steps[stepIdx+1]:null;
+ const nx=standalone?null:upNext();
  const tn=$('#top-next');
  if(nx){tn.style.visibility='visible';$('#top-next-nm').textContent=nx.tag+' '+nx.name.split(' (')[0]+' →'}
  else{tn.style.visibility='hidden'}
@@ -1197,6 +1220,27 @@ function renderMain(){
   return;
  }
 
+ // Koniec: punkt kontrolny i zaproszenie do ankiety na telefonie
+ if(!showClock&&st&&st.type==='end'){
+  const L=logs[cur]||{},ok=isDone(logs[cur]),ss=saveState(),P=planOf(cur),it=steps.filter(x=>x.sets);
+  const dn=it.reduce((a,x)=>a+Math.min(x.sets,setState[x.key]||0),0),tot=it.reduce((a,x)=>a+x.sets,0),sv=ok&&!C.surveyMissing(L,P).n;
+  const T={cloud:['Zapisane i wysłane ✓',sv?'Ankieta wypełniona. Możesz wyłączyć telewizor.':'Otwórz aplikację na telefonie. Ankieta już tam czeka.'],
+   wait:['Zapisane · wysyłam…','Dane są już w pamięci telewizora. Poczekaj chwilę na potwierdzenie.'],
+   off:['Zapisane na telewizorze','Brak internetu. Nic nie przepadło: wyślę na telefon, gdy połączenie wróci.'],
+   auth:['Zapisane na telewizorze','Token GitHub wygasł. Wklej nowy w menu Sync, a dane wyślą się same.'],
+   none:['Zapisane na telewizorze','Ten telewizor nie jest połączony z telefonem. Połącz go w menu Sync.']}[ss];
+  tv.className='tv'+(ok&&(ss==='cloud'||ss==='none')?' st-done':'');
+  $('#phase-pill-txt').textContent=!ok?'TRENING NIEZAKOŃCZONY':!keptOk&&ss!=='cloud'?'UWAGA: PAMIĘĆ TELEWIZORA NIE DZIAŁA':T[0].toUpperCase();
+  const inv=ok&&!sv&&ss==='cloud'; // do ankiety zapraszamy dopiero, gdy telefon ma już dane
+  $('#exv-title').textContent=!ok?'Koniec treningu':sv?'Gotowe':inv?'Wypełnij ankietę':'Trening zapisany';
+  const se=$('#exv-sub');se.style.display=inv?'block':'none';se.textContent='na telefonie';
+  $('#exv-dose').textContent=dn+' z '+tot+' serii'+(typeof L.czas==='number'?' · '+L.czas+' min':'');
+  $('#exv-load').style.display='none';
+  const left=steps.filter(x=>(x.sets||x.type==='circuit')&&!stepIsDone(x)).map(x=>x.tag==='OBW'?'obwód':x.tag);
+  const q=$('#exv-cue');q.style.display='block';q.textContent=ok?T[1]:'Zostało: '+left.join(', ')+'. Możesz wrócić (←) albo zakończyć teraz.';
+  return;
+ }
+
  const doneSets=st&&st.sets?(setState[st.key]||0):0;
  const exFinished=!standalone&&st&&st.sets&&doneSets>=st.sets&&!TM.running;
 
@@ -1204,7 +1248,8 @@ function renderMain(){
  if(!showClock&&st){
   tv.className='tv'+(exFinished?' st-done':'');
   const catLbl=st.tag==='MOC'?'MOC NA ŚWIEŻO':st.tag;
-  $('#phase-pill-txt').textContent=exFinished?(catLbl+' · UKOŃCZONO ✓'):(catLbl+' · SERIA '+(doneSets+1)+' Z '+st.sets);
+  const mk=pairMate(st),mt=mk&&steps.find(x=>x.ex&&x.ex.slot===mk);
+  $('#phase-pill-txt').textContent=exFinished?(catLbl+' · UKOŃCZONO ✓'):(catLbl+' · SERIA '+(doneSets+1)+' Z '+st.sets+(mt?' · W PARZE Z '+mt.tag:''));
   const tt=splitTitle(st.name);
   $('#exv-title').textContent=tt.main;
   const subEl=$('#exv-sub');
@@ -1238,7 +1283,7 @@ function renderMain(){
   }
  }else if(st){
   const tPfx=st.tag==='MOC'?'MOC':st.tag;
-  if(st.type==='ex'){
+  if(st.type==='ex'||TM.mode==='rest'){
    pillTxt=isWarn?(tPfx+' · 3–2–1 · PRZYGOTUJ SIĘ'):(TM.running?(tPfx+' · PRZERWA PRZED S'+(doneSets+1)+' / '+st.sets):(tPfx+' · PAUZA PRZED S'+(doneSets+1)+' / '+st.sets));
   }else if(st.type==='carry'){
    if(exFinished)pillTxt=tPfx+' · UKOŃCZONO ✓';
@@ -1308,15 +1353,15 @@ function renderFoot(){
   if(st.type==='carry'){
    wh.innerHTML=TM.running
     ?'<b>OK</b> Pauza &nbsp;·&nbsp; ← Restart · → Pomiń fazę &nbsp;·&nbsp; Serie przeskakują automatycznie S1 → S'+st.sets
-    :'<b>OK</b> Start Auto Carry (S1 → S'+st.sets+') &nbsp;·&nbsp; <b>← →</b> zmień ćwiczenie &nbsp;·&nbsp; <b>↓</b> Cofnij';
+    :'<b>OK</b> '+(pairMate(st)?'Start S'+(done+1):'Start Auto Carry (S1 → S'+st.sets+')')+' &nbsp;·&nbsp; <b>← →</b> zmień ćwiczenie &nbsp;·&nbsp; <b>↓</b> Cofnij';
   }else if(TM.running){
    wh.innerHTML='<b>OK</b> Pauza &nbsp;·&nbsp; <b>← →</b> -15 / +15 s &nbsp;·&nbsp; <b>↓</b> Cofnij S'+done;
   }else if(done>=st.sets){
-   const nx=steps[stepIdx+1];
+   const nx=upNext();
    wh.innerHTML='<b>OK</b> '+(nx?('Dalej: '+esc(nx.name.split(' (')[0])):'Sesja ukończona!')+' &nbsp;·&nbsp; <b>↓</b> Odznacz serię';
   }else{
    const rl=st.rest>=120?(st.rest/60)+' min':st.rest+' s';
-   wh.innerHTML='<b>OK</b> '+(done+1<st.sets?('Odhacz S'+(done+1)+' i przerwa '+rl):('Odhacz ostatnią serię S'+(done+1)))+' &nbsp;·&nbsp; <b>← →</b> zmień ćwiczenie'+(done>0?' &nbsp;·&nbsp; <b>↓</b> Cofnij':'');
+   wh.innerHTML='<b>OK</b> '+(pairMate(st)?('Odhacz S'+(done+1)):done+1<st.sets?('Odhacz S'+(done+1)+' i przerwa '+rl):('Odhacz ostatnią serię S'+(done+1)))+' &nbsp;·&nbsp; <b>← →</b> zmień ćwiczenie'+(done>0?' &nbsp;·&nbsp; <b>↓</b> Cofnij':'');
   }
  }else if(st&&st.type==='circuit'){
   // Auto-przeskakujące rundy R1 → R5!
@@ -1327,9 +1372,13 @@ function renderFoot(){
   }
   wh.innerHTML=TM.running
    ?'<b>OK</b> Pauza &nbsp;·&nbsp; <b>←</b> Restart fazy &nbsp;·&nbsp; <b>→</b> Pomiń fazę &nbsp;·&nbsp; 2× Wstecz Reset'
+   :allD?'<b>OK</b> Dalej: wyciszenie 3 min (opcjonalnie)'
    :'<b>OK</b> Start obwodu (rundy przeskakują automatycznie) &nbsp;·&nbsp; <b>← →</b> zmień krok';
+ }else if(st&&st.type==='end'){
+  const ok=isDone(logs[cur]),ss=saveState();
+  wh.innerHTML=!ok?'<b>OK</b> Zakończ i zapisz &nbsp;·&nbsp; <b>←</b> wróć do ćwiczeń':ss==='cloud'||ss==='none'?'<b>OK</b> Wygaszacz &nbsp;·&nbsp; <b>←</b> wróć do ćwiczeń':'<b>OK</b> Spróbuj wysłać teraz &nbsp;·&nbsp; <b>←</b> wróć do ćwiczeń';
  }else if(st&&st.type==='breath'){
-  wh.innerHTML=TM.running?'<b>OK</b> Pauza &nbsp;·&nbsp; 2× Wstecz Reset':'<b>OK</b> Start wyciszenia 3 min &nbsp;·&nbsp; <b>←</b> poprzedni krok';
+  wh.innerHTML=TM.running?'<b>OK</b> Pauza &nbsp;·&nbsp; 2× Wstecz Reset':'<b>OK</b> Start wyciszenia 3 min &nbsp;·&nbsp; <b>→</b> pomiń';
  }
  sb.innerHTML=h;
  renderPeek();
@@ -1337,9 +1386,9 @@ function renderFoot(){
 }
 
 function renderPeek(){
- const doneCnt=steps.filter(stepIsDone).length,remCnt=steps.length-doneCnt;
+ const cnt=steps.filter(x=>x.type!=='end'),doneCnt=cnt.filter(stepIsDone).length,remCnt=cnt.length-doneCnt;
  const [ws,ds]=cur.slice(1).split('-'),P=planOf(cur);
- $('#edge-lbl').textContent=remCnt===0?'Gotowe ✓':('Zostało '+remCnt);
+ $('#edge-lbl').textContent=remCnt===0||isDone(logs[cur])?'Gotowe ✓':('Zostało '+remCnt);
  $('#edge-dots').innerHTML=steps.map((st,i)=>{
   const done=stepIsDone(st);
   return '<i class="'+(i===stepIdx&&!standalone?'now':done?'done':'')+'"></i>';
@@ -1348,13 +1397,13 @@ function renderPeek(){
  const pr=$('#peek-rem');
  pr.textContent=remCnt===0?'Wszystko gotowe ✓':('Zostało: '+remCnt);
  pr.classList.toggle('all-done',remCnt===0);
- $('#peek-prog').textContent=doneCnt+' / '+steps.length+' ukończone';
+ $('#peek-prog').textContent=doneCnt+' / '+cnt.length+' ukończone';
  $('#peek-list').innerHTML=steps.map((st,i)=>{
   const done=stepIsDone(st),now=i===stepIdx&&!standalone;
   let stat='';
   if(st.type==='prep'){const a=getPrepArr(st),dn=a.filter(Boolean).length;stat=done?'✓':(dn+'/'+a.length)}
   else if(st.sets)stat=(setState[st.key]||0)+'/'+st.sets;
-  else stat=done?'✓':st.type==='breath'?'3m':'15m';
+  else stat=done?'✓':st.type==='breath'?'3m':st.type==='end'?'':'15m';
   return '<button type="button" class="prow'+(done?' done':'')+(now?' now':'')+'" data-pi="'+i+'">'+
    '<span class="ptag">'+esc(st.tag)+'</span><span class="pnm">'+esc(st.name)+'</span><span class="pst">'+stat+'</span></button>';
  }).join('');
@@ -1405,6 +1454,8 @@ function resetClearArm(){
 // Zeruje tylko odhaczenia; ciężary, powtórzenia i ból z telefonu zostają
 function clearCurrentSession(){
  stopTimer(true);
+ const L=logs[cur];
+ if(isDone(L)&&L.lead==='tv'&&!Object.values(L.ex||{}).some(C.hasEntry)&&C.missingLog(L).length===3){C.clearDoc(logs,cur);logs=C.saveLogs(logs);dirtyAt=Date.now();sync.queue(500)}
  setState={};saveSets();
  standalone=null;stepIdx=0;prepIdx=0;
  resetClearArm();closeMenu();
@@ -1551,10 +1602,11 @@ function applyState(S){
  updateStandby();
 }
 const sync=C.createSync({
- getState:()=>({cfg,mdt,logs}),
+ getState:()=>{lastRead=Date.now();return{cfg,mdt,logs}},
  apply:applyState,
  status:r=>{
-  const st=$('#s-st');
+  const st=$('#s-st');lastCode=r.code;if(r.ok)cloudAt=lastRead;
+  if(steps[stepIdx]&&steps[stepIdx].type==='end'&&!standalone&&!TM.running)renderAll();
   if(r.code==='none'){setSyncDot('','Sync');return}
   if(r.ok){setSyncDot('ok','Sync OK');st.textContent='Zsynchronizowano z Gistem o '+new Date().toLocaleTimeString('pl-PL',{hour:'2-digit',minute:'2-digit'})+'.'}
   else if(r.code==='auth'){setSyncDot('err','Token 401');st.textContent='Token wygasł (HTTP 401).'}
