@@ -16,6 +16,7 @@
 <style>
 :root{
  color-scheme:dark;
+ --ff:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Inter,system-ui,sans-serif;
  --bg:#030406;
  --card:rgba(255,255,255,0.036);
  --card2:rgba(255,255,255,0.06);
@@ -36,7 +37,7 @@ body{
  margin:0;
  background:radial-gradient(ellipse 92% 38% at 50% 0%,rgba(37,99,235,0.13) 0%,rgba(8,11,18,0.18) 46%,#030406 100%) no-repeat fixed,#030406;
  color:var(--ink);
- font:15.5px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Inter,system-ui,sans-serif;
+ font:15.5px/1.5 var(--ff);
  -webkit-font-smoothing:antialiased;
  overflow-x:clip;-webkit-tap-highlight-color:transparent;
 }
@@ -60,7 +61,7 @@ input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px soli
 .brand-mark{
  width:32px;height:32px;border-radius:10px;
  background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.16);
- display:grid;place-items:center;font:750 13px inherit;letter-spacing:-0.03em;color:#fff;flex-shrink:0;
+ display:grid;place-items:center;font:750 13px var(--ff);letter-spacing:-0.03em;color:#fff;flex-shrink:0;
 }
 .brand-t{display:flex;flex-direction:column;min-width:0}
 .brand-sub{font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -72,7 +73,7 @@ input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px soli
 .btn-top{
  min-height:34px;padding:5px 12px;border-radius:999px;
  background:rgba(255,255,255,0.06);color:rgba(255,255,255,0.88);
- border:1px solid var(--line2);font:600 13px inherit;cursor:pointer;
+ border:1px solid var(--line2);font:600 13px var(--ff);cursor:pointer;
  display:inline-flex;align-items:center;gap:6px;white-space:nowrap;
  transition:background .15s,border-color .15s,color .15s;
 }
@@ -90,13 +91,13 @@ input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px soli
 }
 .tab-btn{
  all:unset;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;
- padding:6px 14px;border-radius:999px;font:600 13.5px inherit;color:var(--mut);
+ padding:6px 14px;border-radius:999px;font:600 13.5px var(--ff);color:var(--mut);
  position:relative;transition:background .15s,color .15s;white-space:nowrap;
 }
 .tab-btn svg{width:16px;height:16px;flex-shrink:0;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .tab-btn:hover{color:#fff;background:rgba(255,255,255,0.08)}
 .tab-btn.on,.tab-btn.on:hover{background:rgba(255,255,255,0.15);color:#fff;box-shadow:0 2px 8px rgba(0,0,0,0.35)}
-.tab-badge{font:700 10.5px inherit;background:var(--grn);color:#031a0d;border-radius:999px;padding:1px 6px;line-height:1.3;display:none}
+.tab-badge{font:700 10.5px var(--ff);background:var(--grn);color:#031a0d;border-radius:999px;padding:1px 6px;line-height:1.3;display:none}
 .tab-badge.show{display:inline-block}
 .desk-only{display:inline-flex}
 .mob-only{display:none}
@@ -134,7 +135,7 @@ input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px soli
 .hint{color:var(--mut);font-size:13.5px;margin:0 0 8px;max-width:84ch}
 
 :where(button){
- font:600 14.5px inherit;min-height:40px;padding:8px 18px;border-radius:999px;border:0;
+ font:600 14.5px var(--ff);min-height:40px;padding:8px 18px;border-radius:999px;border:0;
  background:#ffffff;color:#030406;cursor:pointer;
  display:inline-flex;align-items:center;justify-content:center;gap:7px;
  transition:transform .08s,background .15s,border-color .15s,color .15s;
@@ -152,7 +153,7 @@ button:disabled{opacity:.35;cursor:default}
 
 label{font-size:11.5px;line-height:1.3;color:var(--mut);display:block;margin-bottom:5px;font-weight:600;letter-spacing:.01em}
 input,textarea,select{
- font:500 15.5px inherit;color:var(--ink);
+ font:500 15.5px var(--ff);color:var(--ink);
  background:var(--field);border:1px solid var(--line2);
  border-radius:11px;padding:8px 11px;width:100%;max-width:100%;min-height:42px;display:block;
  transition:border-color .14s,background .14s;
@@ -196,7 +197,7 @@ textarea{min-height:88px;resize:vertical}
 .hero-kicker{font-size:10.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#93c5fd}
 .hero-h{font-size:16.5px;font-weight:700;letter-spacing:-0.02em;color:#fff;margin-top:2px}
 .hero-pill{
- font:650 12px inherit;font-variant-numeric:tabular-nums;
+ font:650 12px var(--ff);font-variant-numeric:tabular-nums;
  background:rgba(255,255,255,0.07);border:1px solid var(--line2);color:rgba(255,255,255,0.9);
  border-radius:999px;padding:3px 10px;white-space:nowrap;
 }
@@ -221,7 +222,7 @@ textarea{min-height:88px;resize:vertical}
  width:100%;height:33px;border-radius:999px;
  background:rgba(255,255,255,0.045);border:1.5px solid rgba(255,255,255,0.14);
  position:relative;display:inline-flex;align-items:center;justify-content:center;gap:5px;
- font:700 13px inherit;color:rgba(255,255,255,0.74);
+ font:700 13px var(--ff);color:rgba(255,255,255,0.74);
  transition:transform .1s,background .15s,border-color .15s,box-shadow .15s;
 }
 .plate:hover{background:rgba(255,255,255,0.12);border-color:rgba(255,255,255,0.34);color:#fff}
@@ -248,6 +249,9 @@ textarea{min-height:88px;resize:vertical}
  content:"";position:absolute;top:-3px;left:4px;width:8px;height:8px;border-radius:50%;
  background:var(--yel);border:1.5px solid #030406;box-shadow:0 0 8px rgba(251,191,36,0.85);
 }
+
+.plate.pend{background:rgba(96,165,250,0.08);border-style:dashed;border-color:rgba(147,197,253,0.62);color:#bfdbfe}
+.plate.pend:hover{background:rgba(59,130,246,0.22);color:#fff}
 
 .key{
  display:flex;flex-wrap:wrap;gap:5px 11px;margin-top:11px;padding-top:9px;
@@ -290,7 +294,7 @@ textarea{min-height:88px;resize:vertical}
 .wd-btn{
  min-height:34px;padding:4px 10px;border-radius:999px;
  background:rgba(255,255,255,0.05);color:rgba(255,255,255,0.78);
- border:1px solid var(--line2);font:600 12.5px inherit;cursor:pointer;
+ border:1px solid var(--line2);font:600 12.5px var(--ff);cursor:pointer;
 }
 .wd-btn:hover{background:rgba(255,255,255,0.12);border-color:rgba(255,255,255,0.30);color:#fff}
 .wd-btn.on,.wd-btn.on:hover{background:rgba(59,130,246,0.26);color:#dbeafe;border-color:rgba(96,165,250,0.56)}
@@ -358,20 +362,30 @@ textarea{min-height:88px;resize:vertical}
 .ex-top-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:4px}
 .tag{
  display:inline-flex;align-items:center;gap:4px;
- font:700 11px inherit;letter-spacing:.08em;text-transform:uppercase;
+ font:700 11px var(--ff);letter-spacing:.08em;text-transform:uppercase;
  padding:2.5px 9px;border-radius:999px;
  background:rgba(96,165,250,0.16);color:#93c5fd;border:1px solid rgba(96,165,250,0.32);
 }
 .ex.ex-pow .tag{background:rgba(251,191,36,0.15);color:#fde68a;border-color:rgba(251,191,36,0.35)}
 .ex.ex-b .tag{background:rgba(52,211,153,0.15);color:#6ee7b7;border-color:rgba(52,211,153,0.34)}
 .ex-done-pill{
- display:none;font:700 11px inherit;
+ display:none;font:700 11px var(--ff);
  background:rgba(52,211,153,0.16);border:1px solid rgba(52,211,153,0.36);color:#6ee7b7;
  border-radius:999px;padding:2px 9px;white-space:nowrap;
 }
 .ex.ex-done .ex-done-pill{display:inline-flex;align-items:center;gap:4px}
 .ex .nm{font-weight:700;font-size:17px;letter-spacing:-0.018em;line-height:1.22;color:#fff}
 .ex .ds{font-weight:500;color:var(--mut);font-size:13.5px;margin-top:2px}
+.stg{display:inline-flex;margin-top:8px;padding:3px;gap:2px;border-radius:999px;background:rgba(255,255,255,0.045);border:1px solid var(--line);max-width:100%}
+.stg-b{min-height:30px;padding:3px 11px;font-size:12px;font-weight:600;border-radius:999px;background:transparent;color:var(--mut);white-space:nowrap}
+.stg-b:hover:not(:disabled){background:rgba(255,255,255,0.10);color:#fff}
+.stg-b.on,.stg-b.on:hover:not(:disabled){background:rgba(59,130,246,0.28);color:#dbeafe}
+.fu{background:rgba(251,191,36,0.07);border:1px solid rgba(251,191,36,0.34);border-radius:17px;padding:13px 15px;margin-bottom:12px}
+.fu:empty{display:none}
+.fu-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.fu-h strong{font-size:14.5px;color:#fde68a}
+.fu-row{margin-top:9px}.fu-row>span{font-size:12px;font-weight:600;color:var(--mut)}
+.fu .qchip{min-height:34px;padding:5px 12px;font-size:13px}
 .ex .ext-mini{
  font-size:13px;margin-top:8px;padding:7px 11px;
  background:rgba(255,255,255,0.036);border:1px solid rgba(255,255,255,0.075);
@@ -382,7 +396,7 @@ textarea{min-height:88px;resize:vertical}
 .atlas-link{
  min-height:28px;padding:3px 10px;border-radius:999px;
  background:transparent;color:var(--mut);border:1px solid var(--line);
- font:600 12px inherit;cursor:pointer;
+ font:600 12px var(--ff);cursor:pointer;
 }
 .atlas-link:hover{background:rgba(255,255,255,0.08);border-color:var(--line2);color:#fff}
 
@@ -405,7 +419,7 @@ textarea{min-height:88px;resize:vertical}
 .set-b{
  min-height:34px;min-width:44px;padding:4px 12px;border-radius:999px;
  background:rgba(255,255,255,0.055);color:rgba(255,255,255,0.74);
- border:1px solid var(--line2);font:650 13px inherit;cursor:pointer;
+ border:1px solid var(--line2);font:650 13px var(--ff);cursor:pointer;
 }
 .set-b:hover{background:rgba(255,255,255,0.12);border-color:rgba(255,255,255,0.30);color:#fff}
 .set-b.on{background:rgba(52,211,153,0.18);border-color:rgba(52,211,153,0.46);color:#6ee7b7}
@@ -413,7 +427,7 @@ textarea{min-height:88px;resize:vertical}
 .rest-b{
  min-height:34px;padding:4px 12px;border-radius:999px;
  background:rgba(59,130,246,0.16);color:#93c5fd;
- border:1px solid rgba(96,165,250,0.34);font:650 12.5px inherit;cursor:pointer;margin-left:auto;
+ border:1px solid rgba(96,165,250,0.34);font:650 12.5px var(--ff);cursor:pointer;margin-left:auto;
 }
 .rest-b:hover{background:rgba(59,130,246,0.28);color:#fff}
 
@@ -434,7 +448,7 @@ textarea{min-height:88px;resize:vertical}
 .qchip{
  min-height:28px;padding:3px 9px;border-radius:999px;
  background:rgba(255,255,255,0.05);color:var(--mut);
- border:1px solid var(--line);font:600 12px inherit;cursor:pointer;
+ border:1px solid var(--line);font:600 12px var(--ff);cursor:pointer;
 }
 .qchip:hover{background:rgba(255,255,255,0.11);border-color:rgba(255,255,255,0.26);color:#fff}
 .qchip.on,.qchip.on:hover{background:rgba(59,130,246,0.28);color:#dbeafe;border-color:rgba(96,165,250,0.58)}
@@ -498,7 +512,7 @@ textarea{min-height:88px;resize:vertical}
 .fpill{
  min-height:34px;padding:5px 13px;border-radius:999px;
  background:rgba(255,255,255,0.05);color:var(--mut);
- border:1px solid var(--line);font:600 13px inherit;cursor:pointer;
+ border:1px solid var(--line);font:600 13px var(--ff);cursor:pointer;
 }
 .fpill:hover{background:rgba(255,255,255,0.10);border-color:var(--line2);color:#fff}
 .fpill.on,.fpill.on:hover{background:rgba(59,130,246,0.26);color:#dbeafe;border-color:rgba(96,165,250,0.56)}
@@ -512,7 +526,7 @@ textarea{min-height:88px;resize:vertical}
 .atlas-meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
 .atlas-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px;margin-top:10px}
 .atlas-box{background:rgba(255,255,255,0.03);border:1px solid var(--line);border-radius:13px;padding:12px 14px;font-size:13.5px}
-.atlas-box h4{font:700 11.5px inherit;text-transform:uppercase;letter-spacing:.07em;color:#93c5fd;margin:0 0 7px}
+.atlas-box h4{font:700 11.5px var(--ff);text-transform:uppercase;letter-spacing:.07em;color:#93c5fd;margin:0 0 7px}
 .atlas-box ol,.atlas-box ul{margin:0;padding-left:18px;color:rgba(255,255,255,0.82)}.atlas-box li{margin-bottom:5px}
 .atlas-ext{
  margin-top:10px;padding:9px 12px;background:rgba(52,211,153,0.08);
@@ -540,18 +554,18 @@ textarea{min-height:88px;resize:vertical}
 .tm-stage.st-breath{background:radial-gradient(ellipse 90% 65% at 50% 42%,rgba(14,165,233,0.22) 0%,rgba(8,11,18,0.2) 60%,#030406 100%),#030406;border-color:rgba(56,189,248,0.40)}
 .tm-meta{
  display:inline-flex;align-items:center;gap:6px;padding:5px 14px;border-radius:999px;
- font:700 11.5px inherit;letter-spacing:.09em;text-transform:uppercase;
+ font:700 11.5px var(--ff);letter-spacing:.09em;text-transform:uppercase;
  background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.14);color:rgba(255,255,255,0.84);
 }
 .tm-stage.st-work .tm-meta{background:rgba(16,185,129,0.20);border-color:rgba(52,211,153,0.42);color:#6ee7b7}
 .tm-stage.st-rest .tm-meta{background:rgba(59,130,246,0.20);border-color:rgba(96,165,250,0.42);color:#93c5fd}
 .tm-stage.st-warn .tm-meta,.tm-stage.st-prep .tm-meta{background:rgba(245,158,11,0.22);border-color:rgba(251,191,36,0.48);color:#fde68a}
 .tm-clock{
- font:700 clamp(68px,21vw,108px)/0.95 inherit;font-variant-numeric:tabular-nums;
+ font:700 clamp(68px,21vw,108px)/0.95 var(--ff);font-variant-numeric:tabular-nums;
  letter-spacing:-0.048em;margin:12px 0 6px;color:#fff;
  text-shadow:0 10px 36px rgba(0,0,0,0.45);
 }
-.tm-phase{font:700 clamp(20px,5.2vw,26px) inherit;letter-spacing:-0.025em;color:#fff}
+.tm-phase{font:700 clamp(20px,5.2vw,26px) var(--ff);letter-spacing:-0.025em;color:#fff}
 .tm-sub{font-size:14px;color:rgba(255,255,255,0.68);margin-top:4px;min-height:1.4em}
 .tm-next{font-size:12.5px;color:var(--mut);margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,0.09)}
 .tm-bar-bg{height:6px;background:rgba(255,255,255,0.11);border-radius:99px;overflow:hidden;margin:14px auto 8px;max-width:420px}
@@ -567,11 +581,11 @@ textarea{min-height:88px;resize:vertical}
 }
 .tm-vol-row label{margin:0;white-space:nowrap;font-size:12.5px;color:rgba(255,255,255,0.76);display:inline-flex;align-items:center;gap:6px}
 .tm-vol-row input[type=range]{padding:0;min-height:28px;height:28px;border:0;background:transparent;accent-color:var(--acc);flex:1;cursor:pointer}
-.tm-vol-row span{font:700 13px inherit;font-variant-numeric:tabular-nums;min-width:38px;text-align:right;color:#fff}
+.tm-vol-row span{font:700 13px var(--ff);font-variant-numeric:tabular-nums;min-width:38px;text-align:right;color:#fff}
 .tog-btn{
  min-height:34px;padding:4px 12px;border-radius:999px;
  background:rgba(255,255,255,0.055);color:rgba(255,255,255,0.78);
- border:1px solid var(--line2);font:600 12.5px inherit;cursor:pointer;
+ border:1px solid var(--line2);font:600 12.5px var(--ff);cursor:pointer;
 }
 .tog-btn:hover{background:rgba(255,255,255,0.12);border-color:rgba(255,255,255,0.30);color:#fff}
 .tog-btn.on,.tog-btn.on:hover{background:rgba(52,211,153,0.22);color:#6ee7b7;border-color:rgba(52,211,153,0.46)}
@@ -594,7 +608,7 @@ textarea{min-height:88px;resize:vertical}
 }
 .mini-tm.show{display:flex}
 .mini-tm-info{cursor:pointer;min-width:0}
-.mini-tm-time{font:750 22px/1 inherit;font-variant-numeric:tabular-nums;letter-spacing:-0.025em;color:#fff}
+.mini-tm-time{font:750 22px/1 var(--ff);font-variant-numeric:tabular-nums;letter-spacing:-0.025em;color:#fff}
 .mini-tm-lbl{font-size:11.5px;color:#93c5fd;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:190px;margin-top:2px}
 .mini-tm button{min-height:34px;padding:5px 11px;font-size:12.5px}
 
@@ -606,19 +620,19 @@ textarea{min-height:88px;resize:vertical}
  user-select:none;-webkit-user-select:none;touch-action:manipulation;
 }
 .oled-lock.show{display:flex}
-.oled-top{font:700 11.5px inherit;letter-spacing:.10em;text-transform:uppercase;color:#4a556b}
+.oled-top{font:700 11.5px var(--ff);letter-spacing:.10em;text-transform:uppercase;color:#4a556b}
 .oled-mid{display:flex;flex-direction:column;align-items:center;gap:6px}
-.oled-clock{font:700 clamp(78px,24vw,126px)/0.95 inherit;font-variant-numeric:tabular-nums;letter-spacing:-0.045em;color:#8397bf;transition:color .2s}
+.oled-clock{font:700 clamp(78px,24vw,126px)/0.95 var(--ff);font-variant-numeric:tabular-nums;letter-spacing:-0.045em;color:#8397bf;transition:color .2s}
 .oled-lock.st-work .oled-clock{color:#6cc485}
 .oled-lock.st-warn .oled-clock{color:#e0b646}
-.oled-phase{font:700 clamp(20px,5.2vw,28px) inherit;color:#687899}
+.oled-phase{font:700 clamp(20px,5.2vw,28px) var(--ff);color:#687899}
 .oled-sub{font-size:14px;color:#475269;max-width:32ch}
 .oled-bot{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%}
 .oled-hint{font-size:12px;color:#434d63}
 .oled-btn{
  min-height:50px;padding:12px 26px;border-radius:999px;
  background:#0f141f;color:#c7d5f0;border:1.5px solid #35476e;
- font:600 14.5px inherit;cursor:pointer;min-width:240px;
+ font:600 14.5px var(--ff);cursor:pointer;min-width:240px;
 }
 .oled-btn.arm{background:#182b52;color:#fff;border-color:var(--acc)}
 
@@ -627,7 +641,7 @@ textarea{min-height:88px;resize:vertical}
 .subtab{
  min-height:36px;padding:6px 14px;border-radius:999px;
  background:rgba(255,255,255,0.05);color:var(--mut);
- border:1px solid var(--line);font:600 13.5px inherit;cursor:pointer;
+ border:1px solid var(--line);font:600 13.5px var(--ff);cursor:pointer;
 }
 .subtab:hover{background:rgba(255,255,255,0.10);border-color:var(--line2);color:#fff}
 .subtab.on,.subtab.on:hover{background:rgba(59,130,246,0.26);color:#dbeafe;border-color:rgba(96,165,250,0.56)}
@@ -721,7 +735,7 @@ th{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:#93c5fd}
  .f3{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,.85fr);gap:8px;align-self:stretch}
  .f3.f2{grid-template-columns:minmax(0,1.25fr) minmax(0,.85fr)}
  .f3.f4{grid-template-columns:repeat(2,minmax(0,1fr))}
- input,select{min-height:44px}
+ input,select,textarea,.custom-in{min-height:44px;font-size:16px} /* <16 px = iPhone przybliża stronę przy wpisywaniu */
  .sess{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px}
  .sess .m1{grid-column:1/-1}
  .step{grid-template-columns:minmax(0,1fr)}
@@ -731,6 +745,7 @@ th{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:#93c5fd}
 </head>
 <body>
 
+<script src="./plan-core.js"></script>
 <header class="topbar">
  <div class="topbar-in">
   <div class="brand">
@@ -800,7 +815,7 @@ th{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:#93c5fd}
     <div class="hero" id="hero-grid">
      <div class="hero-top">
       <div>
-       <div class="hero-kicker" id="hero-kicker">ETAP 1 · BAZA SIŁOWA</div>
+       <div class="hero-kicker" id="hero-kicker">BLOK 1 · BAZA SIŁOWA</div>
        <div class="hero-h">Mapa 8 tygodni</div>
       </div>
       <span class="hero-pill" id="prog-pill">0 / 24 · 0%</span>
@@ -809,8 +824,9 @@ th{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:#93c5fd}
      <div class="grid-wrap"><div class="grid" id="grid" aria-label="Siatka sesji: tygodnie 1–8, 3 wybrane dni tygodnia, układ ABA i BAB"></div></div>
      <div class="key">
       <span><i style="background:rgba(255,255,255,.22)"></i>do zrobienia</span>
-      <span><i style="background:#34d399"></i>L–S 0–3</span>
-      <span><i style="background:#fbbf24"></i>4–5</span>
+      <span><i style="background:transparent;border:1.5px dashed #93c5fd"></i>brak wpisu 24 h</span>
+      <span><i style="background:#34d399"></i>L–S 0–3, bez pogorszenia</span>
+      <span><i style="background:#fbbf24"></i>4–5 lub pogorszenie</span>
       <span><i style="background:#f87171"></i>&gt;5</span>
       <span>kropka = dziś</span>
      </div>
@@ -818,7 +834,7 @@ th{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:#93c5fd}
 
     <div class="side-kpis">
      <div class="skpi"><span>Ostatni ból L–S</span><strong class="num" id="skpi-pain">—</strong></div>
-     <div class="skpi"><span>Aktywny etap</span><strong id="skpi-stage">Etap 1 · T1</strong></div>
+     <div class="skpi"><span>Aktywny blok</span><strong id="skpi-stage">Blok 1 · T1</strong></div>
     </div>
 
     <details class="sched-det" id="sched-det">
@@ -846,6 +862,7 @@ th{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:#93c5fd}
    </aside>
 
    <div class="plan-main">
+    <div class="fu" id="followup" aria-live="polite"></div>
     <div id="det"></div>
    </div>
   </div>
@@ -872,7 +889,7 @@ th{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:#93c5fd}
    <div class="chart-head">
     <div>
      <h3 id="prog-title">Zawias biodrowy — RDL → Martwy ciąg z podłogi</h3>
-     <p id="prog-sub">Wykres łączy oba etapy tego samego wzorca ruchowego. Kolor kropki oznacza ból L–S w tej sesji.</p>
+     <p id="prog-sub">Wykres łączy oba etapy tego samego wzorca ruchowego. Kolor kropki oznacza odpowiedź na sesję (ból L–S, zadanie porównywalne, łydki).</p>
     </div>
     <span class="chip acc" id="prog-badge">Etap 1 → Etap 2</span>
    </div>
@@ -890,9 +907,10 @@ th{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:#93c5fd}
    <div class="chart-leg">
     <div class="chart-leg-l">
      <span><i style="background:#60a5fa"></i><b id="prog-metric" style="font-weight:600;color:#dbeafe">Ciężar (kg)</b></span>
-     <span><i style="background:#34d399"></i>L–S 0–3 (ok)</span>
-     <span><i style="background:#fbbf24"></i>L–S 4–5 (uwaga)</span>
-     <span><i style="background:#f87171"></i>L–S &gt;5 (stop)</span>
+     <span><i style="background:#34d399"></i>0–3, bez pogorszenia</span>
+     <span><i style="background:#fbbf24"></i>4–5 lub pogorszenie (uwaga)</span>
+     <span><i style="background:#f87171"></i>&gt;5 (stop)</span>
+     <span><i style="background:#93c5fd"></i>brak wpisu 24 h</span>
     </div>
     <span class="num" id="prog-last">—</span>
    </div>
@@ -1026,7 +1044,7 @@ th{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:#93c5fd}
    </div>
    <div class="cols">
     <div><h3>Hierarchia celów (te 8 tygodni)</h3><ul class="t"><li><b>Cel główny:</b> siła i tolerancja wzorców bazowych (każda duża grupa 3×/tydz., każde ćwiczenie 6× w 4 tyg.).</li><li><b>Cel towarzyszący:</b> baza tlenowa (Strefa 1, &lt;VT1) 2×/tydz. w obwodzie skakanka + KB (na 1. i 3. sesji tygodnia) + codzienne ~8 tys. kroków jako tło.</li><li><b>Uzupełnienie na świeżo:</b> hamowanie lądowania (Etap 1) i moc biodra (swing KB).</li><li><b>Świadomie odłożone:</b> nauka zarzutu (Hang Power Clean), intensywna plyometria wielokierunkowa, HIIT/EMOM z burpees. Wrócisz do nich osobno, gdy będziesz chciał.</li></ul></div>
-    <div><h3>Progresja i zasada jednej zmiany</h3><ul class="t"><li>Etap 1 (tyg. 1–4) i Etap 2 (tyg. 5–8) to orientacyjna mapa, nie sztywny kalendarz. <b>Każdy wzorzec awansujesz osobno</b>, gdy przez 2 kolejne sesje domkniesz górę zakresu powtórzeń w docelowym RPE, czysto technicznie i bez pogorszenia następnego dnia.</li><li>Nie zmieniaj 6 ćwiczeń w jeden poniedziałek — wtedy przy reakcji L–S nie wiesz, co ją wywołało.</li><li>Do czasu drobnicy (1,25 i 2,5 kg) skok na sztandze oburącz to 10 kg, ale na <b>landmine (squat, press, row) skok to tylko 5 kg</b>, bo zakładasz pojedynczy talerz.</li><li><b>Tydzień lżejszy (ok. T4 i T8):</b> ucinasz objętość (o 1–2 serie), ale <b>zachowujesz ciężar</b> — to podtrzymuje siłę i zdejmuje zmęczenie.</li></ul></div>
+    <div><h3>Progresja i zasada jednej zmiany</h3><ul class="t"><li>Etap 1 (tyg. 1–4) i Etap 2 (tyg. 5–8) to orientacyjna mapa, nie sztywny kalendarz. <b>Każdy wzorzec awansujesz osobno</b> (przełącznikiem przy ćwiczeniu — aplikacja nigdy nie zmienia go sama), gdy przez 2 kolejne sesje domkniesz górę zakresu powtórzeń w docelowym RPE, czysto technicznie i bez pogorszenia następnego dnia.</li><li>Nie zmieniaj 6 ćwiczeń w jeden poniedziałek — wtedy przy reakcji L–S nie wiesz, co ją wywołało.</li><li>Do czasu drobnicy (1,25 i 2,5 kg) skok na sztandze oburącz to 10 kg, ale na <b>landmine (squat, press, row) skok to tylko 5 kg</b>, bo zakładasz pojedynczy talerz.</li><li><b>Tydzień lżejszy (ok. T4 i T8):</b> ucinasz objętość (o 1–2 serie), ale <b>zachowujesz ciężar</b> — to podtrzymuje siłę i zdejmuje zmęczenie.</li></ul></div>
     <div><h3>RPE, przerwy i czas sesji</h3><ul class="t"><li>RPE 6 = 4 powtórzenia w zapasie (RIR 4), RPE 7 = 3, RPE 8 = 2. W tym planie nie schodzisz poniżej RIR 2.</li><li>Piwnica jest w domu, więc <b>nie ścinaj przerw kosztem techniki</b>. Główne ćwiczenie (A1) możesz robić w parze A1↔A2 z przerwą 2 min po parze albo osobno z przerwą 2–3 min. W parze B1↔B2 odpoczywaj 90–120 s.</li><li>Realny czas: <b>50–55 min</b> w środkową sesję tygodnia (bez obwodu) oraz <b>65–75 min</b> w sesje z obwodem i wyciszeniem.</li><li><b>Strona słabsza prowadzi objętość:</b> w ćwiczeniach jednonóż/jednorącz zawsze zaczynaj od słabszej strony i nie rób więcej powtórzeń mocniejszą.</li></ul></div>
     <div><h3>Kondycja (Strefa 1, &lt;VT1) i skakanka</h3><ul class="t"><li><b>Nie steruj zegarkowym „60–70% HRmax”</b> — domyślne progi z opaski często mylą domeny metaboliczne. Podstawą jest <b>test mowy</b> (mówisz pełnymi zdaniami) i <b>RPE 11–12 w skali 6–20</b> (ew. ~40–55% rezerwy tętna Karvonena jako pomoc).</li><li>Skakanka to ekstensywna plyometria — o ryzyku decyduje <b>łączna liczba kontaktów</b>, nie pojedynczy skok. Dlatego wchodzi tylko <b>2×/tydz.</b> (1. i 3. sesja tygodnia, odstęp ≥72 h) i rośnie stopniowo od 20 s w rundzie (~150–200 kontaktów).</li><li>Gdy kolejnego ranka łydki lub Achilles są wyraźnie sztywne — cofnij czas skakanki o 20–30% albo zamień minutę skakanki na ruch bez udaru.</li></ul></div>
     <div><h3>Kulszowo-goleniowe, przywodziciele i DOMS</h3><ul class="t"><li>Pełny zakres (palce–podłoga 0 cm) przy mocnym ciągnięciu oznacza zwykle niską <b>tolerancję rozciągania / siłę w wydłużeniu</b> (albo komponent nerwowy — sprawdź Slump w Tyg. 0).</li><li>Głównym bodźcem jest <b>trening oporowy w pełnym kontrolowanym zakresie</b> (RDL, głęboki przysiad, płytki Cossack). Rozciąganie statyczne <b>nie chroni przed DOMS</b> — po sesji (2 × 30 s, opcjonalnie) służy wyłącznie komfortowi i tolerancji rozciągania.</li><li><b>Ochrona przed DOMS na starcie (efekt powtórzonego bodźca, RBE):</b> na pierwszej sesji A i B wejdź celowo zbyt lekko (RDL pustym gryfem 20–30 kg bez 3-sekundowej ekscentryki; Split squat samą masą ciała). Przy łagodnym DOMS pomagają sen, lekki ruch, ciepło i 1–2 min łagodnego rolowania (omijaj zimne kąpiele i profilaktyczne NLPZ po sile).</li></ul></div>
@@ -1088,8 +1106,8 @@ th{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:#93c5fd}
   </div>
 
   <div class="card">
-   <h3 style="margin-top:0">Auto-sync dziennika (Mac ↔ iPhone)</h3>
-   <p class="hint">Wszystkie wpisy zapisują się natychmiast lokalnie (działa offline w piwnicy). Prywatny <b>GitHub Gist</b> synchronizuje sesje, notatkę Tyg. 0 i harmonogram między urządzeniami bez żadnego serwera.</p>
+   <h3 style="margin-top:0">Auto-sync dziennika (Mac ↔ iPhone ↔ TV)</h3>
+   <p class="hint">Wszystkie wpisy zapisują się natychmiast lokalnie (działa offline w piwnicy). Tajny <b>GitHub Gist</b> (niewidoczny w wyszukiwarce, ale dostępny dla każdego, kto zna jego adres) synchronizuje sesje, notatkę Tyg. 0 i harmonogram. Zmiany z różnych urządzeń są scalane pole po polu.</p>
    <div class="sync-grid">
     <div><label for="gh-token">GitHub Token (scope: gist)</label><input type="password" id="gh-token" autocomplete="off" placeholder="ghp_... lub github_pat_..."></div>
     <div><label for="gh-id">Gist ID (zostaw puste przy 1. urządzeniu)</label><input id="gh-id" autocomplete="off" placeholder="wygeneruje się automatycznie"></div>
@@ -1104,7 +1122,7 @@ th{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:#93c5fd}
 
   <div class="card">
    <h3 style="margin-top:0">Ekran TV (piwnica · pilot Android TV)</h3>
-   <p class="hint">Duży zegar ścienny 16:9 z kolejnością ćwiczeń, ciężarami z ostatniej sesji, klaksonem i głosem David EN — sterowany 5 przyciskami z pilota Xiaomi (<code>← → ↑ ↓ OK</code>). Link z syncem używa hasha <code>#</code> (token nie trafia na serwer).</p>
+   <p class="hint">Duży zegar ścienny 16:9 z kolejnością ćwiczeń, ciężarami z ostatniej sesji, klaksonem i głosem David EN. Serie odhaczone pilotem trafiają do wspólnego dziennika (przy połączonym Gist w ok. 20 s) — sterowany 5 przyciskami z pilota Xiaomi (<code>← → ↑ ↓ OK</code>). Link z syncem używa hasha <code>#</code> (token nie trafia na serwer).</p>
    <div class="row">
     <button type="button" id="btn-tv-open">Otwórz widok TV</button>
     <button type="button" class="btn-sec" id="btn-tv-copy">Kopiuj link TV z syncem</button>
@@ -1166,6 +1184,7 @@ th{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:#93c5fd}
 
 <script>
 {
+const C=window.PlanCore,{IDS,TAGS,abOf,isDone,painOf,statusOf,carrySec}=C;
 const $=s=>document.querySelector(s);
 const $$=s=>[...document.querySelectorAll(s)];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1229,11 +1248,8 @@ function showToast(msg,actBtn){
 }
 
 // --- Konfiguracja i harmonogram ---
-const CFG_K='plan8v2-cfg';
-const DEF_CFG={start:'2026-12-28',days:[0,2,4],time:'18:00',seq:1};
-let cfg={...DEF_CFG};
-const loadCfg=()=>{try{const v=JSON.parse(localStorage.getItem(CFG_K)||'null');if(v&&typeof v.start==='string'&&Array.isArray(v.days)&&v.days.length===3)return{...DEF_CFG,...v,days:[...v.days].sort((a,b)=>a-b)}}catch(e){}return{...DEF_CFG}};
-const saveCfg=()=>{try{localStorage.setItem(CFG_K,JSON.stringify(cfg))}catch(e){}};
+let cfg={...C.DEF_CFG};
+const saveCfg=()=>C.writeJSON(C.KEYS.cfg,cfg);
 
 let schedDates={},dateToId={};
 function buildSchedule(){
@@ -1260,12 +1276,8 @@ function buildSchedule(){
 const sdate=id=>schedDates[id]||parseYMD(cfg.start);
 
 // --- Dane planu + Kontekstowe listy wyboru obciążenia/oporu ---
-const abOf=(w,day)=>{const odd=w%2===1;return day===2?(odd?'B':'A'):(odd?'A':'B')};
 const TN={A:'Trening A',B:'Trening B'};
 const TD={A:'zawias · pchanie poziome · ciągnięcie pionowe · tułów L/P',B:'przysiad · pchanie pionowe · ciągnięcie poziome · jednonóż L/P'};
-const SETS={1:[2,3,3,2],2:[3,3,4,2]};
-const RPE={1:['6','6–7','7','7'],2:['7','7–8','8','7']};
-
 const LOAD_PRESETS={
  none:null,
  bar:{lbl:'Ciężar (sztanga)',opts:['20 kg (gryf)','25 kg','30 kg','35 kg','40 kg','45 kg','50 kg','55 kg','60 kg','65 kg','70 kg','75 kg','80 kg','85 kg','87,5 kg']},
@@ -1448,50 +1460,8 @@ const INFO={
 
 const ATLAS_ORDER=['snap','bj','dsw','sw','rdl','dl','pu','pud','pl','sc','gs','lmsq','lmp1','lmp2','trx','lmrw','ssq','ssq2'];
 
-const POW={
- 1:{
-  A:[{id:'pA',k:'snap',s:3,rest:60,n:'Snap-down (zejście do lądowania)',d:'3 × 5 (15 hamowań) · przerwa 60 s'}],
-  B:[{id:'pB',k:'dsw',s:3,rest:90,n:'Dead-stop swing KB 12 kg',d:'3 × 6 (pojedyncze z resetem) · przerwa 90 s'}]
- },
- 2:{
-  A:[{id:'pA2',k:'bj',s:3,rest:120,n:'Skok w dal obunóż z zatrzymaniem',d:'3 × 3 (9 kontaktów) · przerwa 2 min'}],
-  B:[{id:'pB2',k:'sw',s:4,rest:90,n:'Swing KB oburącz (12 → 16 kg)',d:'4 × 8 · przerwa 90 s'}]
- }
-};
-
-const STR={
- 1:{
-  A:[
-   {id:'sA1',k:'rdl',n:'RDL ze sztangą',r:'6–10'},
-   {id:'sA2',k:'pu',n:'Pompki (pauza 1 s na dole)',r:'6–12'},
-   {id:'sB1',k:'pl',n:'Podciąganie z powerbandem',r:'4–6'},
-   {id:'sB2',k:'sc',a:1,u:1,n:'Suitcase carry KB 16 kg',r:'30–40 s na stronę'}
-  ],
-  B:[
-   {id:'sA1',k:'gs',n:'Goblet squat KB 16 kg',r:'8–12'},
-   {id:'sA2',k:'lmp1',u:1,n:'Landmine press 1R w półklęku',r:'6–10 na stronę'},
-   {id:'sB1',k:'trx',n:'Wiosłowanie na TRX',r:'8–12'},
-   {id:'sB2',k:'ssq',a:1,u:1,n:'Wykrok statyczny (Split squat)',r:'8–10 na nogę'}
-  ]
- },
- 2:{
-  A:[
-   {id:'sA1',k:'dl',n:'Martwy ciąg ze sztangą z podłogi',r:'5–8'},
-   {id:'sA2',k:'pud',n:'Pompki w deficycie (na bumperach)',r:'6–12'},
-   {id:'sB1',k:'pl',n:'Podciąganie (cieńsza guma lub bez)',r:'3–6'},
-   {id:'sB2',k:'sc',a:1,u:1,n:'Suitcase carry KB 16 kg (progresja)',r:'40–50 s na stronę'}
-  ],
-  B:[
-   {id:'sA1',k:'lmsq',n:'Landmine squat',r:'6–10'},
-   {id:'sA2',k:'lmp2',u:1,n:'Landmine press 1R stojąc w wykroku',r:'6–10 na stronę'},
-   {id:'sB1',k:'lmrw',u:1,n:'Wiosłowanie landmine 1R z podparciem',r:'8–12 na stronę'},
-   {id:'sB2',k:'ssq2',a:1,u:1,n:'Landmine split squat (lub wykrok w tył KB 16)',r:'8–10 na nogę'}
-  ]
- }
-};
-
 const COOL='<b>Opcjonalne wyciszenie (2–3 min):</b> leżenie tyłem na macie z ugiętymi kolanami (stopy na macie lub łydki na podwyższeniu) — spokojny wdech nosem (~4 s), luźny wydłużony wydech (~6–8 s). Łagodne zejście z obrotów i komfort L–S, szczególnie przy treningu wieczorem.';
-const COND=(w,day)=>{
+const COND=(w,day,fluentSwing)=>{
  if(day===2)return{
   circ:null,
   n:'Bez obwodu udarowego (regeneracja łydek i Achillesa)',
@@ -1530,23 +1500,19 @@ const COND=(w,day)=>{
    '<b>Zasada:</b> równe tętno w teście mowy (RPE 11–13 w skali 6–20), bez „pompy” i bez psucia techniki swingu. Jeśli łydki są zmęczone — zostaw 30 s skakanki.',
    '<b>Min 1 — Skakanka:</b> 30–40 s skakanki + 20–30 s marszu.',
    '<b>Min 2 — Tlenowy swing KB (12 lub 16 kg):</b> tylko <b>6–8 czystych, dynamicznych powtórzeń (~15 s)</b> + 45 s spokojnego marszu (krótki zryw oszczędza lędźwie i trzyma technikę).',
+   ...(fluentSwing?[]:['<b>Dopóki w Treningu B jesteś na dead-stop swingu:</b> w minucie 2 zamiast płynnego swingu zrób spokojny marsz z KB 12 kg (20 s lewa + 20 s prawa), jak w Tyg. 3–4.']),
    '<b>Min 3 — Ruch bez udaru i chwytu:</b> 45 s szybkiego marszu w miejscu / shadowboxingu / pajacyków krokowych + 15 s luzu.',
    COOL
   ]
  };
 };
 
-const plan=(w,day)=>{
- const b=w<=4?1:2,k=(w-1)%4,ab=abOf(w,day);
- return{b,k,ab,s:SETS[b][k],rpe:RPE[b][k],pow:POW[b][ab],str:STR[b][ab],cond:COND(w,day)};
-};
+// Plan sesji: serie i RPE z kalendarza, a szczebel każdego ćwiczenia z przełącznika „Etap 1 / Etap 2” (plan-core.js)
+const planOf=id=>{const P=C.planFor(logs,id);P.cond=COND(P.w,P.day,swingStage(id)===2);return P};
+const swingStage=id=>{for(let i=IDS.indexOf(id);i>=0;i--){const p=C.parseId(IDS[i]);if(abOf(p.w,p.day)==='B')return C.stageOf(logs,IDS[i],'pow')}return 1};
 
-const IDS=[];for(let w=1;w<=8;w++)for(const d of [1,2,3])IDS.push('w'+w+'-'+d);
-
-let db=null,logs={},cur='w1-1',dirty=false,picked=false,mdtDirty=false,first=true,ghAuthErr=false;
-
-const isDone=L=>!!(L&&!L.deleted);
-const painOf=L=>{if(!isDone(L))return null;const v=[L.bol,L.bolJutro].filter(x=>typeof x==='number');return v.length?Math.max(...v):null};
+let db=null,logs={},cur='w1-1',picked=false,first=true;
+const saveLocal=()=>{logs=C.saveLogs(logs)};
 
 function updateProgressUI(){
  const doneIds=IDS.filter(id=>isDone(logs[id]));
@@ -1556,7 +1522,7 @@ function updateProgressUI(){
  const pb=$('#pbar');if(pb)pb.style.width=pct+'%';
  const [cws,cds]=cur.slice(1).split('-'),curW=Number(cws)||1,curDay=Number(cds)||1,curAb=abOf(curW,curDay);
  const hk=$('#hero-kicker');
- if(hk)hk.textContent=curW<=4?'ETAP 1 · TYG. 1–4':'ETAP 2 · TYG. 5–8';
+ if(hk)hk.textContent=curW<=4?'BLOK 1 · TYG. 1–4':'BLOK 2 · TYG. 5–8';
  // Mobile compact day-bar sync
  const ml=$('#mob-day-lbl');if(ml)ml.textContent='T'+curW+' · '+TN[curAb]+' ('+dm(sdate(cur))+')';
  const idx=IDS.indexOf(cur);
@@ -1564,13 +1530,13 @@ function updateProgressUI(){
  if(mp)mp.disabled=idx<=0;
  if(mn)mn.disabled=idx<0||idx>=IDS.length-1;
  // Desktop sidebar KPIs
- const ss=$('#skpi-stage');if(ss)ss.textContent=(curW<=4?'Etap 1':'Etap 2')+' · T'+curW;
+ const ss=$('#skpi-stage');if(ss)ss.textContent=(curW<=4?'Blok 1':'Blok 2')+' · T'+curW;
  const sp=$('#skpi-pain');
  if(sp){
-  let lastP=null;
-  for(let i=doneIds.length-1;i>=0;i--){const p=painOf(logs[doneIds[i]]);if(p!==null){lastP=p;break}}
+  let lastP=null,lastS='grn';
+  for(let i=doneIds.length-1;i>=0;i--){const L=logs[doneIds[i]],p=painOf(L);if(p!==null){lastP=p;lastS=statusOf(L);break}}
   if(lastP===null){sp.textContent='—';sp.className='num'}
-  else{sp.textContent=lastP+' / 10';sp.className='num '+(lastP<=3?'ok':lastP<=5?'warn':'bad')}
+  else{sp.textContent=lastP+' / 10';sp.className='num '+(lastS==='red'?'bad':lastS==='yel'?'warn':lastS==='grn'?'ok':'')}
  }
 }
 
@@ -1600,7 +1566,7 @@ function findPrevHistory(curId,ex){
  for(let i=idx-1;i>=0;i--){
   const pid=IDS[i],L=logs[pid];
   if(!isDone(L)||!L.ex)continue;
-  const [pws,pds]=pid.slice(1).split('-'),pw=Number(pws),pday=Number(pds),pP=plan(pw,pday);
+  const [pws,pds]=pid.slice(1).split('-'),pw=Number(pws),pday=Number(pds),pP=planOf(pid);
   const all=[...pP.pow,...pP.str];
   const mExact=all.find(pe=>pe.k===ex.k);
   if(mExact&&L.ex[mExact.id]){
@@ -1620,6 +1586,16 @@ function findPrevHistory(curId,ex){
  return exact.length?exact:fallback;
 }
 
+const ST_CLS={grn:'p0',yel:'p1',red:'p2',pend:'pend'};
+const ST_COL={grn:'#34d399',yel:'#fbbf24',red:'#f87171',pend:'#93c5fd'};
+// Krótkie uzasadnienie koloru sesji
+function stWhy(L){
+ const s=statusOf(L),p=painOf(L);
+ if(s==='red')return 'stop: ból > 5';
+ if(s==='yel')return p!==null&&p>=4?'uwaga: ból 4–5':C.taskWorse(L)?'uwaga: gorsze zadanie':'uwaga: sztywne łydki';
+ return s==='pend'?'brak wpisu 24 h':'OK';
+}
+
 // --- Siatka 8 tygodni (pionowe tygodnie T1–T8 × 3 dni, zero poziomego scrolla!) ---
 function drawGrid(){
  updateProgressUI();
@@ -1631,16 +1607,20 @@ function drawGrid(){
   h+='<div class="dh">'+wname+'<small>'+rsub+'</small></div>';
  }
  for(let w=1;w<=8;w++){
-  if(w===1)h+='<div class="bl first">Etap 1 · baza (T1–T4)</div>';
-  if(w===5)h+='<div class="bl">Etap 2 · progresja (T5–T8)</div>';
+  if(w===1)h+='<div class="bl first">Blok 1 · baza (T1–T4)</div>';
+  if(w===5)h+='<div class="bl">Blok 2 · progresja (T5–T8)</div>';
   h+='<div class="wl">T'+w+'<small>'+dm(sdate('w'+w+'-1'))+'</small></div>';
   for(const slot of [1,2,3]){
    const id='w'+w+'-'+slot,ab=abOf(w,slot),L=logs[id],sd=sdate(id),symd=fmtYMD(sd);
    let cls='plate',lab='Tydzień '+w+', '+WD_F[wdPL(sd)]+' '+dmy(sd)+' ('+TN[ab]+'), do zrobienia',num='';
-   if(isDone(L)){const p=painOf(L);cls+=p===null?' done':p<=3?' p0':p<=5?' p1':' p2';lab='Tydzień '+w+', '+WD_F[wdPL(sd)]+' '+dmy(sd)+' ('+TN[ab]+'), zrobione'+(p===null?'':', ból '+p);if(p!==null)num='<span class="pn">'+Number(p)+'</span>'}
+   if(isDone(L)){
+    const p=painOf(L),sv=statusOf(L);cls+=' '+ST_CLS[sv];
+    lab='Tydzień '+w+', '+WD_F[wdPL(sd)]+' '+dmy(sd)+' ('+TN[ab]+'), zrobione'+(p===null?'':', ból '+p)+', '+stWhy(L);
+    if(p!==null)num='<span class="pn">'+Number(p)+'</span>';
+   }
    if(symd===td)cls+=' today';
    if(id===cur)cls+=' sel';
-   h+='<button type="button" class="'+cls+'" data-id="'+id+'" title="'+esc(WD_F[wdPL(sd)]+' '+dmy(sd)+' · '+TN[ab])+'" aria-label="'+esc(lab)+'"'+(id===cur?' aria-current="true"':'')+'><span class="ab">'+ab+'</span>'+num+'</button>';
+   h+='<button type="button" class="'+cls+'" data-id="'+id+'" title="'+esc(WD_F[wdPL(sd)]+' '+dmy(sd)+' · '+TN[ab]+(isDone(L)?' · '+stWhy(L):''))+'" aria-label="'+esc(lab)+'"'+(id===cur?' aria-current="true"':'')+'><span class="ab">'+ab+'</span>'+num+'</button>';
   }
  }
  $('#grid').innerHTML=h;
@@ -1698,7 +1678,6 @@ function getFieldValue(el){
 }
 
 // --- Odchudzone karty robocze ćwiczeń na zakładce Plan ---
-const TAGS=['A1','A2','B1','B2'];
 function exRow(e,dose,setCount,restSec,tag,extraCls){
  const I=INFO[e.k]||{};
  const loadKey=I.load||'bar';
@@ -1720,11 +1699,9 @@ function exRow(e,dose,setCount,restSec,tag,extraCls){
  let setBtns='';
  for(let i=1;i<=setCount;i++)setBtns+='<button type="button" class="set-b" data-set-ex="'+e.id+'" data-set-i="'+(i-1)+'" data-set-tot="'+setCount+'" data-set-rest="'+restSec+'" data-set-k="'+e.k+'" data-set-nm="'+esc(e.n)+'" aria-pressed="false">S'+i+'</button>';
  const restLbl=restSec>=120?(restSec/60)+' min':restSec+' s';
- const curW=Number(cur.slice(1).split('-')[0])||1;
- const isCarry=e.k==='sc';
- const carrySec=curW<=2?30:curW<=4?40:50;
+ const isCarry=e.k==='sc',cSec=carrySec(e.stage,C.parseId(cur).w);
  const actionBtn=isCarry
-  ?'<button type="button" class="rest-b" data-start-auto="'+restSec+'" data-auto-ex="'+e.id+'" data-auto-tot="'+setCount+'" data-auto-lbl="'+esc(e.n)+'">'+IC.play+' Auto ('+setCount+'×'+carrySec+'s L/P)</button>'
+  ?'<button type="button" class="rest-b" data-start-auto="'+restSec+'" data-auto-ex="'+e.id+'" data-auto-tot="'+setCount+'" data-auto-sec="'+cSec+'" data-auto-lbl="'+esc(e.n)+'">'+IC.play+' Auto ('+setCount+'×'+cSec+'s L/P)</button>'
   :'<button type="button" class="rest-b" data-start-rest="'+restSec+'" data-rest-ex="'+e.id+'" data-rest-tot="'+setCount+'" data-rest-lbl="'+esc(e.n)+'">'+IC.clock+' '+restLbl+'</button>';
  const setsBar='<div class="sets-row">'+setBtns+actionBtn+'</div>';
 
@@ -1733,15 +1710,16 @@ function exRow(e,dose,setCount,restSec,tag,extraCls){
  const rpeH=rpeFieldHtml(e.id);
  const ins=e.u
   ?(loadH+txtIn('p','Lewa','np. 10')+txtIn('pP','Prawa','np. 10')+rpeH)
-  :(hasLoad?(loadH+txtIn('p','Powt. / czas','np. 10/10/10')+rpeH):(txtIn('p','Powt. / wynik','np. 3×5 · cicho')+rpeH));
+  :(hasLoad?(loadH+txtIn('p','Powt. / czas','np. 8/8/8')+rpeH):(txtIn('p','Powt. / wynik','np. 3×5 · cicho')+rpeH));
  const gridCls=e.u?'f3 f4':(!hasLoad?'f3 f2':'f3');
  const pillTxt=tag?(tag+' · SIŁA'):'MOC NA ŚWIEŻO';
+ const stgH='<div class="stg" role="group" aria-label="Szczebel ćwiczenia">'+e.names.map((nm,i)=>'<button type="button" class="stg-b'+(e.stage===i+1?' on':'')+'" data-stg-slot="'+e.slot+'" data-stg="'+(i+1)+'" aria-pressed="'+(e.stage===i+1?'true':'false')+'">'+(i+1)+' · '+esc(nm)+'</button>').join('')+'</div>';
 
  return '<div class="ex'+(extraCls?' '+extraCls:'')+'" data-ex-card="'+e.id+'">'+
   '<div>'+
    '<div class="ex-top-row"><span class="tag">'+pillTxt+'</span><span class="ex-done-pill">✓ Ukończono</span></div>'+
    '<div class="nm">'+e.n+'</div>'+
-   '<div class="ds">'+dose+'</div>'+
+   '<div class="ds">'+dose+'</div>'+stgH+
    prevHtml+setsBar+
    (I.ext?'<div class="ext-mini"><b>Wskazówka:</b> '+I.ext+'</div>':'')+
    '<div class="ex-foot"><button type="button" class="atlas-link" data-atlas-key="'+e.k+'">'+IC.book+' Opis, błędy i film →</button></div>'+
@@ -1758,8 +1736,7 @@ function updateExerciseCardState(exId){
  card.classList.toggle('ex-done',tot>0&&done===tot);
  const ab=card.querySelector('[data-start-auto]');
  if(ab){
-  const curW=Number(cur.slice(1).split('-')[0])||1;
-  const cSec=curW<=2?30:curW<=4?40:50;
+  const cSec=Number(ab.dataset.autoSec)||30;
   if(done>=tot)ab.innerHTML=IC.reset+' Auto od nowa';
   else if(done>0)ab.innerHTML=IC.play+' Auto od S'+(done+1)+'/'+tot;
   else ab.innerHTML=IC.play+' Auto ('+tot+'×'+cSec+'s L/P)';
@@ -1777,14 +1754,19 @@ function qchips(targetId,items){
  return '<div class="qchips" data-qfor="'+targetId+'">'+items.map(([v,lbl])=>'<button type="button" class="qchip" data-qval="'+esc(v)+'">'+esc(lbl||v)+'</button>').join('')+'</div>';
 }
 
+// Kto odlicza przerwy: telefon albo TV (wtedy odhaczenie serii na telefonie nie uruchamia drugiego timera)
+const TVC_K='plan8v2-tvclock';
+let tvClock=C.readJSON(TVC_K,false)===true;
+const tvClockLbl=()=>tvClock?'Przerwy: TV':'Przerwy: telefon';
+
 function renderDetail(){
- const [ws,ds]=cur.slice(1).split('-'),w=Number(ws),day=Number(ds),P=plan(w,day),sd=sdate(cur);
+ const [ws,ds]=cur.slice(1).split('-'),w=Number(ws),day=Number(ds),P=planOf(cur),sd=sdate(cur);
  const idx=IDS.indexOf(cur),prevId=idx>0?IDS[idx-1]:null,nextId=idx<IDS.length-1?IDS[idx+1]:null;
  const done=isDone(logs[cur]);
  const notes=[];
  if(w===1)notes.push('Tydzień 1 to dawka próbna i ochrona przed DOMS (efekt RBE): 2 serie @ RPE 6. Na 1. sesji A zrób RDL pustym gryfem 20–30 kg płynnie (6–8 powt., bez 3-sekundowej ekscentryki), a na 1. sesji B Split squat samą masą ciała. Oznacz też taśmą linię stóp do TRX i długość kroku do split squata.');
  if(w===4)notes.push('Tydzień lżejszy (deload objętości): ucinasz 1 serię, ale zachowujesz ciężar z Tygodnia 3 (RPE 7). Jeśli zmęczenie dopadło wcześniej lub wcale go nie czujesz — przesuń ten tydzień wg odpowiedzi, nie kalendarza.');
- if(w===5)notes.push('Etap 2 wchodzi tylko dla tych ćwiczeń, w których spełniłeś kryterium (2 kolejne sesje w górze zakresu przy docelowym RPE). Nie zmieniaj wszystkich wzorców jednego dnia — wprowadzaj po 1–2 zmiany na tydzień.');
+ if(w===5)notes.push('Od tego tygodnia rośnie liczba serii i RPE, ale ćwiczenia zostają takie, jak je ustawiłeś. Na Etap 2 przechodzisz przełącznikiem przy ćwiczeniu, dopiero po spełnieniu kryterium i najwyżej 1–2 zmiany na tydzień.');
  if(w===8)notes.push(P.ab==='A'?'Tydzień kontrolny (A): w głównym zawiasie (Martwy ciąg lub RDL) zrób 1 serię kontrolną 5 powtórzeń na RPE 8 i zapisz ciężar. Pozostałe ćwiczenia: 2 serie, RPE 7.':'Tydzień kontrolny (B): w Landmine squat (lub Goblet) i Landmine press zrób po 1 serii kontrolnej 5–6 powtórzeń na RPE 8 i zapisz ciężar. Reszta: 2 serie, RPE 7.');
 
  let h='<div class="sess-head">'+
@@ -1798,6 +1780,7 @@ function renderDetail(){
    '<span class="chip">'+(day===2?'sama siła · 50–55 min':'z obwodem · 65–75 min')+'</span>'+
    '<span class="chip acc">siła: '+P.s+' serie · RPE '+P.rpe+'</span>'+
    '<button type="button" class="btn-sec btn-sm mob-only" id="btn-up-grid">↑ Siatka</button>'+
+   '<button type="button" class="btn-sec btn-sm mob-only" id="btn-tvclock" aria-pressed="'+(tvClock?'true':'false')+'">'+tvClockLbl()+'</button>'+
    '<button type="button" class="btn-sec btn-sm" id="btn-ics-one">Ta sesja (.ics)</button>'+
   '</div>'+
   '<p class="hint" style="margin:10px 0 0"><b>Wzór sesji:</b> '+TD[P.ab]+'</p>'+
@@ -1851,7 +1834,7 @@ function renderDetail(){
 
  $('#det').innerHTML=h;
  highlightRecommendedCircuit(P.cond.circ);
- dirty=false;fill();
+ fill();
 }
 
 function highlightRecommendedCircuit(circKey){
@@ -1909,17 +1892,21 @@ $('#atlas-filters').addEventListener('click',e=>{
 $('#btn-atlas-back').addEventListener('click',()=>{setTab('plan',true);smoothScroll($('#det'))});
 $('#btn-sync-back').addEventListener('click',()=>setTab('plan'));
 
-// --- Storage i Drafty ---
-const DK=id=>'plan8v2-szkic-'+id;
-const LK='plan8v2-lokalny-log';
-const MDTK='plan8v2-mdt';
-const GHK='plan8v2-gh';
-const loadLocal=()=>{try{const v=localStorage.getItem(LK);return v?JSON.parse(v):{}}catch(e){return {}}};
-const saveLocal=o=>{try{localStorage.setItem(LK,JSON.stringify(o));return true}catch(e){return false}};
-const getDraft=id=>{try{const v=localStorage.getItem(DK(id));return v?JSON.parse(v):null}catch(e){return null}};
-const dropDraft=id=>{try{localStorage.removeItem(DK(id))}catch(e){}};
-const loadGh=()=>{try{return JSON.parse(localStorage.getItem(GHK)||'null')||{token:'',id:''}}catch(e){return{token:'',id:''}}};
-const saveGh=g=>{try{localStorage.setItem(GHK,JSON.stringify(g))}catch(e){}};
+// --- Dziennik: każda zmiana zapisuje się od razu; „Zapisz sesję” oznacza ją jako odbytą ---
+const loadGh=()=>C.readJSON(C.KEYS.gh,null)||{token:'',id:''};
+const saveGh=g=>C.writeJSON(C.KEYS.gh,g);
+// Szkice sprzed wersji 25 (osobny klucz na sesję) przenosimy raz do wspólnego dziennika
+function migrateDrafts(){
+ let n=0;
+ for(const id of IDS){
+  const k='plan8v2-szkic-'+id,D=C.readJSON(k,null);if(!D)continue;
+  const have=C.flatten(logs[id]),ch={};
+  for(const [p,v] of Object.entries(C.flatten(D)))if(!C.blank(p,v)&&have[p]!==v&&!(p==='data'&&v===fmtYMD(sdate(id))))ch[p]=v;
+  if(Object.keys(ch).length){C.touch(logs,id,ch);n++}
+  try{localStorage.removeItem(k)}catch(e){}
+ }
+ if(n)saveLocal();
+}
 
 function syncQChips(){
  for(const grp of $$('#det .qchips')){
@@ -1936,17 +1923,19 @@ function updatePrepBadge(){
  if(badge){badge.textContent=(dn===tot&&tot>0)?(dn+' / '+tot+' ✓'):(dn+' / '+tot+' ▾');badge.classList.toggle('all',tot>0&&dn===tot)}
 }
 
-function fill(){
- const D=getDraft(cur),S=isDone(logs[cur])?logs[cur]:null,L=D||S||{},ex=L.ex||{},sets=L.sets||{},prep=L.prep||[];
- for(const el of $$('#det [data-ex]')){
-  const o=ex[el.dataset.ex]||{};
-  const val=o[el.dataset.k]??'';
-  if(el.tagName==='SELECT')setSelectOrCustom(el,val);
-  else el.value=String(val);
- }
+let snap={};
+// onlyChanged: po synchronizacji zmieniamy tylko pola, które faktycznie się różnią, i nigdy to, w którym właśnie piszesz
+function fill(onlyChanged){
+ const L=logs[cur]||{},ex=L.ex||{},sets=L.sets||{},prep=L.prep||[];
+ const busy=document.activeElement;
+ const put=(el,val,setter)=>{
+  if(!el)return;
+  if(onlyChanged&&(el===busy||(busy&&busy.dataset&&busy.dataset.customFor===el.id)||getFieldValue(el)===String(val??'').trim()))return;
+  setter?setter(el,val):el.value=val==null?'':String(val);
+ };
+ for(const el of $$('#det [data-ex]'))put(el,(ex[el.dataset.ex]||{})[el.dataset.k]??'',el.tagName==='SELECT'?setSelectOrCustom:null);
  for(const b of $$('#det .set-b')){
-  const arr=sets[b.dataset.setEx]||[];
-  const on=!!arr[Number(b.dataset.setI)];
+  const on=!!(sets[b.dataset.setEx]||[])[Number(b.dataset.setI)];
   b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false');
  }
  for(const c of $$('#det [data-ex-card]'))updateExerciseCardState(c.dataset.exCard);
@@ -1956,12 +1945,18 @@ function fill(){
   p.querySelector('.prep-chk').textContent=on?'✓':'';
  }
  updatePrepBadge();
- const set=(s,v)=>{const el=$(s);if(el)el.value=v==null?'':String(v)};
- set('#f-data',L.data||fmtYMD(sdate(cur)));set('#f-bol',L.bol);set('#f-jutro',L.bolJutro);set('#f-zad',L.zad);set('#f-lyd',L.lyd);set('#f-khr',L.khr);set('#f-uw',L.uwagi);
+ put($('#f-data'),L.data||fmtYMD(sdate(cur)));put($('#f-bol'),L.bol);put($('#f-jutro'),L.bolJutro);put($('#f-zad'),L.zad);put($('#f-lyd'),L.lyd);put($('#f-khr'),L.khr);put($('#f-uw'),L.uwagi);
  syncQChips();
- const st=$('#st');
- if(D){dirty=true;if(st)st.textContent='Niezapisany szkic z tego urządzenia. Kliknij „Zapisz sesję”.'}
- else if(st)st.textContent=S&&S.zapisano?'Zapisano: '+S.zapisano:'';
+ const sc=$('#saved-chip');if(sc)sc.style.display=isDone(logs[cur])?'':'none';
+ showSaveState();
+ snap=C.flatten(collect());
+}
+function showSaveState(msg){
+ const st=$('#st');if(!st)return;
+ if(msg){st.textContent=msg;return}
+ const L=logs[cur];
+ if(isDone(L))st.textContent=(L.zapisano?'Zapisano: '+L.zapisano+'. ':'')+'Późniejsze zmiany zapisują się same.';
+ else st.textContent=L&&Object.keys(L.ft||{}).length?'Trening w toku — wpisy są bezpieczne. „Zapisz sesję” oznaczy go jako odbyty.':'';
 }
 
 const numN=(s,max)=>{const el=$(s),v=el?el.value.trim():'';if(v==='')return null;const n=Math.round(Number(v));return Number.isFinite(n)?Math.min(max,Math.max(0,n)):null};
@@ -1971,9 +1966,21 @@ function collect(){
  for(const el of $$('#det [data-ex]')){(ex[el.dataset.ex]??={})[el.dataset.k]=getFieldValue(el)}
  for(const b of $$('#det .set-b')){const k=b.dataset.setEx,i=Number(b.dataset.setI);(sets[k]??=[])[i]=b.classList.contains('on')?1:0}
  for(const p of $$('#det .prep-item'))prep[Number(p.dataset.prepI)]=p.classList.contains('done')?1:0;
+ for(const a of Object.values(sets))for(let i=0;i<a.length;i++)a[i]=a[i]?1:0;
  return{data:$('#f-data').value,bol:num('#f-bol'),bolJutro:num('#f-jutro'),zad:$('#f-zad').value.trim(),lyd:$('#f-lyd').value.trim(),khr:$('#f-khr').value.trim(),uwagi:$('#f-uw').value,ex,sets,prep};
 }
-const putDraft=()=>{try{localStorage.setItem(DK(cur),JSON.stringify(collect()))}catch(e){}};
+// Zapisuje tylko pola, które zmieniłeś na tym urządzeniu od ostatniego odczytu formularza
+function putDraft(){
+ const now=C.flatten(collect()),ch={};
+ for(const p in now)if(now[p]!==snap[p])ch[p]=now[p];
+ snap=now;
+ if(!Object.keys(ch).length)return;
+ C.touch(logs,cur,ch);saveLocal();
+ if(isDone(logs[cur])){drawGrid();renderFollowup();if(db)dbSave(cur)}
+ showSaveState();
+ sync.queue();
+}
+const dbSave=id=>db.doc('sesje/'+id).set(logs[id]).catch(()=>{});
 const stamp=()=>{const d=new Date();return dm(d)+'.'+d.getFullYear()+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
 
 // --- Kalendarz Apple (.ics, RFC 5545) ---
@@ -1986,7 +1993,7 @@ function buildICS(ids){
  const dtstamp=''+now.getUTCFullYear()+p(now.getUTCMonth()+1)+p(now.getUTCDate())+'T'+p(now.getUTCHours())+p(now.getUTCMinutes())+p(now.getUTCSeconds())+'Z';
  const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Plan Mateusz 8 tygodni//PL','CALSCALE:GREGORIAN','X-WR-CALNAME:Siłownia — Plan 8 tygodni'];
  for(const id of ids){
-  const [ws,ds]=id.slice(1).split('-'),w=Number(ws),day=Number(ds),P=plan(w,day),sd=sdate(id);
+  const [ws,ds]=id.slice(1).split('-'),w=Number(ws),day=Number(ds),P=planOf(id),sd=sdate(id);
   const dur=day===2?55:70;
   const sum='Siłownia · T'+w+' '+TN[P.ab]+(day===2?' (siła)':' (+ obwód)');
   const desc=[
@@ -2017,122 +2024,128 @@ function downloadText(name,txt,mime){
  a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000);
 }
 
-// --- Synchronizacja GitHub Gist + JSON Backup ---
-const GIST_FILE='plan-mateusz-8tyg-sync.json';
+// --- Synchronizacja GitHub Gist + JSON Backup (scalanie: plan-core.js) ---
 let mdtUpdatedAt=0;
-const packAll=()=>({v:2,updatedAt:Date.now(),cfg,mdt:{txt:$('#mdt').value,updatedAt:mdtUpdatedAt},logs});
-function mergeRemote(R){
- if(!R||typeof R!=='object')return;
- if(R.cfg&&typeof R.cfg.start==='string'&&Array.isArray(R.cfg.days)&&R.cfg.days.length===3){
-  if((R.cfg.updatedAt||0)>(cfg.updatedAt||0)){cfg={...DEF_CFG,...R.cfg};saveCfg()}
- }
- if(R.mdt&&typeof R.mdt.txt==='string'&&(R.mdt.updatedAt||0)>mdtUpdatedAt){
-  mdtUpdatedAt=R.mdt.updatedAt||Date.now();
-  $('#mdt').value=R.mdt.txt;
-  try{localStorage.setItem(MDTK,R.mdt.txt)}catch(e){}
- }
- if(R.logs&&typeof R.logs==='object'){
-  for(const [k,v] of Object.entries(R.logs)){
-   const curL=logs[k];
-   if(!curL||(v.updatedAt||0)>=(curL.updatedAt||0))logs[k]=v;
-  }
-  saveLocal(logs);
- }
+const mdtState=()=>({txt:$('#mdt').value,updatedAt:mdtUpdatedAt});
+const appState=()=>({cfg,mdt:mdtState(),logs});
+function storeMdt(txt,ts){
+ mdtUpdatedAt=ts;
+ try{localStorage.setItem(C.KEYS.mdt,txt);localStorage.setItem(C.KEYS.mdtTs,String(ts))}catch(e){}
 }
-async function ghPush(silent){
- const g=loadGh();if(!g.token||!g.id)return false;
- const st=$('#gh-st');if(!silent&&st)st.textContent='Wysyłam do Gista…';
- try{
-  const res=await fetch('https://api.github.com/gists/'+encodeURIComponent(g.id),{
-   method:'PATCH',
-   headers:{Authorization:'Bearer '+g.token,'Content-Type':'application/json',Accept:'application/vnd.github+json'},
-   body:JSON.stringify({files:{[GIST_FILE]:{content:JSON.stringify(packAll(),null,2)}}})
-  });
-  if(res.status===401){
-   ghAuthErr=true;setSyncVisual('err','Token 401');
-   if(st)st.textContent='Token GitHub wygasł (HTTP 401) — wklej nowy token (scope: gist). Dane lokalne są bezpieczne.';
-   return false;
-  }
-  if(!res.ok)throw new Error('HTTP '+res.status);
-  ghAuthErr=false;
-  const s=stamp();
-  if(st)st.textContent='Zsynchronizowano (Gist): '+s;
-  setSyncVisual('ok','Sync OK');
-  return true;
- }catch(e){
-  setSyncVisual('off','Offline');
-  if(st)st.textContent='Offline lub błąd syncu ('+e.message+') — dane bezpieczne lokalnie.';
-  return false;
- }
+function loadMdt(){
+ let txt='',ts=0;
+ try{txt=localStorage.getItem(C.KEYS.mdt)||'';ts=Number(localStorage.getItem(C.KEYS.mdtTs))||0}catch(e){}
+ // Notatka sprzed wersji 25 nie miała zapisanej daty: traktuj ją jako świeżą, żeby starsza kopia z Gista jej nie skasowała
+ if(txt&&!ts){ts=Date.now();storeMdt(txt,ts)}
+ $('#mdt').value=txt;mdtUpdatedAt=ts;
 }
-async function ghPull(silent){
- const g=loadGh();if(!g.token||!g.id)return false;
- const st=$('#gh-st');if(!silent&&st)st.textContent='Pobieram z Gista…';
- try{
-  const res=await fetch('https://api.github.com/gists/'+encodeURIComponent(g.id),{
-   headers:{Authorization:'Bearer '+g.token,Accept:'application/vnd.github+json'}
-  });
-  if(res.status===401){
-   ghAuthErr=true;setSyncVisual('err','Token 401');
-   if(st)st.textContent='Token GitHub wygasł (HTTP 401) — wygeneruj nowy token w GitHubie i wklej poniżej.';
-   return false;
-  }
-  if(!res.ok)throw new Error('HTTP '+res.status);
-  ghAuthErr=false;
-  const data=await res.json();
-  const f=data.files&&(data.files[GIST_FILE]||Object.values(data.files)[0]);
-  if(f&&f.content){mergeRemote(JSON.parse(f.content));renderSchedUI();buildSchedule();drawGrid();if(!dirty)renderDetail();if(activeTab==='postep')renderProgress()}
-  const s=stamp();
-  if(st)st.textContent='Pobrano i scalono: '+s;
-  setSyncVisual('ok','Sync OK');
-  return true;
- }catch(e){
-  setSyncVisual('off','Offline');
-  if(st)st.textContent='Nie udało się pobrać z Gista ('+e.message+').';
-  return false;
- }
+// Przyjmij scalony stan (z Gista, kopii JSON albo innej karty) i odśwież tylko to, co się zmieniło
+function applyState(S){
+ const stBefore=C.SLOTS.map(x=>C.stageOf(logs,cur,x)).join('');
+ const cfgCh=S.cfg&&C.stable(S.cfg)!==C.stable(cfg);
+ if(cfgCh){cfg={...C.DEF_CFG,...S.cfg};saveCfg();renderSchedUI();buildSchedule()}
+ if(S.mdt&&S.mdt.updatedAt>mdtUpdatedAt){if($('#mdt').value!==S.mdt.txt)$('#mdt').value=S.mdt.txt;storeMdt(S.mdt.txt,S.mdt.updatedAt)}
+ logs=C.mergeLogs(logs,S.logs);saveLocal();
+ drawGrid();renderFollowup();
+ if(cfgCh||stBefore!==C.SLOTS.map(x=>C.stageOf(logs,cur,x)).join(''))renderDetail();else fill(true);
+ if(activeTab==='postep')renderProgress();
 }
+const SYNC_TXT={auth:'Token GitHub wygasł (HTTP 401) — wklej nowy token (scope: gist). Dane lokalne są bezpieczne.'};
+const sync=C.createSync({
+ getState:appState,
+ apply:applyState,
+ status:r=>{
+  const st=$('#gh-st');
+  if(r.code==='none'){setSyncVisual('','Sync');return}
+  if(r.ok){setSyncVisual('ok','Sync OK');if(st)st.textContent='Zsynchronizowano: '+stamp()}
+  else if(r.code==='auth'){setSyncVisual('err','Token 401');if(st)st.textContent=SYNC_TXT.auth}
+  else{setSyncVisual('off','Offline');if(st)st.textContent='Brak synchronizacji ('+r.msg+') — dane są bezpieczne na tym urządzeniu i wyślą się później.'}
+ }
+});
+const syncResult=(r,okTxt,localTxt)=>r.ok?okTxt:r.code==='auth'?localTxt+' Token Gist wygasł — kliknij Sync u góry.':r.code==='off'?localTxt+' Wyśle się po powrocie internetu.':localTxt;
 
 async function save(){
- const id=cur,[ws,ds]=id.slice(1).split('-'),w=Number(ws),day=Number(ds),F=collect();
- const doc={w,day,ab:abOf(w,day),...F,data:F.data||fmtYMD(sdate(id)),zapisano:stamp(),updatedAt:Date.now()};
- const b=$('#save'),st=$('#st');if(b)b.disabled=true;if(st)st.textContent='Zapisuję…';
- logs[id]=doc;saveLocal(logs);dropDraft(id);dirty=false;
- const fd=$('#f-data');if(fd)fd.value=doc.data;
- const sc=$('#saved-chip');if(sc)sc.style.display='';
- drawGrid();if(activeTab==='postep')renderProgress();
- if(db){
-  try{await db.doc('sesje/'+id).set(doc);if(st)st.textContent='Zapisano (chmura): '+doc.zapisano;if(b)b.disabled=false;return true}
-  catch(e){if(st)st.textContent='Zapisano lokalnie (błąd chmury).';if(b)b.disabled=false;return true}
- }
- const g=loadGh();
- if(g.token&&g.id){
-  const ok=await ghPush(true);
-  if(st)st.textContent=ok?'Zapisano i zsynchronizowano: '+doc.zapisano:(ghAuthErr?'Zapisano lokalnie (token Gist wygasł — kliknij Sync u góry).':'Zapisano lokalnie (offline): '+doc.zapisano);
- }else{
-  if(st)st.textContent='Zapisano lokalnie: '+doc.zapisano;
- }
- if(b)b.disabled=false;return true;
+ const id=cur,b=$('#save');if(b)b.disabled=true;
+ putDraft();
+ // Zapamiętaj szczeble z tej sesji, żeby późniejsze przełączenia nie zmieniły jej historii
+ const ch={},P=planOf(id),have=logs[id]||{};
+ for(const e of [...P.pow,...P.str])if(!(have.st&&have.st[e.slot]))ch['st.'+e.slot]=e.stage;
+ if(!have.data)ch.data=$('#f-data').value||fmtYMD(sdate(id));
+ const when=stamp();
+ C.touch(logs,id,ch,{save:when});saveLocal();
+ fill(true);drawGrid();renderFollowup();if(activeTab==='postep')renderProgress();
+ showSaveState('Zapisuję…');
+ if(db)await dbSave(id);
+ const r=await sync.run();
+ if(cur===id)showSaveState(syncResult(r,'Zapisano i zsynchronizowano: '+when+'.','Zapisano na tym urządzeniu: '+when+'.'));
+ const b2=$('#save');if(b2)b2.disabled=false;
+ return true;
 }
 
 async function clearSession(){
  const id=cur;
- if(!confirm('Wyczyścić wszystkie zapisane dane dla tej sesji ('+id.toUpperCase()+')?'))return;
- logs[id]={deleted:true,updatedAt:Date.now()};
- saveLocal(logs);dropDraft(id);dirty=false;drawGrid();renderDetail();if(activeTab==='postep')renderProgress();
- const st=$('#st');
+ if(!confirm('Wyczyścić wszystkie zapisane dane dla tej sesji ('+id.toUpperCase()+')? Znikną też z pozostałych urządzeń.'))return;
+ C.clearDoc(logs,id);saveLocal();drawGrid();renderFollowup();renderDetail();if(activeTab==='postep')renderProgress();
  if(db){try{await db.doc('sesje/'+id).delete()}catch(e){}}
- const g=loadGh();
- if(g.token&&g.id){
-  const ok=await ghPush(true);
-  if(st)st.textContent=ok?'Wyczyszczono i zsynchronizowano.':'Wyczyszczono lokalnie (offline).';
- }else if(st){st.textContent='Wyczyszczono lokalnie.'}
+ const r=await sync.run();
+ if(cur===id)showSaveState(syncResult(r,'Wyczyszczono i zsynchronizowano.','Wyczyszczono na tym urządzeniu.'));
 }
+
+// --- Zmiana szczebla (Etap 1 ↔ Etap 2) pojedynczego ćwiczenia ---
+function switchStage(slot,stage){
+ const P=planOf(cur),e=[...P.pow,...P.str].find(x=>x.slot===slot);
+ if(!e||e.stage===stage)return;
+ const nx=C.LADDER[P.ab][slot][stage-1],L=logs[cur]||{},o=(L.ex||{})[e.id]||{};
+ const hasData=!!(o.kg||o.p||o.pP||o.rpe||((L.sets||{})[e.id]||[]).some(Boolean));
+ const cr=String((INFO[e.k]||{}).cr||'');
+ const q=(stage===2?'Przejść na: '+nx.n+'?\n\nKryterium — '+cr+'\n\nZmiana działa od tej sesji we wszystkich kolejnych treningach '+P.ab+'.':'Wrócić do: '+nx.n+'? Zmiana działa od tej sesji w kolejnych treningach '+P.ab+'.')+(hasData?'\n\nWyniki wpisane dziś przy tym ćwiczeniu zostaną wyczyszczone.':'');
+ if(!confirm(q))return;
+ const ch={['st.'+slot]:stage};
+ if(hasData){
+  for(const f of ['kg','p','pP','rpe'])if(o[f])ch['ex.'+e.id+'.'+f]='';
+  ((L.sets||{})[e.id]||[]).forEach((v,i)=>{if(v)ch['sets.'+e.id+'.'+i]=0});
+ }
+ if(TM.ctxExId===e.id)stopTimer(false);
+ C.touch(logs,cur,ch);saveLocal();
+ const y=window.scrollY;renderDetail();window.scrollTo(0,y);
+ if(activeTab==='postep')renderProgress();
+ if(db&&isDone(logs[cur]))dbSave(cur);
+ sync.queue();
+ showToast('Od tej sesji: '+nx.n);
+}
+
+// --- Wpis po 24 h: karta na górze Planu, dopóki czegoś brakuje (do 4 dni po sesji) ---
+const FU_K='plan8v2-fu-skip';
+function renderFollowup(){
+ const box=$('#followup');if(!box)return;
+ const td=parseYMD(todayYMD()),skip=C.readJSON(FU_K,[]);
+ const hit=IDS.filter(id=>isDone(logs[id])&&!skip.includes(id)).map(id=>({id,days:Math.round((td-parseYMD(logs[id].data||fmtYMD(sdate(id))))/864e5)}))
+  .filter(x=>x.days>=1&&x.days<=4&&C.missing24(logs[x.id],C.parseId(x.id).day).length).sort((a,b)=>a.days-b.days)[0];
+ if(!hit){if(box.innerHTML)box.innerHTML='';return}
+ const id=hit.id,L=logs[id],{w,day}=C.parseId(id);
+ const row=(f,lbl,items)=>'<div class="fu-row"><span>'+lbl+'</span><div class="qchips">'+items.map(v=>'<button type="button" class="qchip'+(String(L[f]??'')===v?' on':'')+'" data-fu-f="'+f+'" data-fu-v="'+esc(v)+'">'+esc(v)+'</button>').join('')+'</div></div>';
+ box.innerHTML='<div class="fu-h"><strong>Jak po treningu T'+w+' · '+TN[abOf(w,day)]+' ('+dm(parseYMD(L.data||fmtYMD(sdate(id))))+')?</strong><button type="button" class="btn-sec btn-sm" data-fu-skip="'+id+'">Pomiń</button></div>'+
+  row('bolJutro','Ból L–S następnego dnia (0–10)',['0','1','2','3','4','5','6','7','8','9','10'])+
+  row('zad','Zadanie porównywalne (siedzenie / stanie)',['Lepiej','Bez zmian','Gorzej (siedzenie)','Gorzej (stanie)'])+
+  (day!==2?row('lyd','Łydki / Achilles po 24 h',['OK','Lekka sztywność','Wyraźna sztywność']):'');
+ box.dataset.id=id;
+}
+$('#followup').addEventListener('click',e=>{
+ const sk=e.target.closest('[data-fu-skip]');
+ if(sk){C.writeJSON(FU_K,[...C.readJSON(FU_K,[]),sk.dataset.fuSkip]);renderFollowup();return}
+ const b=e.target.closest('[data-fu-f]');if(!b)return;
+ const id=$('#followup').dataset.id,f=b.dataset.fuF,v=b.dataset.fuV;
+ C.touch(logs,id,{[f]:f==='bolJutro'?Number(v):v});saveLocal();
+ drawGrid();renderFollowup();if(id===cur)fill(true);if(activeTab==='postep')renderProgress();
+ if(db)dbSave(id);
+ sync.queue();
+ if(!C.missing24(logs[id],C.parseId(id).day).length)showToast('Odpowiedź po 24 h zapisana: '+stWhy(logs[id])+'.');
+});
 
 async function goToSession(id,scrollToDet){
  if(!IDS.includes(id))return;
  picked=true;
- if(id!==cur&&dirty){putDraft();dirty=false}
+ if(id!==cur)putDraft();
  cur=id;
  history.replaceState(null,'','#'+id.toLowerCase());
  if(activeTab!=='plan')setTab('plan',true);
@@ -2176,7 +2189,7 @@ function applyScheduleChange(){
  cfg.seq=(cfg.seq||1)+1;cfg.updatedAt=Date.now();saveCfg();
  buildSchedule();drawGrid();renderDetail();
  if($('#cfg-pick').value)showDayStatus($('#cfg-pick').value);
- ghPush(true);
+ renderFollowup();sync.queue();
 }
 
 // --- SILNIK AUDIO: KLAKSON / ZEGAR SIŁOWNIANY + GŁOS DAVID (ELEVENLABS, WEBAUDIO) ---
@@ -2382,9 +2395,8 @@ function relWakeLock(){
 }
 
 // Pełny bezdotykowy automat dla Suitcase carry (L → 15s Switch → P → Break → ...)
-function buildCarryAutoPhases(exId,exName,totalSets,restSec,startIdx,startWithBreak,curW){
- const shortNm=exName.split(' (')[0];
- const cSec=curW<=2?30:curW<=4?40:50;
+function buildCarryAutoPhases(exId,exName,totalSets,restSec,startIdx,startWithBreak,cSec){
+ const shortNm=exName.split(' (')[0],sid=cur;
  const ph=[];
  if(startWithBreak&&startIdx>0&&startIdx<totalSets){
   const nextNum=startIdx+1;
@@ -2397,7 +2409,7 @@ function buildCarryAutoPhases(exId,exName,totalSets,restSec,startIdx,startWithBr
   const setCue=isFinal?'final_set':('set_'+Math.min(3,setNum));
   ph.push({name:(isFinal?'Ostatnia seria':'Seria '+setNum)+' · Strona 1',sub:shortNm+' · słabsza strona ('+cSec+' s)',sec:cSec,kind:'work',voice:[setCue,'side_1'],r:setNum,tr:totalSets});
   ph.push({name:'Zmiana ręki',sub:'Odłóż zawiasem i przełóż KB',sec:15,kind:'rest',voice:['switch'],r:setNum,tr:totalSets});
-  ph.push({name:(isFinal?'Ostatnia seria':'Seria '+setNum)+' · Strona 2',sub:shortNm+' · druga strona ('+cSec+' s)',sec:cSec,kind:'work',voice:['side_2'],onFinishSet:{exId,setIdx:s},r:setNum,tr:totalSets});
+  ph.push({name:(isFinal?'Ostatnia seria':'Seria '+setNum)+' · Strona 2',sub:shortNm+' · druga strona ('+cSec+' s)',sec:cSec,kind:'work',voice:['side_2'],onFinishSet:{exId,setIdx:s,sid},r:setNum,tr:totalSets});
   if(!isFinal){
    const nx=setNum+1;
    ph.push({name:'Break · Po serii '+setNum+'/'+totalSets,sub:shortNm+' · kolejna: '+(nx===totalSets?'Ostatnia seria':'Seria '+nx),sec:restSec,kind:'rest',voice:['break'],r:setNum,tr:totalSets});
@@ -2501,8 +2513,8 @@ function startExerciseRest(exId,exName,sec,doneSets,totalSets){
  loadRest(sec,lbl,sub,true,{exId,meta,mini,endCues});
 }
 function startCarryAuto(exId,exName,totalSets,restSec,startIdx,startWithBreak){
- const curW=Number(cur.slice(1).split('-')[0])||1;
- const cfgA=buildCarryAutoPhases(exId,exName,totalSets,restSec,startIdx,startWithBreak,curW);
+ const cSec=carrySec(C.stageOf(logs,cur,'sB2'),C.parseId(cur).w);
+ const cfgA=buildCarryAutoPhases(exId,exName,totalSets,restSec,startIdx,startWithBreak,cSec);
  stopTimer(true);
  TM.mode=cfgA.mode;TM.title=cfgA.title;TM.ctxExId=cfgA.exId;
  TM.metaOverride=null;TM.miniOverride=null;TM.endCues=['done'];
@@ -2518,12 +2530,15 @@ function loadCircuit(key,autoStart){
  renderTimer();
  if(autoStart)startTimer();
 }
-function markSetDone(exId,setIdx){
+function markSetDone(exId,setIdx,sid){
+ if(sid&&sid!==cur){ // w trakcie automatu otwarto inną sesję — serię dopisz tam, gdzie się zaczęła
+  C.touch(logs,sid,{['sets.'+exId+'.'+setIdx]:1});saveLocal();sync.queue();return;
+ }
  const b=document.querySelector('.set-b[data-set-ex="'+exId+'"][data-set-i="'+setIdx+'"]');
  if(!b||b.classList.contains('on'))return;
  b.classList.add('on');b.setAttribute('aria-pressed','true');
  updateExerciseCardState(exId);
- dirty=true;putDraft();
+ putDraft();
 }
 function announcePhase(ph){
  if(TM.mode==='breath'){
@@ -2579,7 +2594,7 @@ function stopTimer(silent){
 }
 function nextPhase(manual){
  const finished=TM.phases[TM.idx];
- if(finished&&finished.onFinishSet)markSetDone(finished.onFinishSet.exId,finished.onFinishSet.setIdx);
+ if(finished&&finished.onFinishSet)markSetDone(finished.onFinishSet.exId,finished.onFinishSet.setIdx,finished.onFinishSet.sid);
  if(TM.idx+1<TM.phases.length){
   TM.idx++;
   TM.remainMs=TM.phases[TM.idx].sec*1000;
@@ -2754,35 +2769,37 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&oledOn)closeOled()}
 
 // --- TAB POSTĘP: Wykresy SVG Progresji i Bólu L–S (100% offline) ---
 const PROG_PATTERNS={
- hinge:{title:'Zawias biodrowy — RDL → Martwy ciąg z podłogi',sub:'Ciężar roboczy (kg) · łączy Etap 1 (RDL) i Etap 2 (MC) na jednej linii czasu',badge:'Etap 1 → Etap 2',keys:['rdl','dl'],mode:'kg',unit:' kg',lmBase:0},
- squat:{title:'Przysiad — Goblet KB → Landmine squat',sub:'Ciężar roboczy (kg) · pusty gryf landmine liczony jako 20 kg (+ dokładane talerze)',badge:'Skoki co 5 kg',keys:['gs','lmsq'],mode:'kg',unit:' kg',lmBase:20},
- press:{title:'Landmine press 1R (od słabszej strony)',sub:'Dokładany talerz na tulei (kg) · pusty gryf = 0 kg (lub powtórzenia, gdy bez dokładania)',badge:'Jednostronny L/P',keys:['lmp1','lmp2'],mode:'kg',unit:' kg',lmBase:0},
- pull:{title:'Podciąganie na drążku (powtórzenia + guma)',sub:'Liczba powtórzeń w serii roboczej wraz z oporem gumy 4FIZJO',badge:'Drążek ścienny',keys:['pl'],mode:'reps',unit:' powt.'},
- row:{title:'Wiosłowanie — TRX → Landmine row 1R',sub:'Progresja powtórzeń (TRX) lub dokładanego ciężaru na landmine (kg)',badge:'Etap 1 → Etap 2',keys:['trx','lmrw'],mode:'auto',unit:''},
- push:{title:'Pompki → Pompki w deficycie',sub:'Powtórzenia w serii roboczej (z etykietą wariantu)',badge:'Pchanie poziome',keys:['pu','pud'],mode:'reps',unit:' powt.'},
- split:{title:'Wykrok statyczny → Landmine split squat',sub:'Obciążenie robocze (kg; masa ciała = 0 kg) lub powtórzenia',badge:'Jednonóż L/P',keys:['ssq','ssq2'],mode:'kg',unit:' kg',lmBase:0},
- carry:{title:'Suitcase carry KB (czas na stronę)',sub:'Czas marszu na stronę (s) przy zachowaniu pionowego tułowia',badge:'Antyzgięcie L/P',keys:['sc'],mode:'sec',unit:' s'}
+ hinge:{title:'Zawias biodrowy — RDL → Martwy ciąg z podłogi',sub:'Ciężar roboczy (kg) · łączy Etap 1 (RDL) i Etap 2 (MC) na jednej linii czasu',badge:'Etap 1 → Etap 2',keys:['rdl','dl'],mode:'kg'},
+ squat:{title:'Przysiad — Goblet KB → Landmine squat',sub:'Ciężar roboczy (kg) · landmine przeliczony na ciężar w dłoniach: ok. 10 kg od gryfu + 85% talerza',badge:'Etap 1 → Etap 2',keys:['gs','lmsq'],mode:'kg'},
+ press:{title:'Landmine press 1R (od słabszej strony)',sub:'Ciężar roboczy (kg) · landmine przeliczony na ciężar w dłoniach: ok. 10 kg od gryfu + 85% talerza',badge:'Jednostronny L/P',keys:['lmp1','lmp2'],mode:'kg'},
+ pull:{title:'Podciąganie na drążku (powtórzenia + guma)',sub:'Liczba powtórzeń w serii roboczej wraz z oporem gumy 4FIZJO',badge:'Drążek ścienny',keys:['pl'],mode:'reps'},
+ row:{title:'Wiosłowanie — TRX → Landmine row 1R',sub:'TRX w powtórzeniach; landmine row w kg (ciężar w dłoniach: ok. 10 kg od gryfu + 85% talerza)',badge:'Etap 1 → Etap 2',keys:['trx','lmrw'],mode:'auto'},
+ push:{title:'Pompki → Pompki w deficycie',sub:'Powtórzenia w serii roboczej (z etykietą wariantu)',badge:'Pchanie poziome',keys:['pu','pud'],mode:'reps'},
+ split:{title:'Wykrok statyczny → Landmine split squat',sub:'Dodatkowy ciężar (kg; masa ciała = 0) · landmine przeliczony na ciężar w dłoniach: ok. 10 kg od gryfu + 85% talerza',badge:'Jednonóż L/P',keys:['ssq','ssq2'],mode:'kg'},
+ carry:{title:'Suitcase carry KB (czas na stronę)',sub:'Czas marszu na stronę (s) przy zachowaniu pionowego tułowia',badge:'Antyzgięcie L/P',keys:['sc'],mode:'sec'}
 };
 let progKey='hinge';
 
-function parseKgVal(str,lmBase){
- const s=String(str||'').trim();
- if(!s)return null;
- if(/pusty\s*gryf/i.test(s))return lmBase||0;
- if(/masa\s*ciała|bw|bez\s*gumy/i.test(s))return 0;
- const m=s.replace(',','.').match(/(\+?\d+(?:\.\d+)?)\s*kg/i)||s.replace(',','.').match(/^(\+?\d+(?:\.\d+)?)$/);
+// Landmine to dźwignia podparta na jednym końcu: gryf 20 kg (środek ciężkości 1,10 m od podparcia, dłonie ok. 2,1 m)
+// daje w dłoniach ok. 10 kg, a talerz na tulei (ok. 1,8 m) ok. 85% swojej masy.
+const LM_BAR=10,LM_PLATE=0.85;
+// → {kg, lbl} albo null; isLm = ćwiczenie z końcem gryfu w narożniku
+function parseLoad(str,isLm){
+ const t=String(str||'').trim();if(!t)return null;
+ if(/pusty\s*gryf/i.test(t))return isLm?{kg:LM_BAR,lbl:'≈'+LM_BAR+' kg (gryf)'}:{kg:20,lbl:'20 kg'};
+ if(/masa\s*ciała|\bbw\b|bez\s*gumy/i.test(t))return{kg:0,lbl:'BW'};
+ const m=t.replace(',','.').match(/(\d+(?:\.\d+)?)\s*kg/i)||t.replace(',','.').match(/^\+?(\d+(?:\.\d+)?)$/);
  if(!m)return null;
- const n=parseFloat(m[1]);
- if(!Number.isFinite(n))return null;
- return s.trim().startsWith('+')?(n+(lmBase||0)):n;
+ const n=parseFloat(m[1]);if(!Number.isFinite(n))return null;
+ if(isLm&&!/\bkb\b|kettl/i.test(t)){const kg=Math.round(LM_BAR+LM_PLATE*n);return{kg,lbl:'≈'+kg+' kg (+'+n+')'}}
+ return{kg:n,lbl:n+' kg'};
 }
-function parseNumFirst(str){
- const s=String(str||'').replace(',','.');
- const nums=s.match(/\d+(?:\.\d+)?/g);
- if(!nums||!nums.length)return null;
- const arr=nums.map(Number).filter(Number.isFinite);
- if(!arr.length)return null;
- return Math.round((arr.reduce((a,b)=>a+b,0)/arr.length)*10)/10;
+// Średnia powtórzeń (lub sekund) na serię: „10/10/9”, „10, 10, 9”, „2x10”, „3×5 · cicho”
+function parseReps(str){
+ const t=String(str||''),arr=[],re=/(\d+)\s*[x×*]\s*(\d+)/gi;let m;
+ while((m=re.exec(t)))for(let i=0;i<Math.min(20,Number(m[1]));i++)arr.push(Number(m[2]));
+ if(!arr.length)for(const n of t.match(/\d+/g)||[])arr.push(Number(n));
+ return arr.length?Math.round(arr.reduce((a,b)=>a+b,0)/arr.length*10)/10:null;
 }
 function shortBand(str){
  const s=String(str||'');
@@ -2857,41 +2874,28 @@ function renderProgress(){
  if(sEl)sEl.textContent=pat.sub;
  if(bEl)bEl.textContent=pat.badge;
 
- const pts=[];
+ const all=[];
  for(const id of doneIds){
   const L=logs[id];if(!L.ex)continue;
-  const [ws,ds]=id.slice(1).split('-'),w=Number(ws),day=Number(ds),P=plan(w,day),sd=sdate(id);
-  const all=[...P.pow,...P.str];
-  const m=all.find(e=>pat.keys.includes(e.k));
+  const P=planOf(id),sd=sdate(id),m=[...P.pow,...P.str].find(e=>pat.keys.includes(e.k));
   if(!m||!L.ex[m.id])continue;
-  const o=L.ex[m.id];
-  const kg=parseKgVal(o.kg,pat.lmBase);
-  const reps=parseNumFirst(o.p)||parseNumFirst(o.pP);
-  let y=null,valLbl='',modeUsed=pat.mode;
-  if(pat.mode==='kg'){
-   if(kg!==null){y=kg;valLbl=(kg===0&&/pusty/i.test(o.kg||''))?'Gryf':(kg===0&&/masa|bw/i.test(o.kg||''))?'BW':(kg+' kg')}
-   else if(reps!==null){y=reps;valLbl=reps+' powt.';modeUsed='reps'}
-  }else if(pat.mode==='sec'){
-   if(reps!==null){y=reps;valLbl=reps+' s'}
-  }else if(pat.mode==='reps'){
-   if(reps!==null){const sb=shortBand(o.kg);y=reps;valLbl=reps+(sb?' ('+sb+')':'')}
-  }else{
-   if(kg!==null){y=kg;valLbl=kg+' kg';modeUsed='kg'}
-   else if(reps!==null){y=reps;valLbl=reps+' powt.';modeUsed='reps'}
+  const o=L.ex[m.id],isLm=(INFO[m.k]||{}).load==='lm';
+  const ld=parseLoad(o.kg,isLm),reps=parseReps(o.p)??parseReps(o.pP);
+  const base={id,k:m.k,name:m.sn||m.n,x:'T'+P.w+'·'+WD_S[wdPL(sd)],full:fmtExEntry(o,!!m.u),st:statusOf(L),why:stWhy(L)};
+  if((pat.mode==='kg'||pat.mode==='auto')&&ld)all.push({...base,y:ld.kg,lbl:ld.lbl,mode:'kg'});
+  else if(reps!==null){
+   const sb=pat.mode==='reps'?shortBand(o.kg):'';
+   all.push({...base,y:reps,lbl:reps+(pat.mode==='sec'?' s':pat.mode==='reps'?(sb?' ('+sb+')':''):' powt.'),mode:pat.mode==='sec'?'sec':'reps'});
   }
-  if(y===null)continue;
-  const stageTag=(m.k==='dl')?' MC':(m.k==='lmsq'||m.k==='lmrw')?' LM':'';
-  pts.push({
-   id,x:'T'+w+'·'+WD_S[wdPL(sd)],y,lbl:valLbl+stageTag,
-   full:fmtExEntry(o,!!m.u),pain:painOf(L),mode:modeUsed
-  });
  }
+ // Jedna oś = jedna jednostka: kilogramów i powtórzeń nie łączymy jedną linią
+ const activeMode=all.length?(pat.mode==='kg'&&all.some(p=>p.mode==='kg')?'kg':all[all.length-1].mode):(pat.mode==='auto'?'reps':pat.mode);
+ const pts=all.filter(p=>p.mode===activeMode),hidden=all.length-pts.length;
 
  const dLbl=$('#pk-delta-lbl'),dVal=$('#pk-delta'),dSub=$('#pk-delta-sub'),mLeg=$('#prog-metric'),lLeg=$('#prog-last');
- const activeMode=pts.length?pts[pts.length-1].mode:pat.mode;
  const unit=activeMode==='kg'?' kg':activeMode==='sec'?' s':' powt.';
- if(mLeg)mLeg.textContent=activeMode==='kg'?'Ciężar (kg)':activeMode==='sec'?'Czas na stronę (s)':'Powtórzenia';
- if(dLbl)dLbl.textContent='Progresja ('+pat.title.split('—')[0].trim()+')';
+ if(mLeg)mLeg.textContent=(activeMode==='kg'?'Ciężar (kg)':activeMode==='sec'?'Czas na stronę (s)':'Powtórzenia na serię')+(hidden?' · pominięte wpisy w innej jednostce: '+hidden:'');
+ if(dLbl)dLbl.textContent='Progresja ('+(pts.length?pts[pts.length-1].name:pat.title.split('—')[0].trim())+')';
 
  if(!pts.length){
   if(dVal)dVal.textContent='—';
@@ -2900,11 +2904,13 @@ function renderProgress(){
   const box=$('#prog-chart');
   if(box)box.innerHTML='<div class="chart-empty"><b>Jeszcze brak zapisanych sesji dla tego wzorca</b>Wpisz ciężar / powtórzenia i kliknij „Zapisz sesję” w zakładce Plan — wykres narysuje się automatycznie.</div>';
  }else{
-  const first=pts[0],last=pts[pts.length-1],diff=Math.round((last.y-first.y)*10)/10;
-  if(dVal)dVal.textContent=pts.length>=2?((diff>0?'+':'')+diff+unit):(last.lbl);
+  // Progres liczymy tylko w obrębie tego samego ćwiczenia: RDL i martwy ciąg to inne boje
+  const last=pts[pts.length-1];let si=pts.length-1;while(si>0&&pts[si-1].k===last.k)si--;
+  const first=pts[si],cnt=pts.length-si,diff=Math.round((last.y-first.y)*10)/10;
+  if(dVal)dVal.textContent=cnt>=2?((diff>0?'+':'')+diff+unit):last.lbl;
   if(dSub){
-   dSub.textContent=pts.length>=2?(first.y+' → '+last.y+unit):(last.x+' (1. wpis)');
-   dSub.className=diff>0?'':diff<0?'warn':'blue';
+   dSub.textContent=cnt>=2?(first.y+' → '+last.y+unit):(last.x+(si>0?' (pierwszy wpis po zmianie ćwiczenia)':' (1. wpis)'));
+   dSub.className=cnt<2?'blue':diff>0?'':diff<0?'warn':'blue';
   }
   if(lLeg)lLeg.textContent='Ostatnio ('+last.x+'): '+last.full;
 
@@ -2919,16 +2925,24 @@ function renderProgress(){
    grid+='<text x="'+(pl-9)+'" y="'+(y+3.5).toFixed(1)+'" text-anchor="end" fill="rgba(255,255,255,0.40)" font-size="10.5">'+Math.round(v*10)/10+'</text>';
   }
   const coords=pts.map((p,i)=>[sx(i),sy(p.y)]);
-  const lineD=coords.map((c,i)=>(i?'L':'M')+c[0].toFixed(1)+','+c[1].toFixed(1)).join(' ');
-  const areaD=pts.length>1?(lineD+' L'+coords[coords.length-1][0].toFixed(1)+','+(pt+ph)+' L'+coords[0][0].toFixed(1)+','+(pt+ph)+' Z'):'';
+  const path=c=>c.map((q,i)=>(i?'L':'M')+q[0].toFixed(1)+','+q[1].toFixed(1)).join(' ');
+  // Ciągła linia w obrębie ćwiczenia, przerywana przy zmianie ćwiczenia
+  let segs='',a=0;
+  for(let i=1;i<=pts.length;i++){
+   if(i<pts.length&&pts[i].k===pts[a].k)continue;
+   const c=coords.slice(a,i);
+   if(c.length>1)segs+='<path d="'+path(c)+' L'+c[c.length-1][0].toFixed(1)+','+(pt+ph)+' L'+c[0][0].toFixed(1)+','+(pt+ph)+' Z" fill="url(#pgArea)"/><path d="'+path(c)+'" fill="none" stroke="#60a5fa" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>';
+   if(i<pts.length)segs+='<path d="'+path([coords[i-1],coords[i]])+'" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1.6" stroke-dasharray="4 5"/>';
+   a=i;
+  }
   const showEvery=pts.length>9?2:1;
   const dots=pts.map((p,i)=>{
-   const [x,y]=coords[i];
-   const col=p.pain===null?'#60a5fa':p.pain<=3?'#34d399':p.pain<=5?'#fbbf24':'#f87171';
-   const showLbl=i===0||i===pts.length-1||i%showEvery===0;
-   return '<g><title>'+esc(p.x+': '+p.full+(p.pain!==null?' · L–S '+p.pain+'/10':''))+'</title>'+
+   const [x,y]=coords[i],col=ST_COL[p.st]||'#93c5fd',newEx=i>0&&pts[i-1].k!==p.k;
+   const showLbl=i===0||i===pts.length-1||newEx||i%showEvery===0;
+   return '<g><title>'+esc(p.x+' · '+p.name+': '+p.full+' · '+p.why)+'</title>'+
     '<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="5.5" fill="#030406" stroke="'+col+'" stroke-width="2.6"/>'+
     (showLbl?'<text x="'+x.toFixed(1)+'" y="'+(y-11).toFixed(1)+'" text-anchor="middle" fill="#f5f7fa" font-size="11" font-weight="650">'+esc(p.lbl)+'</text>':'')+
+    (newEx?'<text x="'+x.toFixed(1)+'" y="'+(y+20).toFixed(1)+'" text-anchor="middle" fill="#93c5fd" font-size="10">'+esc(p.name)+'</text>':'')+
     (showLbl?'<text x="'+x.toFixed(1)+'" y="'+(H-8)+'" text-anchor="middle" fill="rgba(255,255,255,0.46)" font-size="10.5">'+esc(p.x)+'</text>':'')+
     '</g>';
   }).join('');
@@ -2936,9 +2950,7 @@ function renderProgress(){
   const box=$('#prog-chart');
   if(box)box.innerHTML='<svg viewBox="0 0 '+W+' '+H+'">'+
    '<defs><linearGradient id="pgArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#3b82f6" stop-opacity="0.34"/><stop offset="100%" stop-color="#3b82f6" stop-opacity="0.01"/></linearGradient></defs>'+
-   grid+(areaD?'<path d="'+areaD+'" fill="url(#pgArea)"/>':'')+
-   (pts.length>1?'<path d="'+lineD+'" fill="none" stroke="#60a5fa" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>':'')+
-   dots+'</svg>';
+   grid+segs+dots+'</svg>';
  }
 
  // L-S Pain Safety Zones Chart
@@ -2978,8 +2990,8 @@ function renderProgress(){
   }else{
    rList.innerHTML=doneIds.slice(-6).reverse().map(id=>{
     const L=logs[id],[ws,ds]=id.slice(1).split('-'),w=Number(ws),day=Number(ds),ab=abOf(w,day),sd=sdate(id),p=painOf(L);
-    const pCls=p===null?'neu':p<=3?'ok':p<=5?'warn':'bad';
-    const pTxt=p===null?'Zapisano':('L–S '+p+(p<=3?' · OK':p<=5?' · Uwaga':' · Stop'));
+    const sv=statusOf(L),pCls=sv==='red'?'bad':sv==='yel'?'warn':sv==='grn'?'ok':'neu';
+    const pTxt=(p===null?'':'L–S '+p+' · ')+stWhy(L);
     return '<button type="button" class="srow" data-go="'+id+'"><div><strong>T'+w+' · '+TN[ab]+'</strong><small>'+WD_S[wdPL(sd)]+' '+dm(sd)+'</small></div><span class="pchip '+pCls+'">'+pTxt+'</span></button>';
    }).join('');
   }
@@ -3068,9 +3080,9 @@ $('#det').addEventListener('change',e=>{
    if(show)cust.focus();
   }
  }
- dirty=true;syncQChips();putDraft();
+ syncQChips();putDraft();
 });
-$('#det').addEventListener('input',()=>{dirty=true;syncQChips();putDraft()});
+$('#det').addEventListener('input',()=>{syncQChips();putDraft()});
 $('#det').addEventListener('click',e=>{
  const go=e.target.closest('[data-go]');if(go){goToSession(go.dataset.go,true);return}
  if(e.target.id==='btn-up-grid'||e.target.closest('[data-scroll-top]')){
@@ -3079,6 +3091,15 @@ $('#det').addEventListener('click',e=>{
  }
  if(e.target.id==='save'){save();return}
  if(e.target.id==='clear-sess'){clearSession();return}
+ const sg=e.target.closest('[data-stg-slot]');
+ if(sg){switchStage(sg.dataset.stgSlot,Number(sg.dataset.stg));return}
+ if(e.target.id==='btn-tvclock'){
+  tvClock=!tvClock;C.writeJSON(TVC_K,tvClock);
+  e.target.textContent=tvClockLbl();e.target.setAttribute('aria-pressed',tvClock?'true':'false');
+  if(tvClock&&TM.running&&TM.ctxExId)stopTimer(false);
+  showToast(tvClock?'Przerwy odlicza TV. Telefon tylko zapisuje serie i wyniki.':'Przerwy odlicza telefon po odhaczeniu serii.');
+  return;
+ }
  if(e.target.id==='btn-ics-one'){downloadText('Trening_'+cur+'.ics',buildICS([cur]),'text/calendar;charset=utf-8');return}
 
  // Skok do konkretnego ćwiczenia w Atlasie
@@ -3100,7 +3121,7 @@ $('#det').addEventListener('click',e=>{
   setF('p',cp.dataset.copyP);
   setF('pP',cp.dataset.copyPp);
   setF('rpe',cp.dataset.copyRpe);
-  dirty=true;putDraft();
+  putDraft();
   showToast('Wpisano wynik z ostatniej sesji'+(cp.dataset.copyKg?' ('+cp.dataset.copyKg+')':''));
   return;
  }
@@ -3113,8 +3134,8 @@ $('#det').addEventListener('click',e=>{
   const exId=sb.dataset.setEx,exKey=sb.dataset.setK||'';
   const tot=Number(sb.dataset.setTot)||3,sec=Number(sb.dataset.setRest)||90,nm=sb.dataset.setNm||'Ćwiczenie';
   updateExerciseCardState(exId);
-  dirty=true;putDraft();
-  if(on&&!isDesk()){
+  putDraft();
+  if(on&&!isDesk()&&!tvClock){
    const card=document.querySelector('[data-ex-card="'+exId+'"]');
    const doneCnt=card?card.querySelectorAll('.set-b.on').length:1;
    if(doneCnt<tot){
@@ -3151,7 +3172,7 @@ $('#det').addEventListener('click',e=>{
   let startIdx=btns.findIndex(b=>!b.classList.contains('on'));
   if(startIdx<0){
    for(const b of btns){b.classList.remove('on');b.setAttribute('aria-pressed','false')}
-   updateExerciseCardState(exId);dirty=true;putDraft();
+   updateExerciseCardState(exId);putDraft();
    startIdx=0;
   }
   startCarryAuto(exId,nm,tot,sec,startIdx,false);
@@ -3170,12 +3191,12 @@ $('#det').addEventListener('click',e=>{
   pi.classList.toggle('done',on);pi.setAttribute('aria-checked',on?'true':'false');
   pi.querySelector('.prep-chk').textContent=on?'✓':'';
   updatePrepBadge();
-  dirty=true;putDraft();return;
+  putDraft();return;
  }
  const qc=e.target.closest('.qchip');
  if(qc){
   const grp=qc.closest('.qchips'),inp=$('#'+grp.dataset.qfor);
-  if(inp){inp.value=qc.dataset.qval;dirty=true;syncQChips();putDraft()}
+  if(inp){inp.value=qc.dataset.qval;syncQChips();putDraft()}
  }
 });
 $('#det').addEventListener('keydown',e=>{
@@ -3185,21 +3206,13 @@ $('#det').addEventListener('keydown',e=>{
 });
 
 // Tydzień 0 (MDT)
-$('#mdt').addEventListener('input',()=>{mdtDirty=true;mdtUpdatedAt=Date.now();try{localStorage.setItem(MDTK,$('#mdt').value)}catch(e){}});
+$('#mdt').addEventListener('input',()=>{storeMdt($('#mdt').value,Math.max(Date.now(),mdtUpdatedAt+1));sync.queue(4000)});
 $('#mdtSave').addEventListener('click',async()=>{
  const b=$('#mdtSave');b.disabled=true;$('#mdtSt').textContent='Zapisuję…';
- const s=stamp();mdtUpdatedAt=Date.now();
- try{localStorage.setItem(MDTK,$('#mdt').value)}catch(e){}
- if(db){
-  try{await db.doc('notatki/mdt').set({txt:$('#mdt').value,zapisano:s});mdtDirty=false;$('#mdtSt').textContent='Zapisano (chmura): '+s}
-  catch(e){$('#mdtSt').textContent='Zapisano lokalnie (błąd chmury).'}
-  b.disabled=false;return;
- }
- const g=loadGh();
- if(g.token&&g.id){
-  const ok=await ghPush(true);mdtDirty=false;
-  $('#mdtSt').textContent=ok?'Zapisano i zsynchronizowano: '+s:'Zapisano lokalnie (offline): '+s;
- }else{mdtDirty=false;$('#mdtSt').textContent='Zapisano lokalnie: '+s}
+ const when=stamp();storeMdt($('#mdt').value,Math.max(Date.now(),mdtUpdatedAt+1));
+ if(db){try{await db.doc('notatki/mdt').set({txt:$('#mdt').value,zapisano:when,updatedAt:mdtUpdatedAt})}catch(e){}}
+ const r=await sync.run();
+ $('#mdtSt').textContent=syncResult(r,'Zapisano i zsynchronizowano: '+when+'.','Zapisano na tym urządzeniu: '+when+'.');
  b.disabled=false;
 });
 
@@ -3209,13 +3222,13 @@ const csvEsc=v=>{
  return /[",;\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;
 };
 function buildCSVData(){
- const head=['sesja_id','tydzien','dzien_tyg','data_planowana','data_wykonania','trening_AB','etap','slot','cwiczenie','obciazenie_opor','powt_lub_lewa','prawa','rpe','serie_zrobione','serie_cel','bol_LS_w_trakcie','bol_LS_nazajutrz','zadanie_porownywalne','lydki_achilles_24h','obwod','uwagi'];
+ const head=['sesja_id','tydzien','dzien_tyg','data_planowana','data_wykonania','trening_AB','etap','slot','cwiczenie','obciazenie_opor','powt_lub_lewa','prawa','rpe','serie_zrobione','serie_cel','bol_LS_w_trakcie','bol_LS_nazajutrz','zadanie_porownywalne','lydki_achilles_24h','ocena_sesji','obwod','uwagi'];
  const rows=[head.join(',')];
  let sessCnt=0,rowCnt=0;
  for(const id of IDS){
   const L=logs[id];if(!isDone(L))continue;
   sessCnt++;
-  const [ws,ds]=id.slice(1).split('-'),w=Number(ws),day=Number(ds),P=plan(w,day),sd=sdate(id);
+  const [ws,ds]=id.slice(1).split('-'),w=Number(ws),day=Number(ds),P=planOf(id),sd=sdate(id);
   const exMap=L.ex||{},setsMap=L.sets||{};
   const all=[
    ...P.pow.map(e=>({e,slot:'Moc',target:e.s||3})),
@@ -3226,9 +3239,9 @@ function buildCSVData(){
    const doneArr=setsMap[e.id]||[];
    const setsDone=doneArr.filter(Boolean).length;
    const cols=[
-    id,w,WD_S[wdPL(sd)],fmtYMD(sd),L.data||fmtYMD(sd),P.ab,'Etap '+P.b,slot,e.n,
+    id,w,WD_S[wdPL(sd)],fmtYMD(sd),L.data||fmtYMD(sd),P.ab,'Etap '+e.stage,slot,e.n,
     o.kg||'',o.p||'',e.u?(o.pP||''):'',o.rpe||'',setsDone||'',target,
-    L.bol??'',L.bolJutro??'',L.zad||'',L.lyd||'',L.khr||'',L.uwagi||''
+    L.bol??'',L.bolJutro??'',L.zad||'',L.lyd||'',stWhy(L),L.khr||'',L.uwagi||''
    ];
    rows.push(cols.map(csvEsc).join(','));
    rowCnt++;
@@ -3263,7 +3276,7 @@ $('#btn-csv-copy').addEventListener('click',async()=>{
 
 // Backup JSON
 $('#btn-exp').addEventListener('click',()=>{
- downloadText('plan-mateusz-backup-'+todayYMD()+'.json',JSON.stringify(packAll(),null,2),'application/json;charset=utf-8');
+ downloadText('plan-mateusz-backup-'+todayYMD()+'.json',JSON.stringify({v:3,updatedAt:Date.now(),...appState()},null,2),'application/json;charset=utf-8');
  $('#backup-st').textContent='Pobrano kopię JSON ('+stamp()+').';
 });
 $('#btn-imp').addEventListener('click',()=>$('#imp-file').click());
@@ -3271,9 +3284,10 @@ $('#imp-file').addEventListener('change',async e=>{
  const f=e.target.files&&e.target.files[0];if(!f)return;
  try{
   const parsed=JSON.parse(await f.text());
-  mergeRemote(parsed);renderSchedUI();buildSchedule();drawGrid();renderDetail();renderProgress();
-  $('#backup-st').textContent='Wczytano kopię ('+stamp()+').';
-  ghPush(true);
+  if(!parsed||typeof parsed!=='object'||!parsed.logs)throw new Error('format');
+  applyState(C.mergeState(appState(),parsed));
+  $('#backup-st').textContent='Wczytano i scalono kopię ('+stamp()+'). Przy różnicach wygrywa nowszy wpis.';
+  sync.queue(0);
  }catch(err){$('#backup-st').textContent='Nieprawidłowy plik JSON.'}
  e.target.value='';
 });
@@ -3284,30 +3298,22 @@ $('#gh-connect').addEventListener('click',async()=>{
  const token=$('#gh-token').value.trim(),id=$('#gh-id').value.trim(),st=$('#gh-st');
  if(!token){st.textContent='Wklej najpierw GitHub Token (scope: gist).';return}
  st.textContent='Łączę z GitHubem…';
- if(id){
-  saveGh({token,id});
-  const ok=await ghPull(false);
-  if(ok)await ghPush(true);
-  return;
- }
+ if(id){saveGh({token,id});await sync.run();return}
  try{
-  const res=await fetch('https://api.github.com/gists',{
-   method:'POST',
-   headers:{Authorization:'Bearer '+token,'Content-Type':'application/json',Accept:'application/vnd.github+json'},
-   body:JSON.stringify({description:'Plan treningowy 8 tygodni — dziennik sync',public:false,files:{[GIST_FILE]:{content:JSON.stringify(packAll(),null,2)}}})
-  });
-  if(res.status===401){ghAuthErr=true;setSyncVisual('err','Token 401');st.textContent='Token nieprawidłowy lub wygasły (HTTP 401).';return}
+  const body=JSON.stringify({description:'Plan treningowy 8 tygodni — dziennik sync',public:false,...JSON.parse(C.payload(appState()))});
+  const res=await C.ghFetch('',token,{method:'POST',body});
+  if(res.status===401){setSyncVisual('err','Token 401');st.textContent='Token nieprawidłowy lub wygasły (HTTP 401).';return}
   if(!res.ok)throw new Error('HTTP '+res.status);
   const data=await res.json();
   $('#gh-id').value=data.id;saveGh({token,id:data.id});
-  ghAuthErr=false;setSyncVisual('ok','Sync OK');
-  st.textContent='Utworzono prywatny Gist! ID: '+data.id+' — skopiuj ten sam Token i ID na iPhone’a.';
+  setSyncVisual('ok','Sync OK');
+  st.textContent='Utworzono tajny Gist! ID: '+data.id+' — skopiuj ten sam Token i ID na iPhone’a.';
  }catch(e){st.textContent='Błąd tworzenia Gista ('+e.message+'). Sprawdź, czy token ma uprawnienie gist.'}
 });
-$('#gh-pull').addEventListener('click',async()=>{if(await ghPull(false))await ghPush(true)});
+$('#gh-pull').addEventListener('click',()=>{$('#gh-st').textContent=sync.connected()?'Synchronizuję…':'Najpierw połącz Gist powyżej.';sync.run()});
 $('#gh-disconnect').addEventListener('click',()=>{
  saveGh({token:'',id:''});$('#gh-token').value='';$('#gh-id').value='';
- ghAuthErr=false;setSyncVisual('','Sync');
+ setSyncVisual('','Sync');
  $('#gh-st').textContent='Rozłączono sync Gist (lokalne dane zostały zachowane).';
 });
 $('#btn-tv-open').addEventListener('click',()=>window.open('./tv.html','_blank','noopener'));
@@ -3325,37 +3331,64 @@ $('#btn-tv-copy').addEventListener('click',async()=>{
 addEventListener('hashchange',()=>{const id=fromHash();if(id&&id!==cur)goToSession(id,true)});
 
 // --- Start aplikacji ---
-cfg=loadCfg();
-logs=loadLocal();
+cfg=C.loadCfg();
+logs=C.loadLogs();
 buildSchedule();
+migrateDrafts();
+loadMdt();
 renderSchedUI();
 const td0=todayYMD();$('#cfg-pick').value=td0;showDayStatus(td0);
 const h0=fromHash();
 if(h0){cur=h0;picked=true}
 else if(dateToId[td0]){cur=dateToId[td0]}
 else{const nx=IDS.find(i=>!isDone(logs[i]));if(nx)cur=nx}
-try{const m0=localStorage.getItem(MDTK);if(m0)$('#mdt').value=m0}catch(e){}
-drawGrid();renderDetail();renderAtlas();renderTimer();renderProgress();
+drawGrid();renderFollowup();renderDetail();renderAtlas();renderTimer();renderProgress();
 
 (async()=>{
  try{db=await (window.claude&&window.claude.use?window.claude.use('db'):null)}catch(e){db=null}
  if(db){
   setSyncVisual('ok','Chmura');
   db.collection('sesje').onSnapshot(snap=>{
-   const n={};for(const d of snap.docs)n[d.id]=d.data();logs=n;
-   if(!snap.metadata.fromCache&&first&&!picked){first=false;const nx=IDS.find(i=>!isDone(logs[i]));if(!dirty&&nx&&nx!==cur){cur=nx;renderDetail()}}
-   drawGrid();if(activeTab==='postep')renderProgress();if(!dirty)fill();
+   const n={};for(const d of snap.docs)n[d.id]=d.data();
+   logs=C.mergeLogs(logs,n);saveLocal();
+   if(!snap.metadata.fromCache&&first&&!picked){first=false;const nx=IDS.find(i=>!isDone(logs[i]));if(nx&&nx!==cur&&!isDone(logs[cur])&&!Object.keys((logs[cur]||{}).ft||{}).length){cur=nx;renderDetail()}}
+   drawGrid();renderFollowup();if(activeTab==='postep')renderProgress();fill(true);
   },()=>setSyncVisual('off','Offline'));
-  db.doc('notatki/mdt').onSnapshot(s=>{if(s.exists&&!mdtDirty){const v=s.data();$('#mdt').value=String(v.txt??'');$('#mdtSt').textContent=v.zapisano?'Zapisano: '+String(v.zapisano):''}},()=>{});
+  db.doc('notatki/mdt').onSnapshot(s=>{if(s.exists){const v=s.data(),ts=Number(v.updatedAt)||1;if(ts>mdtUpdatedAt){$('#mdt').value=String(v.txt??'');storeMdt(String(v.txt??''),ts);$('#mdtSt').textContent=v.zapisano?'Zapisano: '+String(v.zapisano):''}}},()=>{});
   return;
  }
- const g=loadGh();
- if(g.token&&g.id){setSyncVisual('off','Sync…');const ok=await ghPull(true);if(ok)await ghPush(true)}
- else setSyncVisual('','Sync');
+ if(sync.connected()){setSyncVisual('off','Sync…');sync.run()}else setSyncVisual('','Sync');
 })();
-addEventListener('online',()=>{const g=loadGh();if(g.token&&g.id)ghPush(true)});
+// Świeże dane: po powrocie do aplikacji, po odzyskaniu internetu i co 20 s, gdy ekran jest widoczny
+let dayShown=todayYMD();
+function wake(){
+ if(document.visibilityState!=='visible')return;
+ if(dayShown!==todayYMD()){dayShown=todayYMD();drawGrid();renderFollowup()}
+ if(sync.connected())sync.run();
+}
+document.addEventListener('visibilitychange',wake);
+addEventListener('online',wake);
+setInterval(wake,20000);
+// Druga karta tej samej przeglądarki (np. widok TV) zapisała dziennik
+addEventListener('storage',e=>{if(e.key===C.KEYS.logs)applyState({logs:C.readJSON(C.KEYS.logs,{})})});
+
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){
+ const hadSW=!!navigator.serviceWorker.controller;
  navigator.serviceWorker.register('./sw.js').catch(()=>{});
+ // Nowa wersja pobrana w tle: przeładuj od razu, jeśli nic nie trwa; w przeciwnym razie zapytaj
+ const onNew=()=>{
+  let last=0;try{last=Number(sessionStorage.getItem('plan8-rel'))||0}catch(e){}
+  if(Date.now()-last<60000)return;
+  const go=()=>{try{sessionStorage.setItem('plan8-rel',String(Date.now()))}catch(e){}location.reload()};
+  const a=document.activeElement;
+  if(TM.running||oledOn||(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)))showToast('Jest nowa wersja aplikacji.',{label:'Odśwież',fn:go});else go();
+ };
+ navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.type==='plan8-updated')onNew()});
+ if(hadSW)navigator.serviceWorker.addEventListener('controllerchange',onNew);
+ // Pytaj o nową wersję po starcie i najwyżej co 10 min, gdy ekran jest widoczny
+ let lastChk=0;
+ const check=()=>{const c=navigator.serviceWorker.controller;if(c&&document.visibilityState==='visible'&&Date.now()-lastChk>600000){lastChk=Date.now();c.postMessage({type:'plan8-check'})}};
+ navigator.serviceWorker.ready.then(check);document.addEventListener('visibilitychange',check);setInterval(check,600000);
 }
 }
 </script>
