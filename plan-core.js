@@ -11,7 +11,7 @@ const GIST_FILE='plan-mateusz-8tyg-sync.json';
 // dl: numer lżejszego tygodnia w bloku (0 = pominięty) · pairs: superserie włączone/wyłączone ręcznie
 const DEF_CFG={start:'2026-12-28',days:[0,2,4],time:'18:00',morning:'08:00',seq:1};
 const IDS=[];for(let w=1;w<=8;w++)for(const d of [1,2,3])IDS.push('w'+w+'-'+d);
-const TAGS=['A1','A2','B1','B2'];
+const TAGS=['A1','A2','B1','B2','C1'];
 const SETS={1:[2,3,3,2],2:[3,3,4,2]};
 const RPE={1:['6','6–7','7','7'],2:['7','7–8','8','7']};
 const abOf=(w,day)=>{const odd=w%2===1;return day===2?(odd?'B':'A'):(odd?'A':'B')};
@@ -24,11 +24,15 @@ const parseId=id=>{const [ws,ds]=id.slice(1).split('-');return{w:Number(ws)||1,d
 
 // ---------------------------------------------------------------- plan
 // [Etap 1, Etap 2] dla każdego slotu. sn = krótka etykieta przełącznika szczebla.
+const CALF_SLOT=[
+ {id:'sC1',k:'calf1',u:1,fx:2,rest:60,sn:'Masa ciała',n:'Wspięcia na palce jednonóż (z bumpera)',tn:'Wspięcia jednonóż (BW)',r:'10–15 na nogę',tr:'10–15 / nogę'},
+ {id:'sC1',k:'calf2',u:1,fx:2,rest:60,sn:'Z kettlebell',n:'Wspięcia jednonóż z KB (12 → 16 kg)',tn:'Wspięcia jednonóż z KB',r:'8–12 na nogę',tr:'8–12 / nogę'}
+];
 const LADDER={
  A:{
   pow:[
-   {id:'pA',k:'snap',s:3,rep:5,rest:60,sn:'Snap-down',n:'Snap-down (zejście do lądowania)',d:'3 × 5 (15 hamowań) · przerwa 60 s',td:'3 × 5 · przerwa 60 s'},
-   {id:'pA2',k:'bj',s:3,rep:3,rest:120,sn:'Skok w dal',n:'Skok w dal obunóż z zatrzymaniem',tn:'Skok w dal obunóż',d:'3 × 3 (9 kontaktów) · przerwa 2 min',td:'3 × 3 · przerwa 2 min'}
+   {id:'pA',k:'snap',s:3,ds:2,rep:5,rest:60,sn:'Snap-down',n:'Snap-down (zejście do lądowania)',d:'3 × 5 (15 hamowań) · przerwa 60 s',td:'3 × 5 · przerwa 60 s'},
+   {id:'pA2',k:'bj',s:3,ds:2,rep:3,rest:120,sn:'Skok w dal',n:'Skok w dal obunóż z zatrzymaniem',tn:'Skok w dal obunóż',d:'3 × 3 (9 kontaktów) · przerwa 2 min',td:'3 × 3 · przerwa 2 min'}
   ],
   sA1:[
    {id:'sA1',k:'rdl',sn:'RDL',n:'RDL ze sztangą',r:'6–10'},
@@ -39,18 +43,19 @@ const LADDER={
    {id:'sA2',k:'pud',sn:'W deficycie',n:'Pompki w deficycie (na bumperach)',tn:'Pompki w deficycie',r:'6–12'}
   ],
   sB1:[
-   {id:'sB1',k:'pl',sn:'Z gumą',n:'Podciąganie z powerbandem',r:'4–6'},
-   {id:'sB1',k:'pl',sn:'Cieńsza / bez',n:'Podciąganie (cieńsza guma lub bez)',tn:'Podciąganie (cieńsza guma / bez)',r:'3–6'}
+   {id:'sB1',k:'pl',rest:120,sn:'Z gumą',n:'Podciąganie z powerbandem',r:'4–6'},
+   {id:'sB1',k:'pl',rest:120,sn:'Cieńsza / bez',n:'Podciąganie (cieńsza guma lub bez)',tn:'Podciąganie (cieńsza guma / bez)',r:'3–6'}
   ],
   sB2:[
-   {id:'sB2',k:'sc',a:1,u:1,sn:'30–40 s',n:'Suitcase carry KB 16 kg',r:'30–40 s na stronę',tr:'30–40 s / str.'},
-   {id:'sB2',k:'sc',a:1,u:1,sn:'40–50 s',n:'Suitcase carry KB 16 kg (progresja)',tn:'Suitcase carry KB 16 kg',r:'40–50 s na stronę',tr:'40–50 s / str.'}
-  ]
+   {id:'sB2',k:'abw1',a:1,sn:'Do ściany',n:'Ab-wheel z kolan do ściany (lub TRX fallout)',tn:'Ab-wheel (do ściany)',r:'6–10'},
+   {id:'sB2',k:'abw2',a:1,sn:'Pełny zakres',n:'Ab-wheel z kolan (pełny zakres, pauza 1 s)',tn:'Ab-wheel (pełny zakres)',r:'6–10'}
+  ],
+  sC1:CALF_SLOT
  },
  B:{
   pow:[
-   {id:'pB',k:'dsw',s:3,rep:6,rest:90,sn:'Dead-stop swing',n:'Dead-stop swing KB 12 kg',d:'3 × 6 (pojedyncze z resetem) · przerwa 90 s',td:'3 × 6 · przerwa 90 s'},
-   {id:'pB2',k:'sw',s:4,rep:8,rest:90,sn:'Płynny swing',n:'Swing KB oburącz (12 → 16 kg)',d:'4 × 8 · przerwa 90 s'}
+   {id:'pB',k:'dsw',s:3,ds:2,rep:6,rest:90,sn:'Dead-stop swing',n:'Dead-stop swing KB 12 kg',d:'3 × 6 (pojedyncze z resetem) · przerwa 90 s',td:'3 × 6 · przerwa 90 s'},
+   {id:'pB2',k:'sw',s:4,ds:2,rep:8,r:'8–10',rest:90,sn:'Płynny swing',n:'Swing KB oburącz (12 → 16 kg)',d:'4 × 8–10 · przerwa 90 s',td:'4 × 8–10 · przerwa 90 s'}
   ],
   sA1:[
    {id:'sA1',k:'gs',sn:'Goblet',n:'Goblet squat KB 16 kg',r:'8–12'},
@@ -66,24 +71,25 @@ const LADDER={
   ],
   sB2:[
    {id:'sB2',k:'ssq',a:1,u:1,sn:'Split squat',n:'Wykrok statyczny (Split squat)',r:'8–10 na nogę',tr:'8–10 / nogę'},
-   {id:'sB2',k:'ssq2',a:1,u:1,sn:'Landmine split',n:'Landmine split squat (lub wykrok w tył KB 16)',tn:'Landmine split squat',r:'8–10 na nogę',tr:'8–10 / nogę'}
-  ]
+   {id:'sB2',k:'bss',a:1,u:1,sn:'Bułgarski',n:'Przysiad bułgarski (stopa na bumperach)',tn:'Przysiad bułgarski',r:'8–10 na nogę',tr:'8–10 / nogę'}
+  ],
+  sC1:CALF_SLOT
  }
 };
-const STR_SLOTS=['sA1','sA2','sB1','sB2'],SLOTS=['pow',...STR_SLOTS];
+const BASE_STR=['sA1','sA2','sB1','sB2'],STR_SLOTS=[...BASE_STR,'sC1'],SLOTS=['pow',...STR_SLOTS];
 
 const isDone=L=>!!(L&&!L.deleted);
 
-// Szczebel ćwiczenia: wybór z tej sesji → ostatni wybór z wcześniejszej sesji tego samego treningu → Etap 1.
+// Szczebel ćwiczenia: wybór z tej sesji → ostatni wybór z wcześniejszej sesji tego samego treningu (dla sC1: dowolnej bez obwodu) → Etap 1.
 // Kalendarz NIE awansuje ćwiczeń; tydzień decyduje tylko o liczbie serii i RPE.
 function stageOf(logs,id,slot){
- const {w,day}=parseId(id),ab=abOf(w,day);
+ const {w,day}=parseId(id),ab=abOf(w,day),anyAb=slot==='sC1';
  for(let i=IDS.indexOf(id);i>=0;i--){
-  const p=parseId(IDS[i]);if(abOf(p.w,p.day)!==ab)continue;
+  const p=parseId(IDS[i]);if(!anyAb&&abOf(p.w,p.day)!==ab)continue;
   const L=logs[IDS[i]];if(!L)continue;
   const s=L.st&&Number(L.st[slot]);
   if(s===1||s===2)return s;
-  if(isDone(L)&&!L.st&&p.w>=5)return 2; // zapisy sprzed wersji 25: wtedy T5+ oznaczał Etap 2
+  if(!anyAb&&isDone(L)&&!L.st&&p.w>=5)return 2; // zapisy sprzed wersji 25: wtedy T5+ oznaczał Etap 2
  }
  return 1;
 }
@@ -94,23 +100,39 @@ function weekParams(cfg,w){
  if(w!==d){k=0;for(let x=first;x<w;x++)if(x!==d)k++;k=Math.min(k,2)}
  return{b,k,deload:w===d,s:SETS[b][k],rpe:RPE[b][k]};
 }
-// Plan sesji. ctx: {cfg, circ} — circ z harmonogramu mówi, czy tego dnia jest obwód ze skakanką.
+// Dobór obwodu: T1–2 adaptacja (w12), T3 przejściowy (w34), T4 deload (w_dl), T5 wejście vigorous (w58_5), T6–7 szczyt vigorous (w58_6), T8 retest w12 + w_dl.
+function circKeyFor(w,day,W,firstCirc){
+ if(W.deload){
+  if(W.b===2&&w===8&&firstCirc)return 'w12'; // standaryzowany retest tętna T1 vs T8 przy tej samej pracy
+  return 'w_dl';
+ }
+ if(W.b===1)return w<=2?'w12':'w34';
+ return W.k===0?'w58_5':'w58_6';
+}
+// Plan sesji. ctx: {cfg, circ, firstCirc} — circ z harmonogramu mówi, czy tego dnia jest obwód ze skakanką.
 function planFor(logs,id,ctx){
  ctx=ctx||{};
  const {w,day}=parseId(id),W=weekParams(ctx.cfg,w),ab=abOf(w,day),hasCirc=ctx.circ===undefined?day!==2:!!ctx.circ;
+ const firstCirc=ctx.firstCirc===undefined?day<3:!!ctx.firstCirc;
  const pick=slot=>{
   const stage=stageOf(logs,id,slot),pair=LADDER[ab][slot],e={...pair[stage-1],slot,stage,names:[pair[0].sn,pair[1].sn]};
   const i=STR_SLOTS.indexOf(slot);
   e.tag=i<0?'MOC':TAGS[i];
-  e.tot=i<0?(e.s||3):(e.a?Math.min(W.s,3):W.s);
-  e.rest=i<0?(e.rest||90):(i<2?120:90);
-  const m=i<0?null:e.r.match(/(\d+)–(\d+)/);
+  e.tot=i<0?(W.deload?(e.ds||2):(e.s||3)):(e.fx?e.fx:(e.a?Math.min(W.s,3):W.s));
+  if(i<0&&W.deload&&e.s&&e.tot!==e.s){
+   const re=new RegExp('^'+e.s+'\\s*×');
+   if(e.d)e.d=e.d.replace(re,e.tot+' ×').replace(/\(\d+\s*(hamowań|kontaktów)\)/,(_,u)=>'('+(e.tot*e.rep)+' '+u+')');
+   if(e.td)e.td=e.td.replace(re,e.tot+' ×');
+  }
+  e.rest=i<0?(e.rest||90):(e.rest||(i<2?120:90));
+  const m=(e.r||'').match(/(\d+)–(\d+)/);
   e.lo=m?Number(m[1]):e.rep;e.hi=m?Number(m[2]):e.rep;
   e.sec=e.k==='sc'?carrySec(stage,w):0;
   if(e.sec)e.lo=e.sec;
   return e;
  };
- return{w,day,ab,...W,pow:[pick('pow')],str:STR_SLOTS.map(pick),hasCirc,circ:hasCirc?(w<=2?'w12':w<=4?'w34':'w58_5'):null};
+ const activeStr=hasCirc?BASE_STR:STR_SLOTS;
+ return{w,day,ab,...W,pow:[pick('pow')],str:activeStr.map(pick),hasCirc,circ:hasCirc?circKeyFor(w,day,W,firstCirc):null};
 }
 const itemsOf=P=>[...P.pow,...P.str];
 const carrySec=(stage,w)=>stage===2?50:(w<=2?30:40);
@@ -120,14 +142,18 @@ const carrySec=(stage,w)=>stage===2?50:(w<=2?30:40);
 // Zależy od dnia tygodnia, a nie od numeru sesji, więc odstęp między obwodami zostaje także po przesunięciu planu.
 const offDay=days=>{const gap=i=>{const [a,b]=days.filter((_,j)=>j!==i),g=(b-a+7)%7;return Math.min(g,7-g)};return days[[1,0,2].reduce((m,i)=>gap(i)>gap(m)?i:m,1)]};
 function schedule(cfg){
- const days=[...cfg.days].sort((a,b)=>a-b),off=offDay(days),skip=new Set(cfg.skip||[]),moved=cfg.moved||{},date={},base={},circ={},byDate={};
+ const days=[...cfg.days].sort((a,b)=>a-b),off=offDay(days),skip=new Set(cfg.skip||[]),moved=cfg.moved||{},date={},base={},circ={},firstCirc={},byDate={};
  let d=parseYMD(cfg.start),n=0;
  for(let g=0;n<24&&g<500;g++,d=addDays(d,1)){
   if(!days.includes(wdPL(d))||skip.has(fmtYMD(d)))continue;
   const id=IDS[n++];base[id]=d;date[id]=moved[id]?parseYMD(moved[id]):d;circ[id]=wdPL(d)!==off;
  }
+ for(let w=1;w<=8;w++){
+  let seen=false;
+  for(const day of [1,2,3]){const id='w'+w+'-'+day;if(circ[id]&&!seen){firstCirc[id]=true;seen=true}}
+ }
  for(const id of IDS){const k=fmtYMD(date[id]);if(!byDate[k])byDate[k]=id}
- return{date,base,circ,byDate};
+ return{date,base,circ,firstCirc,byDate};
 }
 // Przesuń tę i wszystkie następne sesje. mode: 'next' = najbliższy wolny termin od dziś, 'week' = te same dni tygodnia, o tydzień (tygodnie) dalej
 function shiftFrom(cfg,id,mode,todayStr){
@@ -146,11 +172,11 @@ function unshift(cfg,logs){
 }
 
 // ---------------------------------------------------------------- superserie
-const LM_KEYS=['lmsq','lmp1','lmp2','lmrw','ssq2'];
+const LM_KEYS=['lmsq','lmp1','lmp2','lmrw'];
 const PAIRS={A:['sA1','sA2'],B:['sB1','sB2']};
 const pairOfSlot=slot=>slot==='sA1'||slot==='sA2'?'A':slot==='sB1'||slot==='sB2'?'B':null;
 // Domyślnie w parze, chyba że oba ćwiczenia są na tej samej sztandze w narożniku (ciągła zmiana talerzy)
-const pairClash=(P,X)=>PAIRS[X].every(s=>LM_KEYS.includes(P.str.find(e=>e.slot===s).k));
+const pairClash=(P,X)=>PAIRS[X].every(s=>{const e=P.str.find(x=>x.slot===s);return e&&LM_KEYS.includes(e.k)});
 function pairOn(cfg,P,X){if(!X)return false;const v=(cfg.pairs||{})[P.ab+X];return v===undefined?!pairClash(P,X):!!v}
 // Co dalej po serii? counts: {slot: zrobione}. → {slot, rest, block} albo null, gdy siła i moc skończone
 function advance(cfg,P,counts,slot){
@@ -275,8 +301,10 @@ const loadAU=L=>isDone(L)&&typeof L.srpe==='number'&&typeof L.czas==='number'?L.
 
 // ---------------------------------------------------------------- kryterium awansu (te same progi co w Atlasie)
 const CRIT={
- snap:{s:3,r:5,doms:1},dsw:{s:3,r:6},rdl:{s:3,r:10,rpe:7},pu:{s:3,r:12,rpe:7},pl:{s:3,r:6,rpe:7},sc:{s:3,r:40},
- gs:{s:3,r:12,rpe:7,load:/16/,lt:'KB 16 kg'},lmp1:{s:3,r:10,rpe:7},trx:{s:3,r:12,rpe:7,load:/linia 3|kotw/i,lt:'linia 3 lub stopy pod kotwą'},ssq:{s:3,r:10,rpe:7,load:/16/,lt:'KB 16 kg'}
+ snap:{s:3,r:5,doms:1,ach:1},dsw:{s:3,r:6},rdl:{s:3,r:10,rpe:7},pu:{s:3,r:12,rpe:7},pl:{s:3,r:6,rpe:7},
+ abw1:{s:3,r:10,rpe:7,load:/średni|dalek|peł/i,lt:'dystans średni (~75–90 cm od ściany)'},
+ gs:{s:3,r:12,rpe:7,load:/16/,lt:'KB 16 kg'},lmp1:{s:3,r:10,rpe:7},trx:{s:3,r:12,rpe:7,load:/linia 3|kotw/i,lt:'linia 3 lub stopy pod kotwą'},
+ ssq:{s:3,r:10,rpe:7,load:/16/,lt:'KB 16 kg'},calf1:{s:2,r:15,rpe:7,ach:1}
 };
 function judge(L,e){
  const c=CRIT[e.k],o=(L.ex||{})[e.id];if(!c)return{v:'skip'};
@@ -288,6 +316,7 @@ function judge(L,e){
  if(c.rpe){const x=parseFloat(String(o.rpe||'').replace(',','.'));if(!x)return{v:'no',why:'brak RPE'};if(x>c.rpe)return{v:'no',why:'RPE '+o.rpe+' (maks. '+c.rpe+')'}}
  const p=painOf(L);
  if((p!==null&&p>3)||taskWorse(L))return{v:'no',why:'gorsza odpowiedź L–S'};
+ if(c.ach&&achillesStiff(L))return{v:'no',why:'sztywność / ból Achillesa'};
  if(c.doms&&strongDoms(L))return{v:'no',why:'silny DOMS'};
  if(typeof L.bolJutro!=='number')return{v:'wait',why:'brak wpisu po 24 h'};
  return{v:'ok'};
@@ -296,11 +325,12 @@ function judge(L,e){
 function criterion(logs,id,slot,planOf){
  const now=itemsOf(planOf(id)).find(e=>e.slot===slot);
  if(!now||now.stage!==1||!CRIT[now.k])return null;
- const ab=abOf(parseId(id).w,parseId(id).day),out={n:0,need:2,wait:0,why:'',last:null};
+ const ab=abOf(parseId(id).w,parseId(id).day),anyAb=slot==='sC1',out={n:0,need:2,wait:0,why:'',last:null};
  for(let i=IDS.indexOf(id);i>=0;i--){
   const p=parseId(IDS[i]),L=logs[IDS[i]];
-  if(abOf(p.w,p.day)!==ab||!isDone(L))continue;
+  if((!anyAb&&abOf(p.w,p.day)!==ab)||!isDone(L))continue;
   const e=itemsOf(planOf(IDS[i])).find(x=>x.slot===slot);
+  if(!e)continue;
   if(e.k!==now.k||e.stage!==1)break;
   const j=judge(L,e);
   if(!out.last&&j.v!=='skip')out.last={id:IDS[i],...j};
@@ -315,11 +345,13 @@ function criterion(logs,id,slot,planOf){
 // Ile ćwiczeń zmieniło szczebel w tym tygodniu planu (zasada: najwyżej 1–2)
 function changesInWeek(logs,w){
  let n=0;
- for(const ab of ['A','B'])for(const slot of SLOTS){
+ for(const ab of ['A','B'])for(const slot of ['pow',...BASE_STR]){
   const ids=IDS.filter(x=>{const p=parseId(x);return p.w===w&&abOf(p.w,p.day)===ab});if(!ids.length)continue;
   const i=IDS.indexOf(ids[0]),prev=IDS.slice(0,i).reverse().find(x=>{const p=parseId(x);return abOf(p.w,p.day)===ab});
   if(stageOf(logs,ids[ids.length-1],slot)!==(prev?stageOf(logs,prev,slot):1))n++;
  }
+ const cIds=IDS.filter(x=>parseId(x).w===w),ci=IDS.indexOf(cIds[0]),cPrev=ci>0?IDS[ci-1]:null;
+ if(cIds.length&&stageOf(logs,cIds[cIds.length-1],'sC1')!==(cPrev?stageOf(logs,cPrev,'sC1'):1))n++;
  return n;
 }
 
@@ -327,6 +359,7 @@ function changesInWeek(logs,w){
 const painOf=L=>{if(!isDone(L))return null;const v=[L.bol,L.bolJutro].filter(x=>typeof x==='number');return v.length?Math.max(...v):null};
 const taskWorse=L=>/gorz|pogorsz/i.test(L.zad||'')&&!/\b(nie|bez)\s+(gorz|pogorsz)/i.test(L.zad||'');
 const strongDoms=L=>/^\s*(mocn|siln|duż)/i.test(L.doms||'');
+const achillesStiff=L=>/(wyraź|ból|mocn|siln)/i.test(L.lyd||'');
 const missing24=(L,hasCirc)=>{
  const m=[];if(!isDone(L))return m;
  if(typeof L.bolJutro!=='number')m.push('bolJutro');
@@ -354,12 +387,12 @@ function surveyMissing(L,P){
  return{ex,f,n:ex.length+f.length};
 }
 const missingLog=L=>isDone(L)?['srpe','bol','sam'].filter(f=>typeof L[f]!=='number'):[];
-// red: ból >5 · yel: ból 4–5 ALBO gorsze zadanie porównywalne ALBO silny DOMS · pend: brak bólu nazajutrz · grn: reszta
+// red: ból >5 · yel: ból 4–5 ALBO gorsze zadanie porównywalne ALBO silny DOMS ALBO wyraźna sztywność/ból Achillesa · pend: brak bólu nazajutrz · grn: reszta
 function statusOf(L){
  if(!isDone(L))return null;
  const p=painOf(L);
  if(p!==null&&p>5)return 'red';
- if((p!==null&&p>=4)||taskWorse(L)||strongDoms(L))return 'yel';
+ if((p!==null&&p>=4)||taskWorse(L)||strongDoms(L)||achillesStiff(L))return 'yel';
  return typeof L.bolJutro==='number'?'grn':'pend';
 }
 
@@ -435,5 +468,5 @@ function createSync({getState,apply,status}){
  return{run,poll(){if(!running&&!timer&&Date.now()>=next)run()},connected:()=>!!creds(),queue(ms){if(!creds())return;clearTimeout(timer);timer=setTimeout(run,ms===undefined?2000:ms)}};
 }
 
-root.PlanCore={parseYMD,fmtYMD,wdPL,addDays,weekParams,itemsOf,schedule,shiftFrom,unshift,PAIRS,pairOfSlot,pairClash,pairOn,advance,parseList,repsOf,hasEntry,fmtEntry,join,avg,setsDone,countsOf,workDone,loadAU,CRIT,judge,criterion,changesInWeek,missingLog,finishSession,surveyMissing,KEYS,GIST_FILE,DEF_CFG,IDS,TAGS,SLOTS,LADDER,abOf,parseId,isDone,stageOf,planFor,carrySec,flatten,norm,mergeDoc,mergeLogs,mergeState,touch,clearDoc,blank,painOf,taskWorse,strongDoms,missing24,statusOf,readJSON,writeJSON,loadCfg,loadLogs,saveLogs,stable,ghFetch,payload,POLL_MS,createSync};
+root.PlanCore={parseYMD,fmtYMD,wdPL,addDays,weekParams,circKeyFor,itemsOf,schedule,shiftFrom,unshift,PAIRS,pairOfSlot,pairClash,pairOn,advance,parseList,repsOf,hasEntry,fmtEntry,join,avg,setsDone,countsOf,workDone,loadAU,CRIT,judge,criterion,changesInWeek,missingLog,finishSession,surveyMissing,KEYS,GIST_FILE,DEF_CFG,IDS,TAGS,BASE_STR,STR_SLOTS,SLOTS,CALF_SLOT,LADDER,abOf,parseId,isDone,stageOf,planFor,carrySec,flatten,norm,mergeDoc,mergeLogs,mergeState,touch,clearDoc,blank,painOf,taskWorse,strongDoms,achillesStiff,missing24,statusOf,readJSON,writeJSON,loadCfg,loadLogs,saveLogs,stable,ghFetch,payload,POLL_MS,createSync};
 })(typeof window!=='undefined'?window:globalThis);

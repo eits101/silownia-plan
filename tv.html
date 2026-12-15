@@ -573,11 +573,11 @@ const PREP=ab=>[
  ...(ab==='A'
   ?['Band pull-apart z gumą, 1 × 15',
     'Płytki Cossack / przenoszenie ciężaru na boki, 1 × 6 / str. (przywodziciele)',
-    '2 krótkie serie wstępne RDL / martwego ciągu (pusty gryf → lekki ciężar)']
+    'Przygotowanie skokowe: 1 × 12 wspięć obunóż + 2 lekkie próbne podskoki (wstępne RDL/MC po Mocy)']
   :['Rotacja zewnętrzna barku z gumą na kotwie, 1 × 12 / str.',
-    'Most biodrowy, 1 × 12',
+    'Most na kulszowo-goleniowe (kolana 20–30°, pięty na bumperze) lub TRX curl, 2 × 8–10',
     'Płytki Cossack / przenoszenie ciężaru na boki, 1 × 6 / str. (przywodziciele)',
-    '2 krótkie serie wstępne przysiadu (bez ciężaru → lekki ciężar)'])
+    '1 × 8 spokojnych przysiadów z masą ciała (wstępne z ciężarem po Swingu)'])
 ];
 
 const CUE={
@@ -586,10 +586,12 @@ const CUE={
  dsw:'Wciągnij kettlę wysoko między uda jak podanie piłki i mocno wyprostuj biodra.',
  sw:'Złam biodra dopiero w ostatniej chwili, gdy przedramiona dotykają pachwin.',
  rdl:'Zamknij biodrami drzwi za sobą, prowadząc gryf blisko po nogach.',
- dl:'Wybierz luz w tulejach i odepchnij podłogę stopami, gryf przy piszczelach.',
+ dl:'Wybierz luz, odepchnij podłogę stopami i odkładaj kontrolowanie zawiasem przez 2 s.',
  pu:'Odepchnij podłogę od siebie, ciało w jednej linii (pauza 1 s na dole).',
  pud:'Zejdź spokojnie między bumpery i wypchnij podłogę po 1 s pauzy na dole.',
  pl:'Przyciągnij klatkę w stronę drążka i opuść się kontrolowanie do pełnego zwisu.',
+ abw1:'Wyjedź biodrami i kółkiem razem do ściany — żebra przy miednicy, bez łuku w L–S.',
+ abw2:'Zatrzymaj kółko na 1 s z napiętym brzuchem i wróć bez zapadania w lędźwiach.',
  sc:'Idź jak ze szklanką wody na czubku głowy — zawsze zaczynaj od słabszej strony.',
  gs:'Rozepchnij podłogę stopami i usiądź spokojnie między pięty (pauza 1–2 s).',
  lmsq:'Oprzyj koniec gryfu symetrycznie przy klatce i wypchnij podłogę w dół po łuku.',
@@ -598,26 +600,34 @@ const CUE={
  trx:'Przyciągnij uchwyty do dolnych żeber (stała linia na taśmie) i wolno wróć.',
  lmrw:'Oprzyj wolną rękę o udo i prowadź łokieć w stronę biodra bez skrętu tułowia.',
  ssq:'Opuść tylne kolano pionowo w dół w 2 s i wciśnij całą przednią stopę w podłogę.',
- ssq2:'Opuść tylne kolano pionowo w dół, trzymając gryf symetrycznie przy klatce.'
+ bss:'Opuść tylne kolano pionowo w dół i wciśnij całą przednią stopę w matę.',
+ ssq2:'Opuść tylne kolano pionowo w dół, trzymając gryf symetrycznie przy klatce.',
+ calf1:'Popchnij podłoże przez podstawę palucha do pełnej wysokości i wolno opuść piętę.',
+ calf2:'Wolno 2–3 s w górę i w dół przez podstawę palucha — bez odbicia na dole.'
 };
 
 const START_LOAD={
  dsw:()=>'Kettlebell 12 kg',
  sw:()=>'Kettlebell 12 → 16 kg',
- rdl:w=>w===1?'Start T1: 20–30 kg (pusty gryf / +5 kg)':'Gryf ODIN 20 kg + bumpery',
- dl:()=>'Gryf ODIN + bumpery 10 kg (od 40 kg)',
+ rdl:w=>w===1?'Start T1: 20–30 kg (pusty gryf / +5 kg) · po Mocy 2 wstępne':'Gryf ODIN 20 kg + bumpery · 2 wstępne po Mocy',
+ dl:()=>'Gryf ODIN + bumpery 10 kg (od 40 kg) · 2 s odkładanie',
  pu:()=>'Mata 30 mm (lub podwyższenie / TRX)',
  pud:()=>'2 bumpery 10 kg pod dłonie (lub stopy wyżej)',
- pl:()=>'Drążek ścienny + guma Power Band 4FIZJO',
+ pl:()=>'Drążek ścienny + guma Power Band 4FIZJO · przerwa 2 min',
+ abw1:()=>'Ab-wheel z kolan do ściany (taśma ~50–60 cm) lub TRX fallout',
+ abw2:()=>'Ab-wheel z kolan (pełny zakres, pauza 1 s)',
  sc:()=>'Kettlebell 16 kg (lub 12 kg) · od słabszej',
  gs:()=>'Kettlebell 16 kg',
  lmsq:()=>'Gryf w narożniku · skoki co 5 kg',
- lmp1:()=>'Gryf w narożniku · pusty gryf / +5 kg',
- lmp2:()=>'Gryf w narożniku · skoki co 5 kg',
+ lmp1:()=>'Gryf w narożniku · pusty gryf (przed +5 kg: chwyt 10 cm niżej)',
+ lmp2:()=>'Gryf w narożniku · pusty gryf / +5 kg',
  trx:()=>'Pasy TRX · stała linia stóp na taśmie',
- lmrw:()=>'Gryf w narożniku · skoki co 5 kg',
+ lmrw:()=>'Gryf w narożniku · ładuj mniejsze 5-tki Ø 39 cm (do +20 kg)',
  ssq:w=>w===1?'Start T1: masa ciała (BW) → KB 12 / 16 kg':'Masa ciała → KB 12 / 16 kg',
- ssq2:()=>'Gryf w narożniku (+5…+25 kg) lub KB 16 kg'
+ bss:()=>'Stos 3–4 bumperów 10 kg (18–24 cm) · BW → KB 12 / 16 kg',
+ ssq2:()=>'Gryf w narożniku (+5…+25 kg)',
+ calf1:()=>'Krawędź bumpera 10 kg (6 cm) · BW · tylko opuszki na ścianie',
+ calf2:()=>'Krawędź bumpera 10 kg · KB 12 → 16 kg (po stronie nogi)'
 };
 function loadInfoFor(curId,ex){
  if(!ex)return null;
@@ -639,7 +649,7 @@ function loadInfoFor(curId,ex){
 
 // Skrócone nazwy i dawki pod duży ekran
 const tvEx=e=>({...e,n:e.tn||e.n,d:e.td||e.d,r:e.tr||e.r});
-function planOf(id){const P=C.planFor(logs,id,{cfg,circ:!!(SCH&&SCH.circ[id])});P.pow=P.pow.map(tvEx);P.str=P.str.map(tvEx);return P}
+function planOf(id){const P=C.planFor(logs,id,{cfg,circ:!!(SCH&&SCH.circ[id]),firstCirc:!!(SCH&&SCH.firstCirc&&SCH.firstCirc[id])});P.pow=P.pow.map(tvEx);P.str=P.str.map(tvEx);return P}
 const fmtExEntry=C.fmtEntry;
 function findPrev(curId,ex){
  const idx=IDS.indexOf(curId);
@@ -783,34 +793,49 @@ function buildCarryPhases(name,totalSets,restSec,startIdx,cSec,one){
 }
 function buildCircuitPhases(key){
  const ph=[];
- if(key==='w12'||key==='w34'){
-  const sk=key==='w12'?20:30,ms=key==='w12'?40:30,ru=key==='w12'?40:45,mr=key==='w12'?20:15;
-  ph.push({name:'Przygotuj się',sub:'Złap skakankę · start za chwilę',sec:5,kind:'prep',voice:['get_ready'],r:1,tr:5});
-  for(let r=1;r<=5;r++){
-   const rc=r===5?'final_round':'round_'+r;
-   ph.push({name:'Skakanka',sub:'Lekki rytm · test mowy (Strefa 1)',sec:sk,kind:'work',voice:[rc,'start'],r,tr:5});
-   ph.push({name:'Marsz w miejscu',sub:'Spokojny oddech',sec:ms,kind:'rest',voice:['break'],r,tr:5});
-   ph.push({name:'Ruch bez udaru',sub:'Wysokie kolana / stepowanie / shadowboxing',sec:ru,kind:'work',voice:['start'],r,tr:5});
-   ph.push({name:'Marsz',sub:'Przygotuj kettlebell 12 kg',sec:mr,kind:'rest',voice:['break'],r,tr:5});
-   ph.push({name:'KB 12 kg — Lewa',sub:'Spokojny marsz po przekątnej',sec:20,kind:'work',voice:['side_1'],r,tr:5});
-   ph.push({name:'KB 12 kg — Prawa',sub:'Zmiana ręki · marsz',sec:20,kind:'work',voice:['side_2'],r,tr:5});
-   ph.push({name:'Marsz bez ciężaru',sub:r<5?'Odłóż KB · zaraz kolejna runda':'Ostatnie 20 s obwodu',sec:20,kind:'rest',voice:['break'],r,tr:5});
-  }
-  return{title:key==='w12'?'Obwód Tyg. 1–2 (15 min)':'Obwód Tyg. 3–4 (15 min)',phases:ph,mode:'circuit'};
- }
- if(key==='w58_5'||key==='w58_6'){
-  const tr=key==='w58_6'?6:5;
+ if(key==='w12'||key==='w_dl'){
+  const tr=key==='w_dl'?4:5;
   ph.push({name:'Przygotuj się',sub:'Złap skakankę · start za chwilę',sec:5,kind:'prep',voice:['get_ready'],r:1,tr});
   for(let r=1;r<=tr;r++){
    const rc=r===tr?'final_round':'round_'+r;
-   ph.push({name:'Skakanka',sub:'Równe tempo · test mowy',sec:35,kind:'work',voice:[rc,'start'],r,tr});
-   ph.push({name:'Marsz',sub:'Przygotuj kettlebell do swingu',sec:25,kind:'rest',voice:['break'],r,tr});
-   ph.push({name:'Swing KB (6–8 powt.)',sub:'Krótki dynamiczny zryw · czysta technika',sec:15,kind:'work',voice:['start'],r,tr});
-   ph.push({name:'Spokojny marsz',sub:'Zejdź z tętna · pełne zdania',sec:45,kind:'rest',voice:['break'],r,tr});
-   ph.push({name:'Ruch bez udaru',sub:'Szybki marsz / shadowboxing / pajacyki krokowe',sec:45,kind:'work',voice:['start'],r,tr});
-   ph.push({name:'Luz',sub:r<tr?'Złap skakankę na kolejną rundę':'Ostatnie 15 s',sec:15,kind:'rest',voice:['break'],r,tr});
+   ph.push({name:'Skakanka',sub:'Lekki rytm · test mowy (<VT1)',sec:20,kind:'work',voice:[rc,'start'],r,tr});
+   ph.push({name:'Marsz w miejscu',sub:'Spokojny oddech',sec:40,kind:'rest',voice:['break'],r,tr});
+   ph.push({name:'Ruch bez udaru',sub:'Wysokie kolana / stepowanie / shadowboxing',sec:40,kind:'work',voice:['start'],r,tr});
+   ph.push({name:'Marsz',sub:'Przygotuj kettlebell 12 kg',sec:20,kind:'rest',voice:['break'],r,tr});
+   ph.push({name:'KB 12 kg — Lewa',sub:'Spokojny marsz walizkowy po przekątnej',sec:20,kind:'work',voice:['side_1'],r,tr});
+   ph.push({name:'KB 12 kg — Prawa',sub:'Zmiana ręki · pionowy tułów',sec:20,kind:'work',voice:['side_2'],r,tr});
+   ph.push({name:'Marsz bez ciężaru',sub:r<tr?'Odłóż KB · zaraz kolejna runda':'Ostatnie 20 s obwodu',sec:20,kind:'rest',voice:['break'],r,tr});
   }
-  return{title:'Obwód Tyg. 5–8 ('+tr+' rund)',phases:ph,mode:'circuit'};
+  return{title:key==='w_dl'?'Obwód Deload (12 min · 4 rundy)':'Obwód Tyg. 1–2 / Retest T8 (15 min)',phases:ph,mode:'circuit'};
+ }
+ if(key==='w34'){
+  ph.push({name:'Przygotuj się',sub:'Złap skakankę · start za chwilę',sec:5,kind:'prep',voice:['get_ready'],r:1,tr:5});
+  for(let r=1;r<=5;r++){
+   const rc=r===5?'final_round':'round_'+r;
+   ph.push({name:'Skakanka',sub:'Równy rytm · kontrola łydek (RPE 13–14)',sec:25,kind:'work',voice:[rc,'start'],r,tr:5});
+   ph.push({name:'Marsz',sub:'Podejdź do stosu 2 bumperów (12 cm)',sec:25,kind:'rest',voice:['break'],r,tr:5});
+   ph.push({name:'Step-up / bez udaru',sub:'Wejścia na 2 bumpery lub żwawy shadowboxing',sec:45,kind:'work',voice:['start'],r,tr:5});
+   ph.push({name:'Marsz',sub:'Złap kettlebell 12 lub 16 kg',sec:15,kind:'rest',voice:['break'],r,tr:5});
+   ph.push({name:'KB (12→16) — Lewa',sub:'Żwawy marsz walizkowy · pionowy tułów',sec:25,kind:'work',voice:['side_1'],r,tr:5});
+   ph.push({name:'KB (12→16) — Prawa',sub:'Zmiana ręki · marsz po przekątnej',sec:25,kind:'work',voice:['side_2'],r,tr:5});
+   ph.push({name:'Marsz bez ciężaru',sub:r<5?'Odłóż KB · zaraz kolejna runda':'Ostatnie 20 s obwodu',sec:20,kind:'rest',voice:['break'],r,tr:5});
+  }
+  return{title:'Obwód Tyg. 3 · Przejściowy (15 min)',phases:ph,mode:'circuit'};
+ }
+ if(key==='w58_5'||key==='w58_6'){
+  const tr=key==='w58_6'?6:5;
+  ph.push({name:'Przygotuj się',sub:'Złap skakankę · obwód Vigorous (RPE 14–16)',sec:5,kind:'prep',voice:['get_ready'],r:1,tr});
+  for(let r=1;r<=tr;r++){
+   const rc=r===tr?'final_round':'round_'+r;
+   ph.push({name:'Skakanka',sub:'Żwawy rytm · podbicie tętna (maks. 30 s)',sec:30,kind:'work',voice:[rc,'start'],r,tr});
+   ph.push({name:'Krótki marsz',sub:'Podejdź do stosu 2–3 bumperów (12–18 cm)',sec:15,kind:'rest',voice:['break'],r,tr});
+   ph.push({name:'Szybki Step-up',sub:'Dynamiczne wejścia na bumpery / shadowboxing',sec:45,kind:'work',voice:['start'],r,tr});
+   ph.push({name:'Krótki marsz',sub:'Złap KB 16 kg lub 2×KB (12+16 kg)',sec:15,kind:'rest',voice:['break'],r,tr});
+   ph.push({name:'Marsz KB — Strona 1',sub:'Żwawy marsz: KB 16 L lub farmers 12+16 kg',sec:30,kind:'work',voice:['side_1'],r,tr});
+   ph.push({name:'Marsz KB — Strona 2',sub:'Zmiana ręki P lub zamiana 12↔16 kg · pionowo',sec:30,kind:'work',voice:['side_2'],r,tr});
+   ph.push({name:'Luz',sub:r<tr?'Odłóż KB · złap skakankę na kolejną rundę':'Ostatnie 15 s obwodu',sec:15,kind:'rest',voice:['break'],r,tr});
+  }
+  return{title:'Obwód Vigorous ('+(tr*3)+' min · '+tr+' rund)',phases:ph,mode:'circuit'};
  }
  if(key==='carry30'||key==='carry40'||key==='carry50'){
   const s=Number(key.slice(5));
@@ -897,10 +922,15 @@ function buildSteps(){
  }
  P.str.forEach((e,i)=>{
   const sc=e.tot,rest=e.rest,isCarry=e.k==='sc';
-  arr.push({key:e.id,type:isCarry?'carry':'ex',tag:TAGS[i],ex:e,name:e.n,dose:sc+' × '+e.r+' · RPE '+P.rpe,sets:sc,rest,cue:CUE[e.k]||'',cSec:e.sec});
+  arr.push({key:e.id,type:isCarry?'carry':'ex',tag:e.tag||TAGS[i],ex:e,name:e.n,dose:sc+' × '+e.r+' · RPE '+P.rpe,sets:sc,rest,cue:CUE[e.k]||'',cSec:e.sec});
  });
  if(P.circ){
-  arr.push({key:'circ',type:'circuit',tag:'OBW',circKey:P.circ,name:P.circ==='w12'?'Obwód Strefa 1 · Tyg. 1–2':P.circ==='w34'?'Obwód Strefa 1 · Tyg. 3–4':'Obwód Strefa 1 · Tyg. 5–8',dose:'15 min · 5 rund × 3 min · test mowy',cue:'Pełne zdania w mowie, luźny rytm — bez zajeżdżania łydek.'});
+  const isVig=P.circ==='w58_5'||P.circ==='w58_6',isDl=P.circ==='w_dl',isRet=P.w===8&&P.circ==='w12';
+  const rnd=isDl?4:P.circ==='w58_6'?6:5;
+  const cname=isRet?'RETEST wydolności T1 vs T8':isDl?'Obwód Deload · Strefa 1':P.circ==='w12'?'Obwód Tyg. 1–2 · Adaptacja':P.circ==='w34'?'Obwód Tyg. 3 · Przejściowy':'Obwód Vigorous · RPE 14–16';
+  const cdose=(rnd*3)+' min · '+rnd+' rund × 3 min · '+(isVig?'krótkie zdania (RPE 14–16)':P.circ==='w34'?'RPE 13–14':'pełne zdania (<VT1)');
+  const ccue=isVig?'Wysokie tempo bez udaru (step-up + KB), pionowy tułów, skakanka maks. 30 s.':isRet?'Identyczny obwód co w T1 — zanotuj średnie tętno do porównania.':'Pełne zdania w mowie, luźny rytm — bez zajeżdżania łydek.';
+  arr.push({key:'circ',type:'circuit',tag:'OBW',circKey:P.circ,name:cname,dose:cdose,cue:ccue});
  }
  arr.push({key:'breath',type:'breath',tag:'ODD',circKey:'breath',name:'Wyciszenie oddechowe',dose:'3 min · 16 cykli · 4 s wdech · 7 s wydech',cue:'Leżenie tyłem z ugiętymi kolanami — łagodne zejście z obrotów.'});
  arr.push({key:'end',type:'end',tag:'FIN',name:'Koniec i zapis'});
@@ -1472,10 +1502,11 @@ const QUICK_LIST=[
  {key:'r90',lbl:'Przerwa 90 s',sub:'Swing KB · para B1–B2',type:'rest',sec:90},
  {key:'r120',lbl:'Przerwa 2 min',sub:'Para A1–A2 · skok w dal',type:'rest',sec:120},
  {key:'r180',lbl:'Przerwa 3 min',sub:'Ciężkie A1 solo',type:'rest',sec:180},
- {key:'w12',lbl:'Obwód Tyg. 1–2 (15 min)',sub:'5 rund · 20s skakanka / 40s marsz',type:'circ'},
- {key:'w34',lbl:'Obwód Tyg. 3–4 (15 min)',sub:'5 rund · 30s skakanka / 30s marsz',type:'circ'},
- {key:'w58_5',lbl:'Obwód Tyg. 5–8 · 5 rund',sub:'15 min · 35s skakanka · 15s swing',type:'circ'},
- {key:'w58_6',lbl:'Obwód Tyg. 5–8 · 6 rund',sub:'18 min · 35s skakanka · 15s swing',type:'circ'},
+ {key:'w12',lbl:'Obwód Tyg. 1–2 / Retest T8 (15m)',sub:'5 rund · 20s skakanka / 40s marsz',type:'circ'},
+ {key:'w34',lbl:'Obwód Tyg. 3 · Przejściowy (15m)',sub:'5 rund · 25s skakanka · step-up · KB',type:'circ'},
+ {key:'w_dl',lbl:'Obwód Deload Tyg. 4 i 8 (12m)',sub:'4 rundy · 20s skakanka / 40s marsz',type:'circ'},
+ {key:'w58_5',lbl:'Obwód Vigorous · 5 rund (15m)',sub:'RPE 14–16 · 30s skakanka · 45s step-up · KB',type:'circ'},
+ {key:'w58_6',lbl:'Obwód Vigorous · 6 rund (18m)',sub:'RPE 14–16 · 30s skakanka · 45s step-up · KB',type:'circ'},
  {key:'carry30',lbl:'Suitcase carry 30 s L/P',sub:'30s str. 1 · 15s zmiana · 30s str. 2',type:'circ'},
  {key:'carry40',lbl:'Suitcase carry 40 s L/P',sub:'40s str. 1 · 15s zmiana · 40s str. 2',type:'circ'},
  {key:'carry50',lbl:'Suitcase carry 50 s L/P',sub:'50s str. 1 · 15s zmiana · 50s str. 2',type:'circ'},

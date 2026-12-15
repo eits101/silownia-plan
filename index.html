@@ -12,7 +12,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
 <title>Plan treningowy 8 tygodni</title>
-<meta name="claude:search" content="Ośmiotygodniowy plan treningu siłowego i kondycyjnego w domowej siłowni w układzie A/B (ABA/BAB): siła bazowa bez klatki (RDL, martwy ciąg z podłogi, goblet i landmine squat, landmine press i row, pompki, podciąganie, split squat, suitcase carry), moc na świeżo (snap-down, skok w dal, dead-stop i pełny swing KB) oraz 2×/tydz. obwód tlenowy ze skakanką i KB. Atlas ćwiczeń, wykresy progresji i bólu L-S, listy wyboru obciążenia/gum 4FIZJO/RPE, mobilny timer klaksonowy i synchronizacja GitHub Gist.">
+<meta name="claude:search" content="Ośmiotygodniowy plan treningu siłowego i kondycyjnego w domowej siłowni w układzie A/B (ABA/BAB): siła bazowa bez klatki (RDL, martwy ciąg z podłogi, goblet i landmine squat, landmine press i row, pompki, podciąganie, Ab-wheel, split squat, przysiad bułgarski, wspięcia jednonóż na łydki), moc na świeżo (snap-down, skok w dal, dead-stop i pełny swing KB) oraz 2×/tydz. obwód tlenowy (adaptacja → vigorous WHO + retest T8). Atlas ćwiczeń, wykresy progresji i bólu L-S, ankieta 24 h (DOMS i łydki/Achilles), listy wyboru obciążenia/gum 4FIZJO/RPE, mobilny timer klaksonowy i synchronizacja GitHub Gist.">
 <style>
 :root{
  color-scheme:dark;
@@ -1107,8 +1107,9 @@ th{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:#93c5fd}
     <button type="button" class="fpill" data-pk="pull">Podciąganie</button>
     <button type="button" class="fpill" data-pk="row">Wiosłowanie</button>
     <button type="button" class="fpill" data-pk="push">Pompki</button>
-    <button type="button" class="fpill" data-pk="split">Split squat</button>
-    <button type="button" class="fpill" data-pk="carry">Suitcase carry</button>
+    <button type="button" class="fpill" data-pk="split">Split / Bułgarski</button>
+    <button type="button" class="fpill" data-pk="core">Ab-wheel</button>
+    <button type="button" class="fpill" data-pk="calf">Łydka / Achilles</button>
    </div>
    <div class="chart-wrap" id="prog-chart"></div>
    <div class="chart-leg">
@@ -1234,13 +1235,14 @@ th{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:#93c5fd}
     <button type="button" class="preset-btn" data-rest="180" data-lbl="Przerwa 3 min" data-sub="Ciężkie A1 solo (MC / RDL / Squat)"><strong>3 min</strong><small>Ciężkie A1 solo</small></button>
    </div>
 
-   <h3>Obwód tlenowy Strefa 1</h3>
+   <h3>Obwody kondycyjne (Adaptacja → Vigorous)</h3>
    <p class="hint"><b>1 długi klakson (0,9 s)</b> = Start pracy / Koniec przerwy · <b>2 średnie klaksony</b> = Marsz / Odpoczynek · <b>2 długie</b> = Koniec obwodu. Głos EN ogłasza wyłącznie numer rundy/serii.</p>
    <div class="preset-grid" id="circuit-presets">
-    <button type="button" class="preset-btn" data-circ="w12"><strong>Obwód Tyg. 1–2 (15 min)</strong><small>5 rund × 3 min · 20 s skakanka / 40 s marsz · ruch · KB L/P</small></button>
-    <button type="button" class="preset-btn" data-circ="w34"><strong>Obwód Tyg. 3–4 (15 min)</strong><small>5 rund × 3 min · 30 s skakanka / 30 s marsz · ruch · KB L/P</small></button>
-    <button type="button" class="preset-btn" data-circ="w58_5"><strong>Obwód Tyg. 5–8 · 5 rund (15 min)</strong><small>35 s skakanka · 15 s swing KB / 45 s marsz · 45 s ruch</small></button>
-    <button type="button" class="preset-btn" data-circ="w58_6"><strong>Obwód Tyg. 5–8 · 6 rund (18 min)</strong><small>35 s skakanka · 15 s swing KB / 45 s marsz · 45 s ruch</small></button>
+    <button type="button" class="preset-btn" data-circ="w12"><strong>Obwód Tyg. 1–2 i Retest T8 (15 min)</strong><small>5 rund × 3 min · 20 s skakanka / 40 s marsz · ruch · KB 12 kg L/P</small></button>
+    <button type="button" class="preset-btn" data-circ="w34"><strong>Obwód Tyg. 3 · Przejściowy (15 min)</strong><small>5 rund × 3 min · 25 s skakanka · 45 s step-up / ruch · 2×25 s KB L/P</small></button>
+    <button type="button" class="preset-btn" data-circ="w_dl"><strong>Obwód Deload Tyg. 4 i 8 (12 min)</strong><small>4 rundy × 3 min · 20 s skakanka / 40 s marsz · ruch · KB 12 kg L/P</small></button>
+    <button type="button" class="preset-btn" data-circ="w58_5"><strong>Obwód Vigorous Tyg. 5 · 5 rund (15 min)</strong><small>RPE 14–16 · 30 s skakanka · 45 s step-up · 2×30 s marsz KB</small></button>
+    <button type="button" class="preset-btn" data-circ="w58_6"><strong>Obwód Vigorous Tyg. 6–7 · 6 rund (18 min)</strong><small>RPE 14–16 · 30 s skakanka · 45 s step-up · 2×30 s marsz KB</small></button>
    </div>
 
    <h3>Dodatki treningowe</h3>
@@ -1271,17 +1273,17 @@ th{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:#93c5fd}
     <p>Nie ma jednego magicznego progu bólu dla wszystkich sytuacji. Oceniasz <b>charakter objawu</b> (znajomy miejscowy vs nowy/promieniujący), reakcję w trakcie i <b>zadanie porównywalne następnego ranka</b> (np. czas spokojnego siedzenia lub stania). DOMS, czyli opóźnioną bolesność mięśni, zapisujesz osobno: mówi o nowości bodźca, a nie o skuteczności treningu. To nie „zakwasy”, bo mleczan znika z mięśni w ciągu około godziny po wysiłku.</p>
     <div class="steps" style="margin-top:12px">
      <div class="step"><b>Zielony (0–3, bez pogorszenia rano)</b><div class="bar" style="background:var(--grn);width:65%">Kontynuuj lub progresuj 1 zmienną po spełnieniu kryterium</div></div>
-     <div class="step"><b>Żółty (4–5 albo gorsze zadanie / silny DOMS)</b><div class="bar" style="background:var(--yel);width:85%;color:#141414">Utrzymaj albo utnij 1 zmienną (objętość, zakres, kontakty skakanki)</div></div>
+     <div class="step"><b>Żółty (4–5, gorsze zadanie, silny DOMS lub sztywność Achillesa)</b><div class="bar" style="background:var(--yel);width:85%;color:#141414">Utrzymaj albo utnij 1 zmienną (objętość, zakres, kontakty skakanki)</div></div>
      <div class="step"><b>Czerwony (&gt; 5, promieniowanie, objaw neuro)</b><div class="bar" style="background:var(--red);width:100%">Przerwij ćwiczenie, wróć do oceny i bezpiecznego wariantu</div></div>
     </div>
    </div>
    <div class="cols">
-    <div><h3>Hierarchia celów (te 8 tygodni)</h3><ul class="t"><li><b>Cel główny:</b> siła i tolerancja wzorców bazowych (każda duża grupa 3×/tydz., każde ćwiczenie 6× w 4 tyg.).</li><li><b>Cel towarzyszący:</b> baza tlenowa (Strefa 1, &lt;VT1) 2×/tydz. w obwodzie skakanka + KB (na 1. i 3. sesji tygodnia) + codzienne ~8 tys. kroków jako tło.</li><li><b>Uzupełnienie na świeżo:</b> hamowanie lądowania (Etap 1) i moc biodra (swing KB).</li><li><b>Świadomie odłożone:</b> nauka zarzutu (Hang Power Clean), intensywna plyometria wielokierunkowa, HIIT/EMOM z burpees. Wrócisz do nich osobno, gdy będziesz chciał.</li></ul></div>
-    <div><h3>Progresja i zasada jednej zmiany</h3><ul class="t"><li>Etap 1 (tyg. 1–4) i Etap 2 (tyg. 5–8) to orientacyjna mapa, nie sztywny kalendarz. <b>Każdy wzorzec awansujesz osobno</b> (przełącznikiem przy ćwiczeniu — aplikacja nigdy nie zmienia go sama), gdy przez 2 kolejne sesje domkniesz górę zakresu powtórzeń w docelowym RPE, czysto technicznie i bez pogorszenia następnego dnia.</li><li>Nie zmieniaj 6 ćwiczeń w jeden poniedziałek — wtedy przy reakcji L–S nie wiesz, co ją wywołało.</li><li>Do czasu drobnicy (1,25 i 2,5 kg) skok na sztandze oburącz to 10 kg, ale na <b>landmine (squat, press, row) skok to tylko 5 kg</b>, bo zakładasz pojedynczy talerz.</li><li><b>Tydzień lżejszy (ok. T4 i T8):</b> ucinasz objętość (o 1–2 serie), ale <b>zachowujesz ciężar</b> — to podtrzymuje siłę i zdejmuje zmęczenie.</li></ul></div>
-    <div><h3>RPE, przerwy i czas sesji</h3><ul class="t"><li>RPE 6 = 4 powtórzenia w zapasie (RIR 4), RPE 7 = 3, RPE 8 = 2. W tym planie nie schodzisz poniżej RIR 2.</li><li>Piwnica jest w domu, więc <b>nie ścinaj przerw kosztem techniki</b>. Główne ćwiczenie (A1) możesz robić w parze A1↔A2 z przerwą 2 min po parze albo osobno z przerwą 2–3 min. W parze B1↔B2 odpoczywaj 90–120 s.</li><li>Realny czas: <b>50–55 min</b> w środkową sesję tygodnia (bez obwodu) oraz <b>65–75 min</b> w sesje z obwodem i wyciszeniem.</li><li><b>Strona słabsza prowadzi objętość:</b> w ćwiczeniach jednonóż/jednorącz zawsze zaczynaj od słabszej strony i nie rób więcej powtórzeń mocniejszą.</li></ul></div>
-    <div><h3>Kondycja (Strefa 1, &lt;VT1) i skakanka</h3><ul class="t"><li><b>Nie steruj zegarkowym „60–70% HRmax”</b> — domyślne progi z opaski często mylą domeny metaboliczne. W trakcie kieruje Tobą <b>test mowy</b> (mówisz pełnymi zdaniami). <b>Średnie tętno z opaski</b> zapisujesz po obwodzie: to nie cel, tylko miara do porównań. Niższe tętno w tym samym obwodzie sugeruje lepszą wydolność. Nie porównuj obwodów z różnych bloków (tyg. 1–2, 3–4 i 5–8), bo mają inną ilość skakanki.</li><li>Skakanka to ekstensywna plyometria — o ryzyku decyduje <b>łączna liczba kontaktów</b>, nie pojedynczy skok. Dlatego wchodzi tylko <b>2×/tydz.</b> (1. i 3. sesja tygodnia, odstęp ≥72 h) i rośnie stopniowo od 20 s w rundzie (~150–200 kontaktów).</li><li>Gdy kolejnego ranka łydki lub Achilles są wyraźnie sztywne — cofnij czas skakanki o 20–30% albo zamień minutę skakanki na ruch bez udaru.</li></ul></div>
-    <div><h3>Kulszowo-goleniowe, przywodziciele i DOMS</h3><ul class="t"><li>Pełny zakres (palce–podłoga 0 cm) przy mocnym ciągnięciu oznacza zwykle niską <b>tolerancję rozciągania / siłę w wydłużeniu</b> (albo komponent nerwowy — sprawdź Slump w Tyg. 0).</li><li>Głównym bodźcem jest <b>trening oporowy w pełnym kontrolowanym zakresie</b> (RDL, głęboki przysiad, płytki Cossack). Rozciąganie statyczne <b>nie chroni przed DOMS</b> — po sesji (2 × 30 s, opcjonalnie) służy wyłącznie komfortowi i tolerancji rozciągania.</li><li><b>Ochrona przed DOMS na starcie (efekt powtórzonego bodźca, RBE):</b> na pierwszej sesji A i B wejdź celowo zbyt lekko (RDL pustym gryfem 20–30 kg bez 3-sekundowej ekscentryki; Split squat samą masą ciała). Przy łagodnym DOMS pomagają sen, lekki ruch, ciepło i 1–2 min łagodnego rolowania (omijaj zimne kąpiele i profilaktyczne NLPZ po sile).</li></ul></div>
-    <div><h3>Sprzęt, dłonie i bezpieczeństwo</h3><ul class="t"><li><b>Landmine bez uchwytu:</b> nacięta piłka tenisowa na końcu tulei, koniec gryfu stabilnie w narożniku przy macie (z dala od odnowionej ściany przy świetliku).</li><li><b>Standaryzacja dawki:</b> naklej kawałek taśmy na macie pod stopy w TRX row i pod długość kroku w split squacie — bez stałego ustawienia nie porównasz sesji.</li><li><b>Bumpery II gatunku bez gwarancji:</b> nie zrzucaj sztangi z samymi 5-tkami na gryfie; odkładaj kontrolowanie. Zaciski zawsze, pies za bramką.</li><li><b>Dłonie fizjoterapeuty:</b> paski w RDL/MC od RPE 7 i w Landmine row; <b>nigdy</b> w swingu. Chwyt u nasady palców, nie w środku dłoni.</li></ul></div>
+    <div><h3>Hierarchia celów (te 8 tygodni)</h3><ul class="t"><li><b>Cel główny:</b> siła i tolerancja wzorców bazowych (każda duża grupa 3×/tydz., każde ćwiczenie 6× w 4 tyg.), pełna oś kulszowo-goleniowych (zawias + zgięcie kolana w rozgrzewce B) oraz kontrola anty-wyprostna tułowia (Ab-wheel).</li><li><b>Cel towarzyszący (WHO / VO2max):</b> adaptacja tlenowa w T1–3 (RPE 11–14) → <b>obwód wysokiej intensywności tlenowej (Vigorous, RPE 14–16)</b> w Bloku 2 (2×/tydz., bez balistycznych swingów na zmęczonych lędźwiach) + opcjonalny 1 ciągły szybki marsz/trucht 25–35 min w dzień wolny i ~8 tys. kroków/dzień.</li><li><b>Uzupełnienie na świeżo:</b> hamowanie lądowania (Etap 1) i moc biodra (swing KB), zabezpieczone 2 seriami wspięć jednonóż w dniu bez obwodu.</li><li><b>Świadomie odłożone:</b> nauka zarzutu (Hang Power Clean), intensywna plyometria wielokierunkowa, sprinty SIT/all-out i burpees.</li></ul></div>
+    <div><h3>Progresja i zasada jednej zmiany</h3><ul class="t"><li>Etap 1 (tyg. 1–4) i Etap 2 (tyg. 5–8) to orientacyjna mapa, nie sztywny kalendarz. <b>Każdy wzorzec awansujesz osobno</b> (przełącznikiem przy ćwiczeniu — aplikacja nigdy nie zmienia go sama), gdy przez 2 kolejne sesje domkniesz górę zakresu powtórzeń w docelowym RPE, czysto technicznie i bez pogorszenia następnego dnia.</li><li>Nie zmieniaj 6 ćwiczeń w jednym tygodniu — wtedy przy reakcji L–S nie wiesz, co ją wywołało.</li><li><b>Sprzęt i skoki ciężaru:</b> z samych bumperów 5 i 10 kg złożysz na sztandze co 10 kg (20/30/40/50/60/70/80 kg) — warto szybko dokupić drobnicę 50 mm (2×1,25 + 2×2,5 kg). Na <b>landmine</b> pojedynczy talerz +5 kg to ok. +4,25 kg w dłoni (w Landmine press 1R przed +5 kg możesz pomóc sobie chwytem 10 cm niżej na tulei lub wolniejszym opuszczaniem).</li><li><b>Tydzień lżejszy (ok. T4 i T8):</b> ucinasz objętość <b>siły (do 2 serii), mocy (do 2 serii) oraz obwodu (12 min lub retest w12)</b>, ale <b>zachowujesz ciężar</b> — to podtrzymuje siłę i realnie odciąża L–S oraz ścięgno Achillesa.</li></ul></div>
+    <div><h3>RPE, przerwy i czas sesji</h3><ul class="t"><li>RPE 6 = 4 powtórzenia w zapasie (RIR 4), RPE 7 = 3, RPE 8 = 2. W tym planie nie schodzisz poniżej RIR 2.</li><li>Piwnica jest w domu, więc <b>nie ścinaj przerw kosztem techniki</b>. A1↔A2: 2 min po parze (lub 2–3 min solo). Podciąganie (B1) w zakresie 3–6 powt. dostaje <b>2 min</b> przerwy w parze z Ab-wheelem (zero przeciążenia chwytu); w Treningu B para B1 (TRX / Landmine row na 5-tkach) + B2 (Split / Bułgarski na stosie 10-tek) zawsze działa w superserii (90 s).</li><li>Realny czas: <b>50–55 min</b> w 1 dzień bez obwodu (+ 3 min wspięć jednonóż C1) oraz <b>65–75 min</b> w 2 dni z obwodem i wyciszeniem.</li><li><b>Rozkład dni w tygodniu:</b> aplikacja automatycznie stawia 2 obwody jak najdalej od siebie (odstęp skakanki ≥72 h). Układ <code>Pn–Śr–Pt</code> lub <code>Wt–Czw–Sob</code> zostawia 72 h buforu przed kolejnym tygodniem; przy <code>Wt–Czw–Nd</code> przerwa Nd→Wt wynosi ~47 h (pilnuj snu i reakcji L–S przed wtorkiem).</li></ul></div>
+    <div><h3>Kondycja (Adaptacja → Vigorous) i skakanka</h3><ul class="t"><li><b>Nie steruj zegarkowym „60–70% HRmax”</b> — kieruje Tobą <b>test mowy</b>. W T1–2 mówisz pełnymi zdaniami (adaptacja &lt;VT1); w T3 przechodzisz na umiarkowanie żwawe tempo (RPE 13–14); w Bloku 2 (T5–7) świadomie wchodzisz w strefę <b>Vigorous (RPE 14–16, krótkie zdania)</b>, która w bilansie WHO liczy się 2× skuteczniej dla VO2max.</li><li><b>Ochrona Achillesa i L–S:</b> skakanka rośnie łagodnie (20 → 25 → maks. 30 s) i zawsze wchodzi tylko 2×/tydz. (≥72 h odstępu). W Bloku 2 intensywność krążeniową podbijają bezudarowe stacje z pionowym tułowiem (<b>szybki step-up na stos bumperów 12–18 cm + marsz z KB 16 / 28 kg</b>), a nie balistyczne swingi na zmęczonych lędźwiach.</li><li><b>Retest T1 vs T8:</b> na 1. sesji obwodowej Tyg. 8 powtarzasz identyczny protokół <code>w12</code> z Tyg. 1 — niższe średnie tętno na wykresie przy tej samej pracy to twardy dowód poprawy wydolności.</li><li>Gdy kolejnego ranka zaznaczysz w ankiecie 24 h wyraźną sztywność lub ból Achillesa — cofnij czas skakanki o 20–30% albo zamień ją na step-up.</li></ul></div>
+    <div><h3>Kulszowo-goleniowe, przywodziciele i DOMS</h3><ul class="t"><li>Pełny zakres (palce–podłoga 0 cm) przy mocnym ciągnięciu oznacza zwykle niską <b>tolerancję rozciągania / siłę w wydłużeniu</b> (albo komponent nerwowy — sprawdź Slump w Tyg. 0).</li><li>Głównym bodźcem są obie osie: <b>biodrowa w wydłużeniu</b> (RDL + kontrolowane 2-sekundowe odkładanie w Martwym ciągu z podłogi) oraz <b>kolanowa</b> (most na długiej dźwigni 20–30° / uginanie nóg na TRX w rozgrzewce B), plus głęboki przysiad i płytki Cossack.</li><li><b>Ochrona przed DOMS na starcie (efekt powtórzonego bodźca, RBE):</b> na pierwszej sesji A i B wejdź celowo lekko (RDL pustym gryfem 20–30 kg płynnie bez 3 s ekscentryki; Split squat masą ciała; Ab-wheel blisko ściany). Rozciąganie po sesji (2×30 s, opcjonalnie) służy komfortowi, nie usuwa DOMS.</li></ul></div>
+    <div><h3>Sprzęt, dłonie i bezpieczeństwo</h3><ul class="t"><li><b>Landmine bez uchwytu:</b> nacięta piłka tenisowa na końcu tulei w narożniku przy macie. W <b>Landmine row 1R</b> ładuj mniejsze bumpery <b>5 kg (Ø 39 cm)</b> do +20 kg — 10-tki Ø 45 cm skracają zakres ruchu, a przy okazji zostają wolne jako stabilna platforma 18–24 cm pod Przysiad bułgarski!</li><li><b>Standaryzacja dawki:</b> taśma na macie pod pięty w TRX row, długość kroku w split/bułgarskim oraz pod kolana w Ab-wheel (stała odległość od ściany).</li><li><b>Bumpery II gatunku bez gwarancji:</b> nie zrzucaj sztangi z samymi 5-tkami na gryfie; odkładaj kontrolowanie. Zaciski zawsze, pies za bramką.</li><li><b>Dłonie fizjoterapeuty:</b> paski w RDL/MC od RPE 7 i w Landmine row; <b>nigdy</b> w swingu. Chwyt u nasady palców, nie w środku dłoni.</li></ul></div>
    </div>
   </div>
 
@@ -1293,7 +1295,7 @@ th{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:#93c5fd}
      <ul class="t"><li><b>Płaszczyzna strzałkowa (kolejno):</b> zgięcie w staniu (FIS) → wyprost w staniu (EIS) → zgięcie w leżeniu tyłem (FIL) → wyprost w leżeniu przodem (EIL).</li><li><b>Ruch boczny (jeśli strzałkowa bez wyraźnej odpowiedzi):</b> ślizg boczny w staniu L i P (ważne przy skłonności do prawego zgięcia bocznego).</li><li><b>Testy statyczne (kluczowe przy Twoim wywiadzie):</b> 1–2 min siadu zgarbionego vs wyprostnego oraz stania swobodnego — sprawdź, co realnie prowokuje i co daje ulgę.</li><li><b>Reguła bezpieczeństwa i porzucenia:</b> utrwalona peryferalizacja natychmiast kończy dany kierunek. Ruch preferowany zostaw w rozgrzewce tylko wtedy, gdy daje powtarzalną ulgę — porzuć go po 3–4 sesjach bez korzyści.</li></ul>
     </div>
     <div><h3>2. Przesiew kulszowo-goleniowych i punkt startowy (10 min)</h3>
-     <ul class="t"><li><b>Test Slump (30 s):</b> sprawdź w siadzie ze zgięciem tułowia, czy dodanie zgięcia szyi lub grzbietowego stopy wyraźnie zmienia ciągnięcie z tyłu uda. Jeśli tak — szanuj komponent nerwowy i nie rozciągaj na siłę w bólu.</li><li><b>Test próbny bez obciążenia:</b> wykonaj po 5 powtórzeń płytkiego <b>Cossack squata</b> i statycznego <b>Split squata</b> (oznacz długość kroku) — zanotuj, która strona jest słabsza lub sztywniejsza.</li><li><b>Prosta higiena w pracy (bez przymusu rytuałów core):</b> koci grzbiet 1×8 dla komfortu oraz krótka zmiana pozycji / wstanie na 1–2 min co 30–45 min siedzenia.</li></ul>
+     <ul class="t"><li><b>Test Slump (30 s):</b> sprawdź w siadzie ze zgięciem tułowia, czy dodanie zgięcia szyi lub grzbietowego stopy wyraźnie zmienia ciągnięcie z tyłu uda. Jeśli tak — szanuj komponent nerwowy i nie rozciągaj na siłę w bólu.</li><li><b>Test próbny bez obciążenia:</b> wykonaj po 5 powtórzeń płytkiego <b>Cossack squata</b>, statycznego <b>Split squata</b> (oznacz długość kroku) oraz sprawdź <b>maksymalną liczbę pełnych wspięć na palce jednonóż L i P</b> (baza dla łydki/Achillesa do porównania w Tyg. 8).</li><li><b>Prosta higiena w pracy (bez przymusu rytuałów core):</b> koci grzbiet 1×8 dla komfortu oraz krótka zmiana pozycji / wstanie na 1–2 min co 30–45 min siedzenia.</li></ul>
      <div class="vids"><a href="https://www.youtube.com/watch?v=HFGfP84uwEo" target="_blank" rel="noopener"><svg class="ic f" viewBox="0 0 24 24" aria-hidden="true"><polygon points="6,4 20,12 6,20"/></svg> Test Slump · Physiotutors</a><a href="https://www.youtube.com/watch?v=uNMTbxi0e4Y" target="_blank" rel="noopener"><svg class="ic f" viewBox="0 0 24 24" aria-hidden="true"><polygon points="6,4 20,12 6,20"/></svg> Koci grzbiet · Movement As Medicine</a><a href="https://www.youtube.com/watch?v=PTwV9G4M84I" target="_blank" rel="noopener"><svg class="ic f" viewBox="0 0 24 24" aria-hidden="true"><polygon points="6,4 20,12 6,20"/></svg> Cossack squat (przywodziciele) · The Sustainable Training Method</a></div>
     </div>
    </div>
@@ -1320,8 +1322,9 @@ th{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:#93c5fd}
       <tr><td>Podciąganie na starym drążku</td><td>Drążek w klatce lub wyciąg górny KSG034 jako uzupełnienie objętości</td></tr>
       <tr><td>Wiosłowanie TRX → Landmine row 1R</td><td>Wiosłowanie z klatką opartą o ławkę KSG003, wyciąg dolny / face pull na KSG034</td></tr>
       <tr><td>RDL → Martwy ciąg z podłogi</td><td>Bez zmian — pełny standard olimpijski na macie 30 mm (RDL może wrócić jako uzupełnienie)</td></tr>
-      <tr><td>Wykrok statyczny (Split squat)</td><td>Przysiad bułgarski na ławce KSG003 lub ciężki split squat ze sztangą ze stojaków</td></tr>
-      <tr><td>Obwód 2×/tydz. (skakanka + KB)</td><td>Rowerek spinningowy magnetyczny / docelowo Concept2 RowErg (Strefa 1 i czysty krótki HIIT)</td></tr>
+      <tr><td>Wykrok statyczny → Przysiad bułgarski (na bumperach)</td><td>Przysiad bułgarski na ławce KSG003 lub ciężki split squat ze sztangą ze stojaków</td></tr>
+      <tr><td>Ab-wheel z kolan (do ściany → pełny)</td><td>Zostaje na stałe (progresja do dłuższego zakresu / pauzy / z obciążeniem lub ze stania)</td></tr>
+      <tr><td>Obwód 2×/tydz. (adaptacja → Vigorous: skakanka + step-up + KB)</td><td>Rowerek spinningowy magnetyczny / docelowo Concept2 RowErg (Strefa 1 i czysty krótki HIIT)</td></tr>
      </tbody>
     </table></div>
    </div>
@@ -1484,6 +1487,7 @@ const saveCfg=()=>C.writeJSON(C.KEYS.cfg,cfg);
 
 let SCH=null,schedDates={},dateToId={};
 const hasCirc=id=>!!(SCH&&SCH.circ[id]);
+const firstCirc=id=>!!(SCH&&SCH.firstCirc&&SCH.firstCirc[id]);
 function buildSchedule(){
  SCH=C.schedule(cfg);schedDates=SCH.date;dateToId=SCH.byDate;
  const s0=parseYMD(cfg.start),w0end=new Date(s0.getTime());w0end.setDate(w0end.getDate()-1);
@@ -1496,13 +1500,16 @@ const sdate=id=>schedDates[id]||parseYMD(cfg.start);
 
 // --- Dane planu + Kontekstowe listy wyboru obciążenia/oporu ---
 const TN={A:'Trening A',B:'Trening B'};
-const TD={A:'zawias · pchanie poziome · ciągnięcie pionowe · tułów L/P',B:'przysiad · pchanie pionowe · ciągnięcie poziome · jednonóż L/P'};
+const TD={A:'zawias · pchanie poziome · ciągnięcie pionowe · anty-wyprost (Ab-wheel)',B:'przysiad · pchanie pionowe · ciągnięcie poziome · jednonóż L/P'};
 const LOAD_PRESETS={
  none:null,
  bar:{lbl:'Ciężar (sztanga)',opts:['20 kg (gryf)','25 kg','30 kg','35 kg','40 kg','45 kg','50 kg','55 kg','60 kg','65 kg','70 kg','75 kg','80 kg','85 kg','87,5 kg']},
  lm:{lbl:'Talerz (landmine)',opts:['Pusty gryf','+5 kg','+10 kg','+15 kg','+20 kg','+25 kg','+30 kg','+35 kg','+40 kg']},
  kb:{lbl:'Kettlebell',opts:['KB 12 kg','KB 16 kg']},
  ssq1:{lbl:'Obciążenie',opts:['Masa ciała (BW)','KB 12 kg','KB 16 kg']},
+ bss:{lbl:'Obciążenie',opts:['Masa ciała (BW)','KB 12 kg','KB 16 kg','28 kg (KB 12+16 kg)']},
+ abw:{lbl:'Dystans / wariant',opts:['TRX fallout','Blisko ściany (~50–60 cm)','Średnio (~75–90 cm)','Daleko (~100+ cm)','Pełny z kolan (pauza 1 s)']},
+ calf:{lbl:'Obciążenie',opts:['Masa ciała (BW)','KB 12 kg','KB 16 kg']},
  band:{lbl:'Guma (4FIZJO)',opts:['Zielona (26–36 kg)','Fioletowa (17–26 kg)','Czarna (12–17 kg)','Czerwona (6–10 kg)','Żółta (1–5 kg)','Bez gumy (BW)']},
  push:{lbl:'Wariant',opts:['Podłoga (pauza 1 s)','Deficyt (2×10 kg)','Stopy wyżej','Z gumą na plecach','Podwyższenie','TRX']},
  trx:{lbl:'Linia stóp',opts:['Linia 1 (łatwiej)','Linia 2 (średnio)','Linia 3 (nisko)','Stopy pod kotwą']}
@@ -1525,13 +1532,20 @@ const V={
  pu:[Y+'Yd1grZkAark','Technika i błędy w pompkach · Squat University'],
  pl:[Y+'CiXcmPe-wXM','Podciąganie z gumą · Adrian Crowe'],
  sc:[Y+'Q1GjhRDAil0','Suitcase carry z KB · Rehab My Patient'],
+ abw1:[Y+'CxS10wcWq2s','Ab-wheel: technika i progresja od ściany · Citizen Athletics'],
+ abw2:['https://www.youtube.com/shorts/HysCHe-nTpA','Ab-wheel: ustawienie miednicy bez przeprostu · Squat University'],
  gs:[Y+'aNDUbH_Uv4g','Goblet squat · Zack Henderson'],
  lmsq:[Y+'_mfORB47xMs','Landmine squat · Ben Bruno'],
  lm2:[Y+'hhWFiVUdFQQ','Landmine press w półklęku · Train With Cuz'],
  lm1:[Y+'qPxvgth0dQQ','Landmine press stojąc · PureGym'],
  trx:[Y+'N_14s8zFOms','Wiosłowanie na TRX · Travis Tarrant'],
  lmrw:[Y+'GP3EJLg89Bo','Wiosłowanie landmine jednorącz · Horton Barbell'],
- ssq:[Y+'6P9S7flcKds','Wykrok statyczny (goblet split squat) · Horton Barbell']
+ ssq:[Y+'6P9S7flcKds','Wykrok statyczny (goblet split squat) · Horton Barbell'],
+ bss1:[Y+'iANV_6_2N_o','Przysiad bułgarski z kettlem (goblet) · Horton Barbell'],
+ bss2:[Y+'-4LVK1crLSw','Ustawienie stopy w przysiadzie bułgarskim · Squat University'],
+ calf:[Y+'4GTJRVAcSlQ','Wspięcia na palce jednonóż · Movement As Medicine'],
+ ham1:[Y+'8OR2CGSHL1s','Most na kulszowo-goleniowe (długa dźwignia) · Nottingham Physio'],
+ ham2:[Y+'ckOKTSnOCx0','Uginanie nóg w leżeniu na TRX · Live Lean TV']
 };
 
 const PREP=ab=>[
@@ -1540,11 +1554,11 @@ const PREP=ab=>[
  ...(ab==='A'
   ?['Band pull-apart z gumą, 1 × 15',
     'Płytki Cossack / boczne przenoszenie ciężaru bez obciążenia, 1 × 6 na stronę (przywodziciele) · <a href="'+V.cos[0]+'" target="_blank" rel="noopener">film</a>',
-    '2 krótkie serie wstępne RDL / martwego ciągu (pusty gryf → lekki ciężar)']
+    'Przygotowanie skokowe: sprężyste wspięcia obunóż z miękkim zejściem, 1 × 12 + 2 lekkie próbne podskoki (serie wstępne ze sztangą zrób dopiero po Mocy, przed A1)']
   :['Rotacja zewnętrzna barku z gumą na kotwie, 1 × 12 na stronę',
-    'Most biodrowy, 1 × 12',
+    'Kulszowo-goleniowe (oś kolanowa): most na długiej dźwigni (kolana 20–30°, pięty na bumperze) lub uginanie nóg na TRX, 2 × 8–10 · <a href="'+V.ham1[0]+'" target="_blank" rel="noopener">most</a> · <a href="'+V.ham2[0]+'" target="_blank" rel="noopener">TRX</a>',
     'Płytki Cossack / boczne przenoszenie ciężaru bez obciążenia, 1 × 6 na stronę (przywodziciele) · <a href="'+V.cos[0]+'" target="_blank" rel="noopener">film</a>',
-    '2 krótkie serie wstępne przysiadu (bez ciężaru → lekki ciężar)'])
+    '1 × 8 spokojnych przysiadów z masą ciała (serie wstępne z ciężarem zrób po Swingu, przed A1)'])
 ];
 
 // Pełny Atlas Ćwiczeń (używany w zakładce Ćwiczenia i skrótowo na Planie)
@@ -1578,18 +1592,18 @@ const INFO={
   w:['To zawias, nie przysiad — kolana lekko ugięte, biodra idą daleko w tył.','Kończ serię, gdy wyraźnie spada dynamika bioder lub pojawia się ciągnięcie w lędźwiach.','Nigdy nie zakładaj pasków.']
  },
  rdl:{
-  title:'RDL ze sztangą (Rumuński martwy ciąg)',cat:'A',group:'sila',stage:'Etap 1',pattern:'Zawias biodrowy (A1)',eq:'Gryf ODIN 20 kg + bumpery (+ opcjonalnie paski)',load:'bar',v:['rdl'],
-  steps:['Zdejmij gryf z ziemi czystym martwym ciągiem do pozycji stojącej, stopy na szerokość bioder, kolana minimalnie ugięte.','Cofaj biodra powoli w tył przez 2–3 sekundy, prowadząc gryf cały czas w kontakcie z udami i goleniami.','Zatrzymaj ruch w momencie, gdy biodra przestają się cofać (zwykle pod kolanami / połowa goleni — pełny kontrolowany rozciąg tyłu uda).','Wciśnij stopy w podłogę i wróć biodrami do pionu bez przeprostu w lędźwiach.'],
+  title:'RDL ze sztangą (Rumuński martwy ciąg)',cat:'A',group:'sila',stage:'Etap 1',pattern:'Zawias biodrowy (A1)',eq:'Gryf ODIN 20 kg + bumpery (+ paski od RPE 7)',load:'bar',v:['rdl'],
+  steps:['Przed 1. serią roboczą (po Mocy) zrób 2 krótkie serie wstępne: pusty gryf → lżejszy ciężar.','Zdejmij gryf z ziemi czystym martwym ciągiem do pozycji stojącej, stopy na szerokość bioder, kolana minimalnie ugięte.','Cofaj biodra powoli w tył przez 2–3 sekundy, prowadząc gryf cały czas w kontakcie z udami i goleniami.','Zatrzymaj ruch w momencie, gdy biodra przestają się cofać (zwykle pod kolanami / połowa goleni — pełny kontrolowany rozciąg tyłu uda), potem wciśnij stopy w podłogę i wróć do pionu bez przeprostu w lędźwiach.'],
   ext:'Zamknij biodrami drzwi za sobą, prowadząc gryf blisko po nogach.',
   cr:'Przejście na martwy ciąg z podłogi: 2 kolejne sesje 3 × 10 przy RPE ≤ 7 z pełnym komfortowym zakresem i brakiem pogorszenia L–S następnego dnia.',
-  w:['Tempo 2–3 s w dół buduje jednocześnie tolerancję rozciągania kulszowo-goleniowych (na 1. sesji T1 wejdź lekko i płynnie, bez długiej ekscentryki!).','Utrzymuj stały mały kąt w kolanach; gdy kolana jadą do przodu, ruch zamienia się w przysiad.','Jeśli szybciej męczą się prostowniki grzbietu niż tył uda — zmniejsz ciężar lub skróć serię.','Od RPE 7 śmiało używaj pasków (ochrona dłoni fizjoterapeuty).']
+  w:['Tempo 2–3 s w dół buduje tolerancję rozciągania kulszowo-goleniowych (na 1. sesji T1 wejdź lekko i płynnie, bez długiej ekscentryki!).','Z samych bumperów 5 i 10 kg złożysz skoki co 10 kg (20/30/40/50… kg); skoki co 2,5–5 kg wymagają drobnicy 1,25/2,5 kg.','Jeśli szybciej męczą się prostowniki grzbietu niż tył uda — zmniejsz ciężar lub skróć serię.','Od RPE 7 śmiało używaj pasków (ochrona dłoni fizjoterapeuty).']
  },
  dl:{
   title:'Martwy ciąg ze sztangą z podłogi',cat:'A',group:'sila',stage:'Etap 2',pattern:'Zawias biodrowy (A1)',eq:'Gryf ODIN 20 kg + bumpery 10 kg (Ø 45 cm)',load:'bar',v:['dl5','dlj'],
-  steps:['Podejdź tak, by gryf leżał dokładnie nad środkiem stopy (ok. 2–3 cm od goleni), stopy na szerokość bioder.','Pochyl się z prostymi rękami, złap gryf na szerokość barków, przybliż golenie do gryfu i wybierz luz w tulejach (klatka lekko w górę, pachy „ściśnięte”).','Odepchnij podłogę stopami — biodra i barki ruszają razem; gryf sunie przy samych nogach aż do wyprostu.','Odkładaj sztangę kontrolowanie zawiasem w tył aż do pełnego spoczynku na macie (bez odbijania).'],
-  ext:'Odepchnij podłogę stopami, trzymając gryf cały czas przy piszczelach.',
+  steps:['Po Mocy zrób 2 krótkie serie wstępne; podejdź tak, by gryf leżał nad środkiem stopy (2–3 cm od goleni), stopy na szerokość bioder.','Pochyl się z prostymi rękami, złap gryf na szerokość barków, przybliż golenie do gryfu i wybierz luz w tulejach (klatka lekko w górę, pachy „ściśnięte”).','Odepchnij podłogę stopami — biodra i barki ruszają razem; gryf sunie przy samych nogach aż do wyprostu bez przeprostu w lędźwiach.','Odkładaj sztangę kontrolowanie zawiasem w tył przez ~2 s aż do pełnego spoczynku na macie (utrzymuje fazę ekscentryczną kulszowo-goleniowych, bez odbijania).'],
+  ext:'Odepchnij podłogę stopami i odkładaj kontrolowanie zawiasem przez 2 s.',
   cr:'Progresuj ciężar od 40 kg (pełnowymiarowe 10-tki Ø 45 cm) po domknięciu 8 powt. we wszystkich seriach przy docelowym RPE.',
-  w:['Nie szarp sztangi z ziemi — najpierw słyszalnie wybierz luz w tulejach.','Koniec serii wyznacza utrata uzgodnionego toru, szarpnięcie albo narastający ból — nagłe załamanie pozycji kończy serię.','Paski dopuszczalne od RPE 7; przy samych 5-tkach na gryfie (Ø 39 cm) nie zrzucaj sztangi.']
+  w:['Nie puszczaj sztangi w dół — kontrolowany 2-sekundowy powrót zawiasem chroni zysk rozciągowy z Etapu 1 (RDL).','Bez drobnicy 1,25/2,5 kg skok z 40 na 50 kg (+25%) jest duży — zanim dołożysz 10 kg, domknij pewnie pełne 8 powt. z zapasem (RPE 7).','Paski dopuszczalne od RPE 7; przy samych 5-tkach na gryfie (Ø 39 cm) nie zrzucaj sztangi.']
  },
  pu:{
   title:'Pompki z pauzą 1 s',cat:'A',group:'sila',stage:'Etap 1',pattern:'Pchanie poziome (A2)',eq:'Mata 30 mm (lub podwyższenie / TRX)',load:'push',v:['pu'],
@@ -1607,17 +1621,31 @@ const INFO={
  },
  pl:{
   title:'Podciąganie na drążku (z gumą 4FIZJO / bez)',cat:'A',group:'sila',stage:'Etap 1–2',pattern:'Ciągnięcie pionowe (B1)',eq:'Drążek ścienny + guma Power Band 4FIZJO',load:'band',v:['pl'],
-  steps:['Zaciśnij wybraną gumę 4FIZJO pewnie na środku drążka i włóż stabilnie stopę (lub kolano) w pętlę.','Zacznij z pełnego zwisu z aktywnymi barkami (ściągnij lekko barki w dół od uszu), chwyt u nasady palców.','Przyciągnij klatkę w stronę drążka, prowadząc łokcie w dół i lekko przed siebie, aż broda przejdzie nad drążek.','Opuść się kontrolowanie przez 2 s do pełnego wyprostu rąk przed kolejnym powtórzeniem.'],
+  steps:['Zaciśnij wybraną gumę 4FIZJO pewnie na środku drążka i włóż stabilnie stopę (lub kolano) w pętlę.','Zacznij z pełnego zwisu z aktywnymi barkami (ściągnij lekko barki w dół od uszu), chwyt u nasady palców.','Przyciągnij klatkę w stronę drążka, prowadząc łokcie w dół i lekko przed siebie, aż broda przejdzie nad drążek.','Opuść się kontrolowanie przez 2 s do pełnego wyprostu rąk przed kolejnym powtórzeniem (pełna przerwa 2 min).'],
   ext:'Przyciągnij klatkę w stronę drążka i opuść się kontrolowanie do pełnego zwisu.',
   cr:'Przejście na cieńszą gumę / bez gumy: 2 kolejne sesje po 6 pełnych powtórzeń we wszystkich seriach przy RPE ≤ 7.',
-  w:['Zapisuj zawsze dokładny kolor gumy 4FIZJO — inaczej dawka jest nieporównywalna.','Przed 1. serią sprawdź mocowanie drążka do ściany i pewne zaczepienie gumy pod stopą.','Nie wyciągaj szyi nad drążek i nie bujaj nogami — lepiej zrobić mniej powtórzeń czysto.']
+  w:['Zapisuj zawsze dokładny kolor gumy 4FIZJO — inaczej dawka jest nieporównywalna.','W parze z Ab-wheelem nie męczysz chwytu między seriami — zachowaj pełne 2 min przerwy po parze.','Nie wyciągaj szyi nad drążek i nie bujaj nogami — lepiej zrobić mniej powtórzeń czysto.']
+ },
+ abw1:{
+  title:'Ab-wheel z kolan do ściany (lub TRX fallout)',cat:'A',group:'sila',stage:'Etap 1',pattern:'Kontrola anty-wyprostna L–S (B2)',eq:'Kółko Ab-wheel + mata/podkładka + ściana jako ogranicznik (lub TRX)',load:'abw',v:['abw1','abw2'],
+  steps:['Uklęknij na miękkiej podkładce w oznaczonej taśmą odległości od ściany (start ~50–60 cm — ściana blokuje kółko zanim wpadniesz w przeprost lędźwi!).','Podwiń delikatnie miednicę (żebra ściągnięte w dół do miednicy, pośladki lekko napięte) i wyprostuj łokcie.','Wyjedź biodrami i rękami jednocześnie w przód aż kółko lekko dotknie ściany — tułów pozostaje jak sztywna deska bez zapadania L–S.','Wróć płynnie, „ciągnąc” kółko brzuchem i biodrami, nie samym cofaniem pośladków w tył. Jeśli dźwignia jest za duża — zrób TRX fallout stojąc pod kątem.'],
+  ext:'Wyjedź biodrami i kółkiem razem do ściany, trzymając żebra przy miednicy.',
+  cr:'Przejście na pełny Ab-wheel z kolan: 2 kolejne sesje 3 × 10 z dystansu średniego (~75–90 cm) przy RPE ≤ 7, bez przeprostu i bez pogorszenia L–S po 24 h.',
+  w:['Główna zmienna dawki to odległość kolan od ściany — oznacz ją taśmą na macie i zapisz w polu wariantu!','Natychmiast zakończ serię, jeśli lędźwie zaczynają się zapadać w łuk lub czujesz ciągnięcie w krzyżu zamiast pracy brzucha.','Nie obciąża chwytu jak Suitcase carry — w superserii z Podciąganiem dłonie i przedramiona odpoczywają.']
+ },
+ abw2:{
+  title:'Ab-wheel z kolan (pełny zakres, pauza 1 s)',cat:'A',group:'sila',stage:'Etap 2',pattern:'Kontrola anty-wyprostna L–S (B2)',eq:'Kółko Ab-wheel + miękka podkładka pod kolana',load:'abw',v:['abw1','abw2'],
+  steps:['Uklęknij dalej od ściany (~100+ cm lub bez ogranicznika), ustaw podwiniętą miednicę, żebra w dół i proste ręce.','Wyjedź powoli (2 s) z biodrami i ramionami razem do najdalszego punktu, w którym utrzymujesz w 100% neutralne lędźwie.','Zatrzymaj kółko na 1 sekundę czystej pauzy w pełnym napięciu (bez zapadania w krzyżu!).','Wróć kontrolowanie w górę, pilnując by biodra wracały przed ramionami dopiero w końcówce ruchu.'],
+  ext:'Zatrzymaj kółko na 1 sekundę z napiętym brzuchem i wróć bez ugięcia w lędźwiach.',
+  cr:'Progresuj długość wyjazdu (do pełnego zakresu z kolan z pauzą 1–2 s); na kolejne bloki możesz wydłużać tempo lub dokładać lekki opór gumy.',
+  w:['Nie gonisz za „dotknięciem nosem podłogi” kosztem przeprostu L–S — zakres wyznacza kontrola miednicy.','Szczególnie wartościowe przy nietolerancji długiego stania (wzmacnia przednią ścianę brzucha w wydłużeniu przeciw hiperlordozie).','Kończ serię przy pierwszym sygnale przejęcia obciążenia przez odcinek L–S.']
  },
  sc:{
-  title:'Suitcase carry (marsz walizkowy KB)',cat:'A',group:'sila',stage:'Etap 1–2',pattern:'Stabilizacja boczna L/P (B2)',eq:'Kettlebell 16 kg (lub 12 kg)',load:'kb',v:['sc'],
-  steps:['Podnieś kettlę z podłogi zawiasem jednorącz (zawsze zacznij od słabszej strony!).','Ustaw tułów idealnie pionowo — barki i biodra na równym poziomie, wolna ręka luźno w bok dla balansu.','Idź spokojnym, równym krokiem po macie przez 30–50 s, nie przechylając się w żadną stronę.','Odłóż kettlę zawiasem, odpocznij 15 s i wykonaj dokładnie ten sam czas na drugą stronę.'],
+  title:'Suitcase carry (marsz walizkowy KB · w obwodach)',cat:'A',group:'sila',stage:'Obwód',pattern:'Stabilizacja boczna L/P',eq:'Kettlebell 12 → 16 kg',load:'kb',v:['sc'],
+  steps:['Podnieś kettlę z podłogi zawiasem jednorącz (zawsze zacznij od słabszej strony!).','Ustaw tułów idealnie pionowo — barki i biodra na równym poziomie, wolna ręka luźno w bok dla balansu.','Idź spokojnym, równym krokiem po macie przez 20–30 s w obwodzie, nie przechylając się w żadną stronę.','Zmień rękę i powtórz ten sam czas na drugą stronę.'],
   ext:'Idź tak, jakbyś niósł pełną szklankę na czubku głowy.',
-  cr:'Progresuj czas 30 → 40 → 50 s na stronę; w Etapie 2 możesz dodać wolny marsz z wyraźnym uniesieniem kolana.',
-  w:['Zawsze zaczynaj od słabszej strony i zapisuj L oraz P osobno.','Nie przechylaj się ani w stronę kettla, ani w nadkorekcję w drugą stronę — raz na 2 tygodnie nagraj 10 s od przodu (ważne przy prawym zgięciu bocznym).','Bez pasków — przy okazji bezpiecznie trenujesz chwyt.']
+  cr:'W tym planie marsz walizkowy pracuje 2×/tydz. w obwodach (12 → 16 kg) — w Tyg. 5–7 możesz przejść na oburęczny farmers walk (12 + 16 kg = 28 kg ze zmianą rąk).',
+  w:['Nie przechylaj się ani w stronę kettla, ani w nadkorekcję w drugą stronę (ważne przy prawym zgięciu bocznym).','Bez pasków — bezpiecznie trenuje chwyt w dni obwodowe bez psucia podciągania.']
  },
  gs:{
   title:'Goblet squat z kettlebell',cat:'B',group:'sila',stage:'Etap 1',pattern:'Przysiad (A1)',eq:'Kettlebell 16 kg',load:'kb',v:['gs'],
@@ -1634,17 +1662,17 @@ const INFO={
   w:['100% symetryczny przysiad bez zarzutu sztangi i bez klatki — idealny zamiennik do czasu KSG037.','Zawsze zakładaj zacisk na tuleję przed podniesieniem.','Trzymaj końcówkę z dala od wyremontowanej ściany przy świetliku.']
  },
  lmp1:{
-  title:'Landmine press 1R w półklęku',cat:'B',group:'sila',stage:'Etap 1',pattern:'Pchanie pionowe 1R (A2)',eq:'Gryf ODIN w narożniku + skoki co 5 kg',load:'lm',v:['lm2'],
+  title:'Landmine press 1R w półklęku',cat:'B',group:'sila',stage:'Etap 1',pattern:'Pchanie pionowe 1R (A2)',eq:'Gryf ODIN w narożniku + talerze (lub drobnica)',load:'lm',v:['lm2'],
   steps:['Uklęknij na miękkiej podkładce na nodze PO STRONIE RĘKI PCHAJĄCEJ; przednia stopa stabilnie na macie (kolano 90°).','Zawsze zaczynaj od słabszej ręki: oprzyj koniec tulei przy barku, napnij pośladek nogi klęczącej i ściągnij żebra w dół.','Wypchnij gryf płynnie w górę i w przód po naturalnym łuku, na końcu pozwalając łopatce lekko sięgnąć naprzód.','Opuść kontrolowanie do barku bez odchylania się w tył i powtórz tyle samo powtórzeń mocniejszą ręką.'],
   ext:'Wypchnij koniec gryfu w górę i w przód do zaznaczonego punktu.',
   cr:'Przejście na Landmine press stojąc w wykroku: 2 kolejne sesje 3 × 10/str przy RPE ≤ 7 bez przeprostu lędźwi.',
-  w:['Półklęk stabilizuje miednicę i nie pozwala „oszukiwać” przeprostem lędźwi.','Zaczynaj od słabszej strony i nie rób więcej powtórzeń mocniejszą.','Skok ciężaru na pojedynczej tulei to tylko 5 kg (pusty gryf → +5 → +10 kg).']
+  w:['Półklęk stabilizuje miednicę i nie pozwala „oszukiwać” przeprostem lędźwi.','Zaczynaj od słabszej strony i nie rób więcej powtórzeń mocniejszą.','Uwaga na dźwignię: pusty ODIN daje w dłoni ok. 9–10 kg, a talerz +5 kg dokłada ~4,25 kg (+45% skoku!). Zanim dokupisz drobnicę 1,25/2,5 kg, krokiem pośrednim jest chwyt ~10 cm niżej na tulei lub wolne opuszczanie 3 s.']
  },
  lmp2:{
-  title:'Landmine press 1R stojąc w wykroku',cat:'B',group:'sila',stage:'Etap 2',pattern:'Pchanie pionowe 1R (A2)',eq:'Gryf ODIN w narożniku + skoki co 5 kg',load:'lm',v:['lm1'],
+  title:'Landmine press 1R stojąc w wykroku',cat:'B',group:'sila',stage:'Etap 2',pattern:'Pchanie pionowe 1R (A2)',eq:'Gryf ODIN w narożniku + talerze',load:'lm',v:['lm1'],
   steps:['Stań w lekkim wykroku ze stopą PRZECIWNĄ do ręki pchającej z przodu, stopy na szerokość bioder (jak na torach).','Ustaw żebra nad miednicą, złap końcówkę tulei przy barku (zawsze od słabszej strony).','Wypchnij gryf w górę i w przód po łuku bez rotowania tułowia i bez wyginania pleców w tył.','Opuść kontrolowanie do barku; powtórz dokładnie tę samą liczbę powtórzeń drugą ręką.'],
   ext:'Wypchnij koniec gryfu w górę i w przód, trzymając żebra nad miednicą.',
-  cr:'Dokładaj po 5 kg na tuleję po domknięciu 10 powtórzeń na słabszą stronę przy docelowym RPE.',
+  cr:'Dokładaj ciężar na tuleję (2,5 kg z drobnicą lub 5 kg) po domknięciu 10 powtórzeń na słabszą stronę przy docelowym RPE.',
   w:['Kończ serię, gdy tułów zaczyna się odchylać lub skręcać za ręką.','Zapisuj lewą i prawą rękę osobno.','Stopy na szerokość bioder — nie stawiaj jednej przed drugą jak na linie.']
  },
  trx:{
@@ -1655,80 +1683,122 @@ const INFO={
   w:['Zatrzymuj łokcie przy linii tułowia — nie cofaj ich mocno za plecy (chroni przednią torebkę barku).','Im bliżej kotwy ustawisz pięty (Linia 1 → 2 → 3), tym trudniejsze ćwiczenie.','Biodra pozostają w jednej linii — nie wypychaj brzucha w górę podczas przyciągania.']
  },
  lmrw:{
-  title:'Wiosłowanie landmine 1R z podparciem',cat:'B',group:'sila',stage:'Etap 2',pattern:'Ciągnięcie poziome 1R (B1)',eq:'Gryf ODIN w narożniku + skoki co 5 kg (+ opcjonalnie pasek)',load:'lm',v:['lmrw'],
-  steps:['Stań bokiem obok przedniej tulei gryfu w stabilnym wykroku, wolną rękę mocno oprzyj o przednie udo (odciąża lędźwie!).','Złap końcówkę tulei słabszą ręką (możesz założyć pasek, jeśli chwyt ogranicza serię przed plecami).','Prowadź łokieć w stronę biodra aż znajdzie się na linii tułowia, bez skręcania klatki piersiowej.','Opuść ciężar kontrolowanie do pełnego rozciągnięcia ramienia w dole i powtórz.'],
+  title:'Wiosłowanie landmine 1R z podparciem',cat:'B',group:'sila',stage:'Etap 2',pattern:'Ciągnięcie poziome 1R (B1)',eq:'Gryf ODIN w narożniku + mniejsze bumpery 5 kg (Ø 39 cm) + pasek',load:'lm',v:['lmrw'],
+  steps:['Załóż na tuleję mniejsze bumpery 5 kg (Ø 39 cm, aż do +20 kg — większe 10-tki Ø 45 cm skracają zakres ruchu, a przy okazji zostają wolne pod Przysiad bułgarski w B2!).','Stań bokiem obok przedniej tulei gryfu w stabilnym wykroku, wolną rękę mocno oprzyj o przednie udo (odciąża lędźwie!).','Złap końcówkę tulei słabszą ręką (lub załóż pasek, jeśli chwyt ogranicza serię) i prowadź łokieć w stronę biodra aż do linii tułowia, bez skręcania klatki piersiowej.','Opuść ciężar kontrolowanie do pełnego rozciągnięcia ramienia w dole i powtórz.'],
   ext:'Prowadź łokieć w stronę biodra bez skrętu tułowia.',
-  cr:'Dokładaj po 5 kg po domknięciu 12 powt. na słabszą stronę przy docelowym RPE.',
-  w:['Mocne podparcie wolnej dłoni na udzie izoluje plecy i chroni odcinek L–S.','Zatrzymuj łokieć na linii tułowia — bez szarpania z bioder i bez rotacji klatki.','Zaczynaj od słabszej strony i zapisuj L/P osobno.']
+  cr:'Dokładaj po 5 kg (4×5 kg = +20 kg na małych talerzach; powyżej możesz założyć pasek/rączkę za 10-tką) po domknięciu 12 powt. na słabszą stronę przy docelowym RPE.',
+  w:['Ładuj 5-tki Ø 39 cm — pełnowymiarowy bumper 10 kg (Ø 45 cm) uderza wcześniej o ziemię i o żebra.','Mocne podparcie wolnej dłoni na udzie izoluje plecy i chroni odcinek L–S.','Zatrzymuj łokieć na linii tułowia; zaczynaj od słabszej strony i zapisuj L/P osobno.']
  },
  ssq:{
   title:'Wykrok statyczny (Split squat)',cat:'B',group:'sila',stage:'Etap 1',pattern:'Jednonóż L/P (B2)',eq:'Masa ciała → KB 12 → KB 16 kg goblet + taśma na macie',load:'ssq1',v:['ssq'],
   steps:['Oznacz taśmą długość kroku na macie; ustaw stopy na szerokość bioder (jak na torach, nie w jednej linii), zaczynając od słabszej nogi z przodu.','Opuść tylne kolano pionowo w dół w tempie 2 s do delikatnego muśnięcia maty (bez odbicia).','Wciśnij całą przednią stopę w podłogę i wstań płynnie do wyprostu, utrzymując kolano w osi stopy.','Po zakończeniu serii na słabszą nogę wykonaj dokładnie tyle samo powtórzeń na drugą.'],
   ext:'Opuść tylne kolano pionowo w dół i wciśnij przednią stopę w podłogę.',
-  cr:'Progresja: masa ciała → KB 12 → KB 16 goblet. Po 2 sesjach 3 × 10/str z KB 16 (RPE ≤ 7) przejdź na Landmine split squat.',
+  cr:'Progresja: masa ciała → KB 12 → KB 16 goblet. Po 2 sesjach 3 × 10/str z KB 16 (RPE ≤ 7) przejdź na Przysiad bułgarski (na stosie bumperów).',
   w:['Na 1. sesji T1 wejdź samą masą ciała (ochrona przed ostrym DOMS pośladków i czworogłowych!).','Wyjście przedniego kolana przed linię palców jest fizjologiczne i bezpieczne — pilnuj tylko, by nie uciekało do środka.','Stała długość kroku pozwala porównywać sesje.']
  },
+ bss:{
+  title:'Przysiad bułgarski (tylna stopa na bumperach)',cat:'B',group:'sila',stage:'Etap 2',pattern:'Jednonóż L/P (B2)',eq:'Stos 3–4 bumperów 10 kg (18–24 cm) + BW / KB 12 / KB 16 kg goblet',load:'bss',v:['bss1','bss2'],
+  steps:['Ułóż płasko stos 3–4 wolnych bumperów 10 kg (wysokość 18–24 cm — stabilna gumowa platforma, nie ruszasz sztangi z B1!). Oznacz taśmą pozycję przedniej stopy.','Oprzyj grzbiet tylnej stopy na stosie bumperów, ustaw stopy na szerokość bioder (jak na torach), zacznij od słabszej nogi z przodu.','Opuść tylne kolano pionowo w dół w tempie 2 s (tułów pionowo pod czworogłowy lub lekko pochylony pod pośladek — trzymaj stały kąt!).','Wciśnij całą przednią stopę w matę i wstań płynnie bez odepchnięcia tylną nogą.'],
+  ext:'Opuść tylne kolano pionowo w dół i wciśnij całą przednią stopę w matę.',
+  cr:'Progresuj: BW → KB 12 kg → KB 16 kg goblet → 2×KB (12+16 kg = 28 kg w dłoniach ze zmianą stron w połowie lub co serię).',
+  w:['Wysokość 18–24 cm (3–4 bumpery 10 kg) mieści się idealnie w oknie 20–30 cm i nie wymusza przeprostu lędźwi tylną nogą.','Działa w pełnej superserii z Landmine row 1R (na gryfie pracują 5-tki, 10-tki leżą pod stopą — oszczędzasz ~10 min sesji!).','Zawsze zaczynaj od słabszej nogi i zapisuj L/P osobno.']
+ },
  ssq2:{
-  title:'Landmine split squat (lub wykrok w tył KB 16)',cat:'B',group:'sila',stage:'Etap 2',pattern:'Jednonóż L/P (B2)',eq:'Gryf ODIN w narożniku (+5…+25 kg) lub KB 16 kg',load:'lm',v:['ssq','lmsq'],
-  steps:['Ustaw tę samą oznaczoną taśmą długość kroku i szerokość bioder; trzymaj końcówkę gryfu symetrycznie oburącz przy klatce.','Zaczynaj od słabszej nogi z przodu; opuść tylne kolano pionowo w dół w tempie 2 s do lekkiego dotknięcia maty.','Wciśnij przednią stopę w podłogę i wróć do pionu, utrzymując neutralny tułów bez bujania na boki.','Alternatywnie (jeśli chcesz element hamowania): wykrok w tył z KB 16 kg w chwycie goblet.'],
+  title:'Landmine split squat (wariant archiwalny)',cat:'B',group:'sila',stage:'Etap 2',pattern:'Jednonóż L/P (B2)',eq:'Gryf ODIN w narożniku (+5…+25 kg)',load:'lm',v:['ssq','lmsq'],
+  steps:['Ustaw oznaczoną taśmą długość kroku i szerokość bioder; trzymaj końcówkę gryfu symetrycznie oburącz przy klatce.','Zaczynaj od słabszej nogi z przodu; opuść tylne kolano pionowo w dół w tempie 2 s do lekkiego dotknięcia maty.','Wciśnij przednią stopę w podłogę i wróć do pionu.'],
   ext:'Opuść tylne kolano pionowo w dół, trzymając gryf symetrycznie przy klatce.',
   cr:'Dokładaj po 5 kg na tuleję po domknięciu 10 powt. na słabszą nogę przy docelowym RPE.',
-  w:['Trzymanie gryfu oburącz przy klatce eliminuje asymetrię obciążenia tułowia i daje skoki co 5 kg.','Zawsze zaczynaj od słabszej nogi i zapisuj L/P osobno.','Zakładaj zacisk przed każdą serią.']
+  w:['Zawsze zaczynaj od słabszej nogi i zakładaj zacisk przed każdą serią.']
+ },
+ calf1:{
+  title:'Wspięcia na palce jednonóż (z krawędzi bumpera)',cat:'AB',group:'sila',stage:'Etap 1',pattern:'Kompleks łydki i ścięgna Achillesa (C1)',eq:'Leżący bumper 10 kg (6 cm) + ściana (tylko opuszki palców)',load:'calf',v:['calf'],
+  steps:['Stań przodostopiem jednej nogi na krawędzi płaskiego bumpera 10 kg (6 cm); opuszki palców jednej dłoni oprzyj lekko o ścianę wyłącznie dla równowagi.','Prowadź nacisk przez podstawę palucha i drugiego palca (nie uciekaj na boczną krawędź stopy!), kolano utrzymuj prosto bez przeprostu.','Wepchnij podłoże wolno (2–3 s) do pełnej wysokości wspięcia, zatrzymaj na 1 s u góry i opuść piętę w 2–3 s w dół do pełnego kontrolowanego rozciągnięcia.','Wykonaj tę samą liczbę powtórzeń na drugą nogę (zawsze od słabszej strony; 2 serie, przerwa 60 s — tylko w dzień bez obwodu skakankowego!).'],
+  ext:'Popchnij podłoże przez podstawę palucha do pełnej wysokości i wolno opuść piętę.',
+  cr:'Przejście na wspięcia z kettlebell: 2 kolejne sesje 2 × 15/nogę w pełnej wysokości przy RPE ≤ 7 i bez porannej sztywności Achillesa.',
+  w:['Koniec serii wyznacza wyraźna utrata pełnej wysokości wspięcia — nie rób szybkich „pół-podskoków” z odbicia.','Nie podciągaj się ręką o ścianę (ukryta regresja dawki).','Buduje tolerancję ścięgna piętowego pod 2 sesje skakanki w tygodniu bez dokładania zmęczenia w dni obwodowe.']
+ },
+ calf2:{
+  title:'Wspięcia jednonóż z kettlebell (HSR)',cat:'AB',group:'sila',stage:'Etap 2',pattern:'Kompleks łydki i ścięgna Achillesa (C1)',eq:'Leżący bumper 10 kg (6 cm) + KB 12 → 16 kg (w ręce po stronie nogi ćwiczącej)',load:'calf',v:['calf'],
+  steps:['Weź kettlebell 12 lub 16 kg w rękę PO STRONIE NOGI ĆWICZĄCEJ; drugą dłonią delikatnie dotknij ściany opuszkami dla równowagi.','Stań na krawędzi bumpera 10 kg (ciężar przez I i II głowę śródstopia), kolano utrzymuj stabilnie wyprostowane.','Wykonuj ciężkie, wolne wspięcia (tempo 2–3 s w górę + 2–3 s w dół) w pełnym zakresie — 2 serie po 8–12 powt. na nogę, przerwa 60 s.','Zaczynaj od słabszej nogi i zapisuj L/P osobno.'],
+  ext:'Popchnij podłoże powoli do pełnej wysokości przez podstawę palucha.',
+  cr:'Gdy 2 × 12/nogę z KB 12 kg ma RPE ≤ 7 i pełną wysokość — przejdź na KB 16 kg (przy bólu przyczepu Achillesa pracuj od poziomu podłogi w górę zamiast ze stopnia).',
+  w:['Wolne tempo bez odbicia na dole (HSR) — skoki sprężyste robisz osobno w obwodzie i w Mocy.','Jeżeli po 24 h pojawia się narastająca poranna sztywność Achillesa — zmniejsz ciężar lub skróć czas skakanki w tygodniu.']
  }
 };
 
-const ATLAS_ORDER=['snap','bj','dsw','sw','rdl','dl','pu','pud','pl','sc','gs','lmsq','lmp1','lmp2','trx','lmrw','ssq','ssq2'];
+const ATLAS_ORDER=['snap','bj','dsw','sw','rdl','dl','pu','pud','pl','abw1','abw2','gs','lmsq','lmp1','lmp2','trx','lmrw','ssq','bss','calf1','calf2'];
 
 const COOL='<b>Opcjonalne wyciszenie (2–3 min):</b> leżenie tyłem na macie z ugiętymi kolanami (stopy na macie lub łydki na podwyższeniu) — spokojny wdech nosem (~4 s), luźny wydłużony wydech (~6–8 s). Łagodne zejście z obrotów i komfort L–S, szczególnie przy treningu wieczorem.';
-const COND=(w,circ,fluentSwing)=>{
- if(!circ)return{
+const COND=P=>{
+ if(!P.hasCirc)return{
   circ:null,
-  n:'Bez obwodu udarowego (regeneracja łydek i Achillesa)',
+  tag:'regeneracja + C1 łydki',
+  n:'Bez obwodu udarowego (siła + 2 serie C1 na łydkę/Achillesa)',
   items:[
-   'Dziś <b>sama siła + moc</b> (ok. 50–55 min) — dzięki temu skakanka wchodzi tylko 2×/tydz. z odstępem ≥72–96 h.',
+   'Dziś <b>siła + moc + 2 szybkie serie wspięć jednonóż C1</b> (ok. 50–55 min) — skakanka wchodzi tylko 2×/tydz. z odstępem ≥72 h.',
+   '<b>Tło wydolnościowe (WHO):</b> w 1 dzień nietreningowy (np. dzień wolny w weekend) dorzuć <b>25–35 min żwawego, ciągłego marszu lub lekkiego truchtu</b> na zewnątrz — w połączeniu z 2 obwodami w piwnicy i ~8 tys. kroków/dzień buduje realną pojemność tlenową.',
    '<b>Opcjonalne rozciąganie (4–5 min, pod tolerancję zakresu, nie na DOMS):</b> kulszowo-goleniowe i przywodziciele 2 × 30 s na stronę do umiarkowanego napięcia, bez bólu (pomiń, jeśli Slump wykazał komponent nerwowy).',
    COOL
   ]
  };
- if(w<=2)return{
-  circ:'w12',
-  n:'Obwód tlenowy · Strefa 1 (&lt;VT1) · 15 min (5 rund × 3 min)',
+ if(P.circ==='w_dl')return{
+  circ:'w_dl',
+  tag:'Deload · 12 min',
+  n:'Obwód Deload · Strefa 1 (&lt;VT1) · 12 min (4 rundy × 3 min)',
   items:[
-   '<b>Zasada intensywności:</b> test mowy, czyli cały czas mówisz pełnymi zdaniami. Złap 2–3 min oddechu po sile i ruszaj płynnie bez przerw między rundami.',
-   '<b>Min 1 — Skakanka:</b> 20 s lekkiej skakanki + 40 s spokojnego marszu (~150–200 kontaktów/sesję; przy plątaniu linki: pajacyki krokowe).',
-   '<b>Min 2 — Ruch nóg bez udaru:</b> 40 s marszu z wysokim kolanem / rytmicznego stepowania / lekkiego shadowboxingu + 20 s marszu.',
-   '<b>Min 3 — Lekki KB 12 kg:</b> spokojny marsz po przekątnej maty (20 s lewa + 20 s prawa + 20 s marszu bez ciężaru).',
+   '<b>Prawdziwy deload dla Achillesa i układu nerwowego:</b> 4 lekkie rundy zamiast 5–6 (tylko 80 s skakanki = ~150 kontaktów), spokojne pełne zdania w teście mowy (RPE 11–12).',
+   '<b>Min 1 — Skakanka:</b> 20 s lekkiej skakanki + 40 s spokojnego marszu.',
+   '<b>Min 2 — Ruch bez udaru:</b> 40 s lekkiego marszu z wysokim kolanem / stepowania / shadowboxingu + 20 s marszu.',
+   '<b>Min 3 — Marsz walizkowy KB 12 kg:</b> 20 s lewa + 20 s prawa + 20 s luzu.',
    COOL
   ]
  };
- if(w<=4)return{
+ if(P.circ==='w12'){
+  const isRetest=P.w===8;
+  return{
+   circ:'w12',
+   tag:isRetest?'RETEST T1 vs T8 · 15 min':'Adaptacja · &lt;VT1 · 15 min',
+   n:isRetest?'RETEST wydolności (identyczny jak w T1!) · 15 min (5 rund × 3 min)':'Obwód Tyg. 1–2 · Adaptacja tlenowa (&lt;VT1) · 15 min (5 rund × 3 min)',
+   items:[
+    isRetest
+     ?'<b>Cel retestu (T1 vs T8):</b> wykonaj dokładnie ten sam spokojny obwód co w Tygodniu 1 i zapisz średnie tętno z opaski — wykres porówna je bezpośrednio z T1–T2 przy identycznej pracy zewnętrznej (jednocześnie jest to lekki bodziec deloadowy!).'
+     :'<b>Zasada intensywności:</b> test mowy — cały czas mówisz pełnymi zdaniami (RPE 11–13). Złap 2–3 min oddechu po sile i ruszaj płynnie bez przerw między rundami.',
+    '<b>Min 1 — Skakanka:</b> 20 s lekkiej skakanki + 40 s spokojnego marszu (~180–200 kontaktów/sesję; przy plątaniu linki: pajacyki krokowe).',
+    '<b>Min 2 — Ruch nóg bez udaru:</b> 40 s marszu z wysokim kolanem / rytmicznego stepowania / lekkiego shadowboxingu + 20 s marszu.',
+    '<b>Min 3 — Marsz walizkowy KB 12 kg (anty-zgięcie L/P):</b> spokojny marsz po przekątnej maty (20 s lewa + 20 s prawa + 20 s marszu bez ciężaru).',
+    COOL
+   ]
+  };
+ }
+ if(P.circ==='w34')return{
   circ:'w34',
-  n:'Obwód tlenowy · Strefa 1 (&lt;VT1) · 15 min (5 rund × 3 min)',
+  tag:'Przejściowy · RPE 13–14 · 15 min',
+  n:'Obwód Tyg. 3 · Przejściowy umiarkowany+ · 15 min (5 rund × 3 min)',
   items:[
-   '<b>Warunek wydłużenia skakanki:</b> brak narastającej porannej sztywności łydek/Achillesa po Tyg. 1–2 (jeśli jest sztywność — zostań na 20 s!). Kieruj się testem mowy.',
-   '<b>Min 1 — Skakanka:</b> 30 s skakanki + 30 s marszu (~250–300 kontaktów/sesję).',
-   '<b>Min 2 — Ruch nóg bez udaru:</b> 45 s marszu z wysokim kolanem / stepowania / shadowboxingu + 15 s marszu.',
-   '<b>Min 3 — Lekki KB 12 kg:</b> spokojny marsz po przekątnej maty (20 s lewa + 20 s prawa + 20 s marszu bez ciężaru).',
+   '<b>Warunek progresji:</b> brak narastającej sztywności Achillesa po T1–2 (łagodny wzrost skakanki o +25%: z 20 na 25 s). Tempo żwawsze (RPE 13–14, mowa nadal swobodna lub krótsze zdania).',
+   '<b>Min 1 — Skakanka:</b> 25 s równego rytmu + 25 s marszu (~230–250 kontaktów/sesję).',
+   '<b>Min 2 — Bez udaru (wysoki pobór tlenu):</b> 45 s naprzemiennych wejść (step-up) na stos 2 bumperów 10 kg (12 cm) lub żwawego shadowboxingu + 15 s marszu.',
+   '<b>Min 3 — Marsz walizkowy KB (12 → 16 kg):</b> 25 s lewa + 25 s prawa + 20 s marszu bez ciężaru.',
    COOL
   ]
  };
+ const is6=P.circ==='w58_6';
  return{
-  circ:'w58_5',
-  n:'Obwód tlenowy A+A · Strefa 1 (&lt;VT1) · 15–18 min (5–6 rund × 3 min)',
+  circ:P.circ,
+  tag:'Vigorous (WHO) · RPE 14–16 · '+(is6?'18':'15')+' min',
+  n:'Obwód Vigorous (krótki HIIT tlenowy) · '+(is6?'18 min (6 rund × 3 min)':'15 min (5 rund × 3 min)'),
   items:[
-   '<b>Zasada:</b> równe tętno i pełne zdania w teście mowy, bez „pompy” i bez psucia techniki swingu. Jeśli łydki są zmęczone — zostaw 30 s skakanki.',
-   '<b>Min 1 — Skakanka:</b> 30–40 s skakanki + 20–30 s marszu.',
-   '<b>Min 2 — Tlenowy swing KB (12 lub 16 kg):</b> tylko <b>6–8 czystych, dynamicznych powtórzeń (~15 s)</b> + 45 s spokojnego marszu (krótki zryw oszczędza lędźwie i trzyma technikę).',
-   ...(fluentSwing?[]:['<b>Dopóki w Treningu B jesteś na dead-stop swingu:</b> w minucie 2 zamiast płynnego swingu zrób spokojny marsz z KB 12 kg (20 s lewa + 20 s prawa), jak w Tyg. 3–4.']),
-   '<b>Min 3 — Ruch bez udaru i chwytu:</b> 45 s szybkiego marszu w miejscu / shadowboxingu / pajacyków krokowych + 15 s luzu.',
+   '<b>Strefa Vigorous (RPE 14–16 · 60–85% HRR · krótkie zdania):</b> wyższa gęstość pracy (130 s pracy / 50 s przerwy w rundzie) buduje VO2max 2× efektywniej czasowo wg WHO — przy <b>zerowym zginaniu zmęczonych lędźwi</b> (bez balistycznych swingów na koniec!) i bezpiecznym suficie skakanki 30 s.',
+   '<b>Min 1 — Podbicie tętna:</b> <b>30 s</b> żwawej skakanki + <b>15 s</b> krótkiego marszu do stosu bumperów (jeśli łydki sztywne rano — cofnij do 20 s).',
+   '<b>Min 2 — Bezudarowy silnik nóg:</b> <b>45 s</b> szybkiego naprzemiennego <b>step-upu na stos 2–3 bumperów 10 kg (12–18 cm)</b> lub dynamicznego shadowboxingu / pajacyków krokowych + <b>15 s</b> marszu.',
+   '<b>Min 3 — Marsz z dużym obciążeniem (pionowy tułów L–S):</b> <b>30 s + 30 s</b> żwawego marszu z <b>KB 16 kg (L/P)</b> albo <b>oburącz 2×KB (12+16 kg = 28 kg</b> ze zmianą rąk w połowie) + <b>15 s</b> luzu.',
    COOL
   ]
  };
 };
 
 // Plan sesji: serie i RPE z kalendarza, a szczebel każdego ćwiczenia z przełącznika „Etap 1 / Etap 2” (plan-core.js)
-const planOf=id=>{const P=C.planFor(logs,id,{cfg,circ:hasCirc(id)});P.cond=COND(P.w,P.hasCirc,swingStage(id)===2);return P};
-const swingStage=id=>{for(let i=IDS.indexOf(id);i>=0;i--){const p=C.parseId(IDS[i]);if(abOf(p.w,p.day)==='B')return C.stageOf(logs,IDS[i],'pow')}return 1};
+const planOf=id=>{const P=C.planFor(logs,id,{cfg,circ:hasCirc(id),firstCirc:firstCirc(id)});P.cond=COND(P);return P};
 
 let db=null,logs={},cur='w1-1',picked=false,first=true;
 const saveLocal=()=>{logs=C.saveLogs(logs)};
@@ -1803,7 +1873,7 @@ const ST_COL={grn:'#34d399',yel:'#fbbf24',red:'#f87171',pend:'#93c5fd'};
 function stWhy(L){
  const s=statusOf(L),p=painOf(L);
  if(s==='red')return 'stop: ból > 5';
- if(s==='yel')return p!==null&&p>=4?'uwaga: ból 4–5':C.taskWorse(L)?'uwaga: gorsze zadanie':'uwaga: silny DOMS';
+ if(s==='yel')return p!==null&&p>=4?'uwaga: ból 4–5':C.taskWorse(L)?'uwaga: gorsze zadanie':C.achillesStiff(L)?'uwaga: łydki / Achilles':'uwaga: silny DOMS';
  return s==='pend'?'brak wpisu 24 h':'OK';
 }
 
@@ -1901,7 +1971,7 @@ function critHtml(e){
 }
 function exRow(e,P){
  const I=INFO[e.k]||{},loadKey=I.load||'bar',setCount=e.tot,restSec=e.rest;
- const extraCls=e.tag==='MOC'?'ex-pow':e.tag[0]==='B'?'ex-b':'';
+ const extraCls=e.tag==='MOC'?'ex-pow':(e.tag[0]==='B'||e.tag[0]==='C')?'ex-b':'';
 
  const hist=findPrevHistory(cur,e);
  let prevHtml='';
@@ -1980,6 +2050,7 @@ function qchips(targetId,items){
 
 const MOWA=['Pełne zdania','Krótkie zdania','Pojedyncze słowa'];
 const DOMS=['Brak','Lekka','Wyraźna','Silna'];
+const LYD=['OK','Lekka sztywność','Wyraźna sztywność','Ból Achillesa'];
 // Pola „następnego dnia” na telefonie pokazujemy tylko w starszych sesjach; na bieżąco zbiera je karta 24 h
 let jrOpen=false;
 function jrClass(on){
@@ -2000,10 +2071,10 @@ function renderDetail(){
  const idx=IDS.indexOf(cur),prevId=idx>0?IDS[idx-1]:null,nextId=idx<IDS.length-1?IDS[idx+1]:null;
  const done=isDone(logs[cur]);
  const notes=[];
- if(w===1)notes.push('Tydzień 1 to dawka próbna i ochrona przed DOMS (efekt RBE): 2 serie @ RPE 6. Na 1. sesji A zrób RDL pustym gryfem 20–30 kg płynnie (6–8 powt., bez 3-sekundowej ekscentryki), a na 1. sesji B Split squat samą masą ciała. Oznacz też taśmą linię stóp do TRX i długość kroku do split squata.');
- if(P.deload)notes.push('Lżejszy tydzień: ucinasz serie, ale zachowujesz ciężar z poprzedniego tygodnia (RPE 7). Jeśli nie czujesz zmęczenia, możesz go przenieść lub pominąć w „Zmień termin”.');
- if(w===5)notes.push('Od tego tygodnia rośnie liczba serii i RPE, ale ćwiczenia zostają takie, jak je ustawiłeś. Na Etap 2 przechodzisz przełącznikiem przy ćwiczeniu, dopiero po spełnieniu kryterium i najwyżej 1–2 zmiany na tydzień.');
- if(w===8)notes.push(P.ab==='A'?'Tydzień kontrolny (A): w głównym zawiasie (Martwy ciąg lub RDL) zrób 1 serię kontrolną 5 powtórzeń na RPE 8 i zapisz ciężar. '+(P.deload?'Pozostałe ćwiczenia: 2 serie, RPE 7.':'Zrób ją zamiast ostatniej serii.'):'Tydzień kontrolny (B): w Landmine squat (lub Goblet) i Landmine press zrób po 1 serii kontrolnej 5–6 powtórzeń na RPE 8 i zapisz ciężar. '+(P.deload?'Reszta: 2 serie, RPE 7.':'Zrób ją zamiast ostatniej serii.'));
+ if(w===1)notes.push('Tydzień 1 to dawka próbna i ochrona przed DOMS (efekt RBE): 2 serie @ RPE 6. Na 1. sesji A zrób RDL pustym gryfem 20–30 kg płynnie (6–8 powt., bez 3-sekundowej ekscentryki) i Ab-wheel blisko ściany, a na 1. sesji B Split squat samą masą ciała. Oznacz taśmą linię stóp do TRX, krok do split squata i odległość kolan w Ab-wheel.');
+ if(P.deload)notes.push('Lżejszy tydzień (deload): ucinasz objętość siły (2 serie), mocy (2 serie) oraz obwodu (12 min lub retest w12), ale zachowujesz ciężar z poprzedniego tygodnia (RPE 7). Jeśli nie czujesz zmęczenia, możesz go przenieść lub pominąć w „Zmień termin”.');
+ if(w===5)notes.push('Od tego tygodnia rośnie liczba serii i RPE oraz obwód wchodzi w strefę Vigorous (RPE 14–16, bez swingów na zmęczeniu). Ćwiczenia siłowe zostają takie, jak ustawiłeś — przechodzisz na Etap 2 przełącznikiem po spełnieniu kryterium (maks. 1–2 zmiany na tydzień).');
+ if(w===8)notes.push((P.ab==='A'?'Tydzień kontrolny (A): w głównym zawiasie (Martwy ciąg lub RDL) zrób 1 serię kontrolną 5 powt. na RPE 8 i zapisz ciężar. ':'Tydzień kontrolny (B): w Landmine squat (lub Goblet) i Landmine press zrób po 1 serii kontrolnej 5–6 powt. na RPE 8 i zapisz ciężar. ')+(P.circ==='w12'?'Dziś również RETEST wydolności w12 (porównaj średnie HR z Tyg. 1!) oraz powtórz testy z Tyg. 0 (czas siedzenia/stania, Slump, wspięcia jednonóż).':'Powtórz też testy z Tyg. 0 (czas siedzenia/stania, Slump, wspięcia jednonóż L/P).'));
 
  let h='<div class="sess-head">'+
   '<div class="sess-nav">'+
@@ -2013,7 +2084,7 @@ function renderDetail(){
   '</div>'+
   '<div class="sh">'+
    '<span class="chip ok" id="saved-chip"'+(done?'':' style="display:none"')+'>✓ Zapisano</span>'+
-   '<span class="chip">'+(P.hasCirc?'z obwodem · 65–75 min':'sama siła · 50–55 min')+'</span>'+
+   '<span class="chip">'+(P.hasCirc?'z obwodem · 65–75 min':'sama siła + C1 · 50–55 min')+'</span>'+
    '<span class="chip acc">siła: '+P.s+' serie · RPE '+P.rpe+(P.deload?' · lżej':'')+'</span>'+
    (cfg.moved&&cfg.moved[cur]?'<span class="chip yel">przeniesiona na '+dm(sd)+'</span>':'')+
   '</div>'+
@@ -2036,9 +2107,9 @@ function renderDetail(){
 
  h+='<div class="sec-h"><h3>Moc na świeżo</h3><span>8–10 min</span></div><p class="hint det-hints">Zawsze przed siłą, z pełną przerwą.</p>'+P.pow.map(e=>exRow(e,P)).join('');
 
- h+='<div class="sec-h"><h3>Siła</h3><span>35–40 min</span></div><p class="hint det-hints">A1 i A2 w parze (2 min) albo A1 solo (2–3 min). B1 i B2 w parze (90–120 s). Jednonóż/jednorącz od słabszej strony.</p>'+P.str.map(e=>exRow(e,P)).join('');
+ h+='<div class="sec-h"><h3>Siła</h3><span>35–40 min</span></div><p class="hint det-hints">A1 i A2 w parze (2 min) albo A1 solo (2–3 min) — 2 krótkie serie wstępne A1 zrób po Mocy. B1 i B2 w parze (90–120 s).'+(P.hasCirc?'':' Na koniec 2 szybkie serie C1 na łydki.')+' Jednonóż/jednorącz od słabszej strony.</p>'+P.str.map(e=>exRow(e,P)).join('');
 
- h+='<div class="sec-h"><h3>Kondycja i wyciszenie</h3><span>'+(P.hasCirc?'Strefa 1 · &lt;VT1':'regeneracja')+'</span></div><details class="cond"'+(isDesk()?' open':'')+'><summary><b>'+P.cond.n+'</b></summary><ul>'+P.cond.items.map(x=>'<li>'+x+'</li>').join('')+'</ul>'+
+ h+='<div class="sec-h"><h3>Kondycja i wyciszenie</h3><span>'+(P.cond.tag||(P.hasCirc?'Obwód':'regeneracja'))+'</span></div><details class="cond"'+(isDesk()?' open':'')+'><summary><b>'+P.cond.n+'</b></summary><ul>'+P.cond.items.map(x=>'<li>'+x+'</li>').join('')+'</ul>'+
   '<div class="row cond-timer-row">'+
    (P.cond.circ?'<button type="button" data-launch-circ="'+P.cond.circ+'">'+IC.play+' Otwórz timer obwodu</button>':'')+
    '<button type="button" class="btn-sec" data-launch-circ="breath">'+IC.play+' Wyciszenie 3 min (oddech)</button>'+
@@ -2067,6 +2138,7 @@ function renderDetail(){
   '<div class="w jr-next"><label>Ból L–S następnego dnia (0–10)</label>'+scale('f-jutro','s11',n11)+'</div>'+
   '<div class="m1 jr-next"><label for="f-zad">Zadanie porównywalne L–S</label><input id="f-zad" placeholder="siedzenie / stanie: bez zmian / lepiej">'+qchips('f-zad',[['Lepiej'],['Bez zmian'],['Gorzej (siedzenie)'],['Gorzej (stanie)']])+'</div>'+
   '<div class="jr-next"><label for="f-doms">DOMS (opóźniona bolesność mięśni)</label><input id="f-doms" placeholder="brak / lekka">'+qchips('f-doms',DOMS.map(x=>[x]))+'</div>'+
+  '<div class="jr-next"><label for="f-lyd">Łydki / Achilles rano (opcjonalnie)</label><input id="f-lyd" placeholder="OK / sztywność">'+qchips('f-lyd',LYD.map(x=>[x]))+'</div>'+
   '</div>'+
   '<div class="save-bar">'+
    '<div class="save-btns"><button type="button" id="save">Zapisz trening</button><button type="button" class="btn-danger" id="clear-sess">Wyczyść sesję</button></div>'+
@@ -2093,8 +2165,8 @@ function renderAtlas(){
  const list=$('#atlas-list');if(!list)return;
  const keys=ATLAS_ORDER.filter(k=>{
   const I=INFO[k];if(!I)return false;
-  if(atlasFilter==='A')return I.cat==='A';
-  if(atlasFilter==='B')return I.cat==='B';
+  if(atlasFilter==='A')return I.cat.includes('A');
+  if(atlasFilter==='B')return I.cat.includes('B');
   if(atlasFilter==='moc')return I.group==='moc';
   if(atlasFilter==='e1')return I.stage.includes('1');
   if(atlasFilter==='e2')return I.stage.includes('2');
@@ -2105,7 +2177,7 @@ function renderAtlas(){
   const vids=(I.v||[]).map(vk=>V[vk]).filter(Boolean).map(([u,l])=>'<a href="'+u+'" target="_blank" rel="noopener">'+IC.play+' '+esc(l)+'</a>').join('');
   return '<article class="atlas-card" id="atlas-'+k+'">'+
    '<div class="atlas-top"><h3>'+esc(I.title)+'</h3><span class="chip '+(I.group==='moc'?'yel':'acc')+'">'+esc(I.stage)+'</span></div>'+
-   '<div class="atlas-meta"><span class="chip">Trening '+I.cat+'</span><span class="chip">'+esc(I.pattern)+'</span><span class="chip">'+esc(I.eq)+'</span></div>'+
+   '<div class="atlas-meta"><span class="chip">'+(I.cat==='AB'?'Dzień bez obwodu (A/B)':'Trening '+I.cat)+'</span><span class="chip">'+esc(I.pattern)+'</span><span class="chip">'+esc(I.eq)+'</span></div>'+
    '<div class="atlas-ext"><b>Główna wskazówka:</b> '+I.ext+'</div>'+
    '<div class="atlas-cr"><b>Kryterium awansu:</b> '+I.cr+'</div>'+
    '<div class="atlas-grid">'+
@@ -2170,7 +2242,7 @@ function updatePrepBadge(){
 }
 
 let snap={};
-const XF=[['snw','snw'],['hr','hr'],['mowa','mowa'],['ener','ener'],['srpe','srpe'],['czas','czas'],['sam','sam'],['doms','doms']];
+const XF=[['snw','snw'],['hr','hr'],['mowa','mowa'],['ener','ener'],['srpe','srpe'],['czas','czas'],['sam','sam'],['doms','doms'],['lyd','lyd']];
 // onlyChanged: po synchronizacji zmieniamy tylko pola, które faktycznie się różnią, i nigdy to, w którym właśnie piszesz
 function fill(onlyChanged){
  const L=logs[cur]||{},ex=L.ex||{},sets=L.sets||{},prep=L.prep||[];
@@ -2232,7 +2304,7 @@ function collect(){
  for(const b of $$('#det .set-b')){const k=b.dataset.setEx,i=Number(b.dataset.setI);(sets[k]??=[])[i]=b.classList.contains('on')?1:0}
  for(const p of $$('#det .prep-item'))prep[Number(p.dataset.prepI)]=p.classList.contains('done')?1:0;
  for(const a of Object.values(sets))for(let i=0;i<a.length;i++)a[i]=a[i]?1:0;
- return{data:$('#f-data').value,bol:num('#f-bol'),bolJutro:num('#f-jutro'),zad:$('#f-zad').value.trim(),uwagi:$('#f-uw').value,snw:numN('#f-snw',100),...($('#f-hr')?{hr:hrOk(numN('#f-hr',999)),mowa:$('#f-mowa').value.trim()}:{}),ener:numN('#f-ener',5),srpe:num('#f-srpe'),czas:numN('#f-czas',300),sam:numN('#f-sam',5),doms:$('#f-doms').value.trim(),ex,sets,prep};
+ return{data:$('#f-data').value,bol:num('#f-bol'),bolJutro:num('#f-jutro'),zad:$('#f-zad').value.trim(),uwagi:$('#f-uw').value,snw:numN('#f-snw',100),...($('#f-hr')?{hr:hrOk(numN('#f-hr',999)),mowa:$('#f-mowa').value.trim()}:{}),ener:numN('#f-ener',5),srpe:num('#f-srpe'),czas:numN('#f-czas',300),sam:numN('#f-sam',5),doms:$('#f-doms').value.trim(),lyd:$('#f-lyd')?$('#f-lyd').value.trim():'',ex,sets,prep};
 }
 // Zapisuje tylko pola, które zmieniłeś na tym urządzeniu od ostatniego odczytu formularza
 function putDraft(){
@@ -2422,6 +2494,7 @@ function renderFollowup(){
   out.push('<div class="fu" data-id="'+id+'"><div class="fu-h"><strong>Jak po treningu '+nm(id)+'?</strong><button type="button" class="btn-sec btn-sm" data-fu-skip="'+id+'">Pomiń</button></div>'+
    row('bolJutro','Ból L–S następnego dnia (0–10)',['0','1','2','3','4','5','6','7','8','9','10'])+
    row('zad','Zadanie porównywalne (siedzenie / stanie)',['Lepiej','Bez zmian','Gorzej (siedzenie)','Gorzej (stanie)'])+
+   row('lyd','Łydki / Achilles rano (opcjonalnie)',LYD)+
    row('doms','DOMS (opóźniona bolesność mięśni)',DOMS)+'</div>');
  }
 
@@ -2778,34 +2851,49 @@ function buildCarryAutoPhases(exId,exName,totalSets,restSec,startIdx,startWithBr
 
 function buildCircuitPhases(key){
  const ph=[];
- if(key==='w12'||key==='w34'){
-  const sk=key==='w12'?20:30,ms=key==='w12'?40:30,ru=key==='w12'?40:45,mr=key==='w12'?20:15;
-  ph.push({name:'Przygotuj się',sub:'Złap skakankę · start za chwilę',sec:5,kind:'prep',voice:['get_ready'],r:1,tr:5});
-  for(let r=1;r<=5;r++){
-   const rc=r===5?'final_round':'round_'+r;
-   ph.push({name:'Skakanka',sub:'Lekki rytm · test mowy',sec:sk,kind:'work',voice:[rc,'start'],r,tr:5});
-   ph.push({name:'Marsz',sub:'Spokojny oddech',sec:ms,kind:'rest',voice:['break'],r,tr:5});
-   ph.push({name:'Ruch bez udaru',sub:'Wysokie kolana / stepowanie / shadowboxing',sec:ru,kind:'work',voice:['start'],r,tr:5});
-   ph.push({name:'Marsz',sub:'Przygotuj kettlebell 12 kg',sec:mr,kind:'rest',voice:['break'],r,tr:5});
-   ph.push({name:'KB 12 kg — Lewa',sub:'Spokojny marsz po przekątnej',sec:20,kind:'work',voice:['side_1'],r,tr:5});
-   ph.push({name:'KB 12 kg — Prawa',sub:'Zmiana ręki · marsz',sec:20,kind:'work',voice:['side_2'],r,tr:5});
-   ph.push({name:'Marsz bez ciężaru',sub:r<5?'Odłóż KB · zaraz kolejna runda':'Ostatnie 20 s obwodu',sec:20,kind:'rest',voice:['break'],r,tr:5});
-  }
-  return{title:key==='w12'?'Obwód Tyg. 1–2 (15 min)':'Obwód Tyg. 3–4 (15 min)',phases:ph,mode:'circuit'};
- }
- if(key==='w58_5'||key==='w58_6'){
-  const tr=key==='w58_6'?6:5;
+ if(key==='w12'||key==='w_dl'){
+  const tr=key==='w_dl'?4:5;
   ph.push({name:'Przygotuj się',sub:'Złap skakankę · start za chwilę',sec:5,kind:'prep',voice:['get_ready'],r:1,tr});
   for(let r=1;r<=tr;r++){
    const rc=r===tr?'final_round':'round_'+r;
-   ph.push({name:'Skakanka',sub:'Równe tempo · test mowy',sec:35,kind:'work',voice:[rc,'start'],r,tr});
-   ph.push({name:'Marsz',sub:'Przygotuj kettlebell do swingu',sec:25,kind:'rest',voice:['break'],r,tr});
-   ph.push({name:'Swing KB (6–8 powt.)',sub:'Krótki dynamiczny zryw · czysta technika',sec:15,kind:'work',voice:['start'],r,tr});
-   ph.push({name:'Spokojny marsz',sub:'Zejdź z tętna · pełne zdania',sec:45,kind:'rest',voice:['break'],r,tr});
-   ph.push({name:'Ruch bez udaru',sub:'Szybki marsz / shadowboxing / pajacyki krokowe',sec:45,kind:'work',voice:['start'],r,tr});
-   ph.push({name:'Luz',sub:r<tr?'Złap skakankę na kolejną rundę':'Ostatnie 15 s',sec:15,kind:'rest',voice:['break'],r,tr});
+   ph.push({name:'Skakanka',sub:'Lekki rytm · test mowy (<VT1)',sec:20,kind:'work',voice:[rc,'start'],r,tr});
+   ph.push({name:'Marsz',sub:'Spokojny oddech',sec:40,kind:'rest',voice:['break'],r,tr});
+   ph.push({name:'Ruch bez udaru',sub:'Wysokie kolana / stepowanie / shadowboxing',sec:40,kind:'work',voice:['start'],r,tr});
+   ph.push({name:'Marsz',sub:'Przygotuj kettlebell 12 kg',sec:20,kind:'rest',voice:['break'],r,tr});
+   ph.push({name:'KB 12 kg — Lewa',sub:'Spokojny marsz walizkowy po przekątnej',sec:20,kind:'work',voice:['side_1'],r,tr});
+   ph.push({name:'KB 12 kg — Prawa',sub:'Zmiana ręki · pionowy tułów',sec:20,kind:'work',voice:['side_2'],r,tr});
+   ph.push({name:'Marsz bez ciężaru',sub:r<tr?'Odłóż KB · zaraz kolejna runda':'Ostatnie 20 s obwodu',sec:20,kind:'rest',voice:['break'],r,tr});
   }
-  return{title:'Obwód Tyg. 5–8 ('+tr+' rund)',phases:ph,mode:'circuit'};
+  return{title:key==='w_dl'?'Obwód Deload (12 min · 4 rundy)':'Obwód Tyg. 1–2 / Retest T8 (15 min)',phases:ph,mode:'circuit'};
+ }
+ if(key==='w34'){
+  ph.push({name:'Przygotuj się',sub:'Złap skakankę · start za chwilę',sec:5,kind:'prep',voice:['get_ready'],r:1,tr:5});
+  for(let r=1;r<=5;r++){
+   const rc=r===5?'final_round':'round_'+r;
+   ph.push({name:'Skakanka',sub:'Równy rytm · kontrola łydek (RPE 13–14)',sec:25,kind:'work',voice:[rc,'start'],r,tr:5});
+   ph.push({name:'Marsz',sub:'Podejdź do stosu 2 bumperów (12 cm)',sec:25,kind:'rest',voice:['break'],r,tr:5});
+   ph.push({name:'Step-up / bez udaru',sub:'Wejścia na 2 bumpery lub żwawy shadowboxing',sec:45,kind:'work',voice:['start'],r,tr:5});
+   ph.push({name:'Marsz',sub:'Złap kettlebell 12 lub 16 kg',sec:15,kind:'rest',voice:['break'],r,tr:5});
+   ph.push({name:'KB (12→16) — Lewa',sub:'Żwawy marsz walizkowy · pionowy tułów',sec:25,kind:'work',voice:['side_1'],r,tr:5});
+   ph.push({name:'KB (12→16) — Prawa',sub:'Zmiana ręki · marsz po przekątnej',sec:25,kind:'work',voice:['side_2'],r,tr:5});
+   ph.push({name:'Marsz bez ciężaru',sub:r<5?'Odłóż KB · zaraz kolejna runda':'Ostatnie 20 s obwodu',sec:20,kind:'rest',voice:['break'],r,tr:5});
+  }
+  return{title:'Obwód Tyg. 3 · Przejściowy (15 min)',phases:ph,mode:'circuit'};
+ }
+ if(key==='w58_5'||key==='w58_6'){
+  const tr=key==='w58_6'?6:5;
+  ph.push({name:'Przygotuj się',sub:'Złap skakankę · obwód Vigorous (RPE 14–16)',sec:5,kind:'prep',voice:['get_ready'],r:1,tr});
+  for(let r=1;r<=tr;r++){
+   const rc=r===tr?'final_round':'round_'+r;
+   ph.push({name:'Skakanka',sub:'Żwawy rytm · podbicie tętna (maks. 30 s)',sec:30,kind:'work',voice:[rc,'start'],r,tr});
+   ph.push({name:'Krótki marsz',sub:'Podejdź do stosu 2–3 bumperów (12–18 cm)',sec:15,kind:'rest',voice:['break'],r,tr});
+   ph.push({name:'Szybki Step-up',sub:'Dynamiczne wejścia na bumpery / shadowboxing (bez udaru)',sec:45,kind:'work',voice:['start'],r,tr});
+   ph.push({name:'Krótki marsz',sub:'Złap KB 16 kg lub 2×KB (12+16 kg)',sec:15,kind:'rest',voice:['break'],r,tr});
+   ph.push({name:'Marsz KB — Strona 1',sub:'Żwawy marsz: KB 16 L lub farmers 12+16 kg',sec:30,kind:'work',voice:['side_1'],r,tr});
+   ph.push({name:'Marsz KB — Strona 2',sub:'Zmiana ręki P lub zamiana 12↔16 kg · pionowy tułów',sec:30,kind:'work',voice:['side_2'],r,tr});
+   ph.push({name:'Luz',sub:r<tr?'Odłóż KB · złap skakankę na kolejną rundę':'Ostatnie 15 s obwodu',sec:15,kind:'rest',voice:['break'],r,tr});
+  }
+  return{title:'Obwód Vigorous ('+(tr*3)+' min · '+tr+' rund)',phases:ph,mode:'circuit'};
  }
  if(key==='carry30'||key==='carry40'||key==='carry50'){
   const s=Number(key.slice(5));
@@ -3132,7 +3220,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&oledOn)closeOled()}
 // ANKIETA: po treningu, jedno pytanie na ekran (także gdy prowadził telewizor)
 // ============================================================
 const TR={open:false,mode:'train',sv:[],i:0,sel:null,v:{},res:{},ask:null,k:'',vk:''};
-const START_KG={dsw:'KB 12 kg',sw:'KB 12 kg',rdl:'20 kg (gryf)',dl:'40 kg',pu:'Podłoga (pauza 1 s)',pud:'Deficyt (2×10 kg)',sc:'KB 16 kg',gs:'KB 16 kg',lmsq:'+5 kg',lmp1:'Pusty gryf',lmp2:'Pusty gryf',trx:'Linia 1 (łatwiej)',lmrw:'+5 kg',ssq:'Masa ciała (BW)',ssq2:'+5 kg'};
+const START_KG={dsw:'KB 12 kg',sw:'KB 12 kg',rdl:'20 kg (gryf)',dl:'40 kg',pu:'Podłoga (pauza 1 s)',pud:'Deficyt (2×10 kg)',abw1:'Blisko ściany (~50–60 cm)',abw2:'Pełny z kolan (pauza 1 s)',sc:'KB 16 kg',gs:'KB 16 kg',lmsq:'+5 kg',lmp1:'Pusty gryf',lmp2:'Pusty gryf',trx:'Linia 1 (łatwiej)',lmrw:'+5 kg',ssq:'Masa ciała (BW)',bss:'Masa ciała (BW)',ssq2:'+5 kg',calf1:'Masa ciała (BW)',calf2:'KB 12 kg'};
 const shortN=e=>e.n.split(' (')[0].replace(/ KB \d+ kg$/,''); // ciężar i tak stoi pod spodem
 const ICX='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>';
 const ICI='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>';
@@ -3275,7 +3363,11 @@ function trBody(st,P,L){
    (act<0?'<div class="tr-kg"><span>RPE ostatniej serii</span>'+rpeRow(e.id,o.rpe)+'</div>':'')+
    (h&&act>=0?'<div class="tr-last">Ostatnio '+esc(fmtExEntry(h.o,h.u))+'</div>':''));
  }
- if(st.t==='circ')return mid('<div class="tr-cap">Mówisz pełnymi zdaniami</div><h2>Obwód</h2><div class="tr-dose">5 rund × 3 min</div>'+phaseRows(buildCircuitPhases(P.circ).phases.filter(x=>x.kind!=='prep'&&x.r===1).map(x=>[x.name,x.sec+' s'])));
+ if(st.t==='circ'){
+  const cp=buildCircuitPhases(P.circ),ph=cp.phases.filter(x=>x.kind!=='prep'),rnd=Math.max(...ph.map(x=>x.r));
+  const cap=P.circ==='w58_5'||P.circ==='w58_6'?'Vigorous · krótkie zdania (RPE 14–16)':P.circ==='w34'?'Przejściowy · RPE 13–14':P.w===8&&P.circ==='w12'?'RETEST T1 vs T8 · pełne zdania':'Adaptacja · mówisz pełnymi zdaniami';
+  return mid('<div class="tr-cap">'+cap+'</div><h2>Obwód</h2><div class="tr-dose">'+rnd+' rund × 3 min ('+(rnd*3)+' min)</div>'+phaseRows(ph.filter(x=>x.r===1).map(x=>[x.name,x.sec+' s'])));
+ }
  if(st.t==='breath')return mid('<div class="tr-cap">Opcjonalnie</div><h2>Wyciszenie</h2><div class="tr-dose">3 min na plecach</div>'+phaseRows([['Wdech nosem','4 s'],['Długi wydech','7 s']]));
  // koniec: ostatnie spojrzenie przed zapisem
  const mins=trMins(L,true),it=C.itemsOf(P),tot=it.reduce((a,e)=>a+e.tot,0),dn=it.reduce((a,e)=>a+Math.min(e.tot,C.setsDone(L,e.id)),0);
@@ -3512,8 +3604,9 @@ const PROG_PATTERNS={
  pull:{title:'Podciąganie na drążku (powtórzenia + guma)',sub:'Liczba powtórzeń w serii roboczej wraz z oporem gumy 4FIZJO',badge:'Drążek ścienny',keys:['pl'],mode:'reps'},
  row:{title:'Wiosłowanie — TRX → Landmine row 1R',sub:'TRX w powtórzeniach; landmine row w kg (ciężar w dłoniach: ok. 10 kg od gryfu + 85% talerza)',badge:'Etap 1 → Etap 2',keys:['trx','lmrw'],mode:'auto'},
  push:{title:'Pompki → Pompki w deficycie',sub:'Powtórzenia w serii roboczej (z etykietą wariantu)',badge:'Pchanie poziome',keys:['pu','pud'],mode:'reps'},
- split:{title:'Wykrok statyczny → Landmine split squat',sub:'Dodatkowy ciężar (kg; masa ciała = 0) · landmine przeliczony na ciężar w dłoniach: ok. 10 kg od gryfu + 85% talerza',badge:'Jednonóż L/P',keys:['ssq','ssq2'],mode:'kg'},
- carry:{title:'Suitcase carry KB (czas na stronę)',sub:'Czas marszu na stronę (s) przy zachowaniu pionowego tułowia',badge:'Antyzgięcie L/P',keys:['sc'],mode:'sec'}
+ split:{title:'Wykrok statyczny → Przysiad bułgarski (bumpery)',sub:'Dodatkowy ciężar (kg; masa ciała = 0) · łączy Split squat i Przysiad bułgarski',badge:'Jednonóż L/P',keys:['ssq','bss','ssq2'],mode:'kg'},
+ core:{title:'Kontrola anty-wyprostna — Ab-wheel z kolan',sub:'Powtórzenia w serii roboczej (dystans od ściany → pełny zakres z pauzą 1 s)',badge:'Anty-wyprost L–S',keys:['abw1','abw2'],mode:'reps'},
+ calf:{title:'Łydka i ścięgno Achillesa — Wspięcia jednonóż',sub:'Dzień bez obwodu (C1) · masa ciała w powtórzeniach lub kettlebell w kg',badge:'BW → Kettlebell',keys:['calf1','calf2'],mode:'auto'}
 };
 let progKey='hinge';
 
@@ -3764,7 +3857,7 @@ function renderHr(doneIds){
  const W=380,H=170,pl=34,pr=14,pt=20,pb=36,ph=H-pt-pb,lo=Math.floor((Math.min(...p.map(x=>x.y))-5)/10)*10,hi=Math.max(lo+20,Math.ceil((Math.max(...p.map(x=>x.y))+5)/10)*10),sy=v=>pt+ph-(v-lo)/(hi-lo)*ph,sx=i=>p.length===1?(pl+W-pr)/2:pl+12+i*(W-pl-pr-24)/(p.length-1);
  const st=hi-lo>40?20:10;let h='';
  for(let v=lo;v<=hi;v+=st)h+='<line x1="'+pl+'" y1="'+sy(v)+'" x2="'+(W-pr)+'" y2="'+sy(v)+'" stroke="rgba(255,255,255,0.07)"/><text x="'+(pl-6)+'" y="'+(sy(v)+3)+'" text-anchor="end" fill="rgba(255,255,255,0.45)" font-size="9.5">'+v+'</text>';
- const G={};p.forEach((x,i)=>(G[x.k]??=[]).push(i));const nm={w12:'tyg. 1–2',w34:'tyg. 3–4',w58_5:'tyg. 5–8',w58_6:'tyg. 5–8'};
+ const G={};p.forEach((x,i)=>(G[x.k]??=[]).push(i));const nm={w12:'baza / retest',w34:'tyg. 3',w_dl:'deload',w58_5:'vigorous 15m',w58_6:'vigorous 18m'};
  for(const k in G){const a=G[k];h+='<polyline points="'+a.map(i=>sx(i)+','+sy(p[i].y)).join(' ')+'" fill="none" stroke="#3b82f6" stroke-width="2"/><text x="'+(sx(a[0])+sx(a[a.length-1]))/2+'" y="'+(H-5)+'" text-anchor="middle" fill="rgba(255,255,255,0.45)" font-size="9">'+nm[k]+'</text>'}
  p.forEach((x,i)=>{h+='<g><title>T'+x.w+'·'+x.day+': średnio '+x.y+' uderzeń/min'+(logs[x.id].mowa?', '+esc(logs[x.id].mowa.toLowerCase()):'')+'</title><circle cx="'+sx(i)+'" cy="'+sy(x.y)+'" r="14" fill="transparent"/><circle cx="'+sx(i)+'" cy="'+sy(x.y)+'" r="4.5" fill="#3b82f6" stroke="#0b0d12" stroke-width="2"/></g><text x="'+sx(i)+'" y="'+(sy(x.y)-9)+'" text-anchor="middle" fill="#f5f7fa" font-size="10" font-weight="650">'+x.y+'</text>'+(p.length<=10||i%2===0?'<text x="'+sx(i)+'" y="'+(H-19)+'" text-anchor="middle" fill="rgba(255,255,255,0.62)" font-size="9.5">T'+x.w+'·'+x.day+'</text>':'')});
  box.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Średnie tętno w kolejnych obwodach">'+h+'</svg>';
